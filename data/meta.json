@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-14T20:16:10Z",
+ "fetched_at": "2026-12-14T22:45:57Z",
  "entries": {
   "20chan-aoc": {
    "exists": true,
@@ -35,7 +35,7 @@
    "latest_tag": "v2026.6",
    "tag_count": 7,
    "created": "2026-08-30T21:10:01Z",
-   "stars": 4147,
+   "stars": 4149,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "The Goose Programming Language",
@@ -295,7 +295,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": "advent of code 2026 in goose",
-   "last_commit": "2026-12-14T04:28:48Z"
+   "last_commit": "2026-12-14T21:48:01Z"
   },
   "artsensiva-symidx": {
    "exists": true,
@@ -654,7 +654,7 @@
    "archived": false,
    "license": "BSL-1.0",
    "upstream_description": "Fork of the boost.org repository, where all implementations are done with Goose.",
-   "last_commit": "2026-12-13T19:50:46Z"
+   "last_commit": "2026-12-14T22:30:55Z"
   },
   "bubio-gooswan": {
    "exists": true,
@@ -2232,7 +2232,7 @@
    "archived": false,
    "license": "other",
    "upstream_description": "The Dew programming language and its self-hosted AOT compiler — static native (x86-64, AArch64, RISC-V) and WebAssembly (WASI, JS) targets, deterministic region memory, zero GC.",
-   "last_commit": "2026-12-14T18:25:11Z",
+   "last_commit": "2026-12-14T22:15:43Z",
    "latest_tag_commit": "b8ce8d287b0cd179effb54b636a609a85a5342be",
    "canonical_repo": "https://github.com/dewdrop-org/dewdrop"
   },
@@ -2479,7 +2479,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "GotRo is a collection of libraries and a Golang web framework ",
-   "last_commit": "2026-12-14T20:04:39Z",
+   "last_commit": "2026-12-14T22:41:14Z",
    "latest_tag_commit": "d493e7d30a18207e30f6b16130464a67d53df75b"
   },
   "korolenkowork-honk": {
@@ -3141,7 +3141,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": null,
-   "last_commit": "2026-12-13T21:43:18Z"
+   "last_commit": "2026-12-14T22:34:52Z"
   },
   "mewhhaha-squid-lang": {
    "exists": true,
@@ -4340,7 +4340,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-01T15:11:00Z",
+   "last_commit": "2026-12-14T20:15:43Z",
    "latest_tag_commit": "406ebfaa63e465d4ae3239420656a6f1cf80115d"
   },
   "sorins-goose-crypto-verif": {
@@ -4590,7 +4590,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Goose Library",
-   "last_commit": "2026-12-03T13:09:10Z",
+   "last_commit": "2026-12-14T06:02:47Z",
    "latest_tag_commit": "c2532a9c66f91972298600799a1634c4b3ef2f9f"
   },
   "sorins-homebrew-goose": {
