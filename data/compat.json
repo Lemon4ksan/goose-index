@@ -4008,6 +4008,35 @@
     "ran_at": "2026-12-14T20:07:07Z"
    }
   },
+  "hodgkinsstudios-goosenes": {
+   "linux": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "main.goose",
+    "stage": "build",
+    "seconds": 5.0,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:26Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "main.goose",
+    "stage": "build",
+    "seconds": 14.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:29Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "main.goose",
+    "stage": "build",
+    "seconds": 6.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:35:02Z"
+   }
+  },
   "immutex-goose-language": {
    "linux": {
     "status": "skip",
@@ -4965,6 +4994,35 @@
     "ran_at": "2026-12-14T20:06:16Z"
    }
   },
+  "kaitk-goose-template": {
+   "linux": {
+    "status": "pass",
+    "ref": "v0.0.2",
+    "stage": "build",
+    "requires": [],
+    "seconds": 0.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:26Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "v0.0.2",
+    "stage": "build",
+    "requires": [],
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:30Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "v0.0.2",
+    "stage": "build",
+    "requires": [],
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:35:03Z"
+   }
+  },
   "kaitk-goose-tls": {
    "macos": {
     "status": "pass",
@@ -5143,6 +5201,26 @@
     "seconds": 1.5,
     "goose": "v2026.6",
     "ran_at": "2026-12-14T20:07:24Z"
+   }
+  },
+  "koalas2648-goose-body-problem": {
+   "linux": {
+    "status": "skip",
+    "reason": "an app that depends on unpublished gfx and ui modules and has no entry in the repo's own build",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:20Z"
+   },
+   "windows": {
+    "status": "skip",
+    "reason": "an app that depends on unpublished gfx and ui modules and has no entry in the repo's own build",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:14Z"
+   },
+   "macos": {
+    "status": "skip",
+    "reason": "an app that depends on unpublished gfx and ui modules and has no entry in the repo's own build",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:39Z"
    }
   },
   "kokasikhorik-bot-goosecraft": {
@@ -5718,6 +5796,26 @@
     "reason": "an editor extension",
     "goose": "v2026.5",
     "ran_at": "2026-12-07T14:28:50Z"
+   }
+  },
+  "levkoldas-goose-wire": {
+   "linux": {
+    "status": "skip",
+    "reason": "requires a patched Goose compiler (tools/compiler.patch) not available upstream, so an automated latest-compiler build test would fail",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:26Z"
+   },
+   "windows": {
+    "status": "skip",
+    "reason": "requires a patched Goose compiler (tools/compiler.patch) not available upstream, so an automated latest-compiler build test would fail",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:30Z"
+   },
+   "macos": {
+    "status": "skip",
+    "reason": "requires a patched Goose compiler (tools/compiler.patch) not available upstream, so an automated latest-compiler build test would fail",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:35:03Z"
    }
   },
   "levkoldas-goossql": {
@@ -7057,6 +7155,146 @@
     "ran_at": "2026-12-15T05:32:35Z"
    }
   },
+  "nicodes-aukio-goose-tls": {
+   "linux": {
+    "status": "skip",
+    "reason": "requires the Goose compiler commit pinned in goose.pin",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:50Z"
+   },
+   "windows": {
+    "status": "skip",
+    "reason": "requires the Goose compiler commit pinned in goose.pin",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:15Z"
+   },
+   "macos": {
+    "status": "skip",
+    "reason": "requires the Goose compiler commit pinned in goose.pin",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:43Z"
+   }
+  },
+  "nicodes-aukio-postgres": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.4.0",
+    "detail": "github.com/nicodes/aukio/v0.5.0/src/coro/deprecated.goose:30: error: coro fn notified is called while its own frame is being laid out: a coroutine's frame holds those of the coroutines it calls, so a coroutine cannot call itself, directly o",
+    "stage": "check",
+    "log": " error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(addr.v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_listen(aukio::Addr, i64, bool) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:46\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:67: error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_open(bool) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:66\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:80: error: unknown function: aukio_sys::sock_connect\n    let r = aukio_sys::sock_connect(s.fd, addr.v6, addr.bytes, addr.port);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_start(u64, aukio::Addr) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:75\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:98: error: unknown function: aukio_sys::sock_so_error\n    let e = aukio_sys::sock_so_error(s.fd);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_finish(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:94\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:121: error: unknown function: aukio_sys::sock_accept\n        let r = aukio_sys::sock_accept(l.fd, ip, port, v6);\n                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_accept(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:112\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:149: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_read(u64, u8[:]) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:145\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:183: error: unknown function: aukio_sys::sock_peek\n    let n = aukio_sys::sock_peek(s.fd, b, 1);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_readable(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:175\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:205: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_write(u64, const u8[:]) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:201\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:242: error: unknown function: aukio_sys::sock_shutdown_write\n    if s.connected && s.ready & detail_WRITE_CLOSED == 0 { aukio_sys::sock_shutdown_write(s.fd); }\n                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_shutdown_write(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:239\n",
+    "requires": [
+     {
+      "name": "aukio",
+      "source": "github.com/nicodes/aukio@v0.5.0"
+     }
+    ],
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:51Z"
+   },
+   "windows": {
+    "status": "fail",
+    "ref": "v0.4.0",
+    "detail": "github.com/nicodes/aukio/v0.5.0/src/coro/deprecated.goose:30: error: coro fn notified is called while its own frame is being laid out: a coroutine's frame holds those of the coroutines it calls, so a coroutine cannot call itself, directly o",
+    "stage": "check",
+    "log": " error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(addr.v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_listen(aukio::Addr, i64, bool) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:46\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:67: error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_open(bool) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:66\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:80: error: unknown function: aukio_sys::sock_connect\n    let r = aukio_sys::sock_connect(s.fd, addr.v6, addr.bytes, addr.port);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_start(u64, aukio::Addr) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:75\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:98: error: unknown function: aukio_sys::sock_so_error\n    let e = aukio_sys::sock_so_error(s.fd);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_finish(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:94\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:121: error: unknown function: aukio_sys::sock_accept\n        let r = aukio_sys::sock_accept(l.fd, ip, port, v6);\n                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_accept(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:112\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:149: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_read(u64, u8[:]) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:145\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:183: error: unknown function: aukio_sys::sock_peek\n    let n = aukio_sys::sock_peek(s.fd, b, 1);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_readable(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:175\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:205: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_write(u64, const u8[:]) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:201\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:242: error: unknown function: aukio_sys::sock_shutdown_write\n    if s.connected && s.ready & detail_WRITE_CLOSED == 0 { aukio_sys::sock_shutdown_write(s.fd); }\n                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_shutdown_write(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:239\n",
+    "requires": [
+     {
+      "name": "aukio",
+      "source": "github.com/nicodes/aukio@v0.5.0"
+     }
+    ],
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:17Z"
+   },
+   "macos": {
+    "status": "fail",
+    "ref": "v0.4.0",
+    "detail": "github.com/nicodes/aukio/v0.5.0/src/coro/deprecated.goose:30: error: coro fn notified is called while its own frame is being laid out: a coroutine's frame holds those of the coroutines it calls, so a coroutine cannot call itself, directly o",
+    "stage": "check",
+    "log": " error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(addr.v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_listen(aukio::Addr, i64, bool) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:46\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:67: error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_open(bool) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:66\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:80: error: unknown function: aukio_sys::sock_connect\n    let r = aukio_sys::sock_connect(s.fd, addr.v6, addr.bytes, addr.port);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_start(u64, aukio::Addr) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:75\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:98: error: unknown function: aukio_sys::sock_so_error\n    let e = aukio_sys::sock_so_error(s.fd);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_finish(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:94\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:121: error: unknown function: aukio_sys::sock_accept\n        let r = aukio_sys::sock_accept(l.fd, ip, port, v6);\n                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_accept(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:112\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:149: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_read(u64, u8[:]) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:145\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:183: error: unknown function: aukio_sys::sock_peek\n    let n = aukio_sys::sock_peek(s.fd, b, 1);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_readable(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:175\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:205: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_write(u64, const u8[:]) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:201\ngithub.com/nicodes/aukio/v0.5.0/src/io/sock.goose:242: error: unknown function: aukio_sys::sock_shutdown_write\n    if s.connected && s.ready & detail_WRITE_CLOSED == 0 { aukio_sys::sock_shutdown_write(s.fd); }\n                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_shutdown_write(u64) instantiated from github.com/nicodes/aukio/v0.5.0/src/io/sock.goose:239\n",
+    "requires": [
+     {
+      "name": "aukio",
+      "source": "github.com/nicodes/aukio@v0.5.0"
+     }
+    ],
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:45Z"
+   }
+  },
+  "nicodes-goose-clerk": {
+   "linux": {
+    "status": "pass",
+    "ref": "v0.2.0",
+    "stage": "build",
+    "requires": [
+     {
+      "name": "tls",
+      "source": "github.com/nicodes/goose-tls@v0.2.2"
+     }
+    ],
+    "seconds": 0.5,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:28Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "v0.2.0",
+    "stage": "build",
+    "requires": [
+     {
+      "name": "tls",
+      "source": "github.com/nicodes/goose-tls@v0.2.2"
+     }
+    ],
+    "seconds": 0.5,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:33Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "v0.2.0",
+    "stage": "build",
+    "requires": [
+     {
+      "name": "tls",
+      "source": "github.com/nicodes/goose-tls@v0.2.2"
+     }
+    ],
+    "seconds": 0.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:35:05Z"
+   }
+  },
+  "nicodes-goose-tls": {
+   "linux": {
+    "status": "pass",
+    "ref": "v0.2.2",
+    "stage": "build",
+    "requires": [],
+    "seconds": 4.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:25Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "v0.2.2",
+    "stage": "build",
+    "requires": [],
+    "seconds": 11.0,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:27Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "v0.2.2",
+    "stage": "build",
+    "requires": [],
+    "seconds": 2.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:42Z"
+   }
+  },
   "nicodes-loon": {
    "linux": {
     "status": "pass",
@@ -7324,6 +7562,35 @@
     "reason": "a fork of the compiler",
     "goose": "v2026.6",
     "ran_at": "2026-12-14T20:11:24Z"
+   }
+  },
+  "prime31-tune": {
+   "linux": {
+    "status": "pass",
+    "ref": "tune-engine",
+    "stage": "build",
+    "requires": [],
+    "seconds": 1.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:54Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "tune-engine",
+    "stage": "build",
+    "requires": [],
+    "seconds": 14.7,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:37Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "tune-engine",
+    "stage": "build",
+    "requires": [],
+    "seconds": 1.9,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:50Z"
    }
   },
   "projekt-28-10-projekt": {
@@ -8364,6 +8631,35 @@
     "ran_at": "2026-12-14T20:13:20Z"
    }
   },
+  "rhemab-ropey": {
+   "linux": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "main.goose",
+    "stage": "build",
+    "seconds": 0.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:26Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "main.goose",
+    "stage": "build",
+    "seconds": 0.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:28Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "main.goose",
+    "stage": "build",
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:43Z"
+   }
+  },
   "robertflorin15-goose-embedded": {
    "linux": {
     "status": "skip",
@@ -8751,6 +9047,26 @@
     "ran_at": "2026-12-14T20:11:14Z"
    }
   },
+  "sablerite-rust-goose-template": {
+   "linux": {
+    "status": "skip",
+    "reason": "a project template whose Rust side needs a Windows toolchain and generator scripts",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:28Z"
+   },
+   "windows": {
+    "status": "skip",
+    "reason": "a project template whose Rust side needs a Windows toolchain and generator scripts",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:33Z"
+   },
+   "macos": {
+    "status": "skip",
+    "reason": "a project template whose Rust side needs a Windows toolchain and generator scripts",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:35:05Z"
+   }
+  },
   "safdafang-c2goose": {
    "linux": {
     "status": "skip",
@@ -8869,6 +9185,35 @@
     "seconds": 0.5,
     "goose": "v2026.5",
     "ran_at": "2026-12-07T14:30:46Z"
+   }
+  },
+  "scott-hamp-goose-tercontrol": {
+   "linux": {
+    "status": "pass",
+    "ref": "master",
+    "stage": "build",
+    "requires": [],
+    "seconds": 0.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:26Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "master",
+    "stage": "build",
+    "requires": [],
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:29Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "master",
+    "stage": "build",
+    "requires": [],
+    "seconds": 0.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:44Z"
    }
   },
   "scottc-goose-roc": {
@@ -9269,6 +9614,35 @@
     "reason": "a verification project that depends on a patched goose compiler and SAW proofs",
     "goose": "v2026.6",
     "ran_at": "2026-12-14T20:14:14Z"
+   }
+  },
+  "sorins-goose-dap-adapter": {
+   "linux": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "src/main.goose",
+    "stage": "build",
+    "seconds": 11.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:42Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "src/main.goose",
+    "stage": "build",
+    "seconds": 10.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:51Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "src/main.goose",
+    "stage": "build",
+    "seconds": 14.6,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:35:25Z"
    }
   },
   "sorins-goose-debugger": {
@@ -9994,6 +10368,35 @@
     "seconds": 0.1,
     "goose": "v2026.6",
     "ran_at": "2026-12-14T20:14:25Z"
+   }
+  },
+  "sorins-goosetokenization": {
+   "linux": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "gtokenization.goose",
+    "stage": "build",
+    "seconds": 10.9,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:36:58Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "gtokenization.goose",
+    "stage": "build",
+    "seconds": 9.9,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:35:06Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "gtokenization.goose",
+    "stage": "build",
+    "seconds": 11.9,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:35:43Z"
    }
   },
   "sorins-gslib": {
@@ -12025,6 +12428,6 @@
   }
  },
  "goose": "v2026.6",
- "ran_at": "2026-12-15T05:34:38Z",
- "run_url": "https://github.com/safdafang/goose-index/actions/runs/49471679058"
+ "ran_at": "2026-12-15T05:37:16Z",
+ "run_url": "https://github.com/safdafang/goose-index/actions/runs/49471981100"
 }
