@@ -21,6 +21,32 @@
     "ran_at": "2026-12-14T20:05:52Z"
    }
   },
+  "99gamer-99-avis-kernel": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "reason": "no single program file with `fn main` was found (a library, a WebAssembly module, or several programs); compat.entry in the entry file can name one",
+    "stage": "entry",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:14Z"
+   },
+   "windows": {
+    "status": "skip",
+    "ref": "main",
+    "reason": "no single program file with `fn main` was found (a library, a WebAssembly module, or several programs); compat.entry in the entry file can name one",
+    "stage": "entry",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:31:57Z"
+   },
+   "macos": {
+    "status": "skip",
+    "ref": "main",
+    "reason": "no single program file with `fn main` was found (a library, a WebAssembly module, or several programs); compat.entry in the entry file can name one",
+    "stage": "entry",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:23Z"
+   }
+  },
   "a55uka-zed-goose": {
    "macos": {
     "status": "skip",
@@ -688,6 +714,35 @@
     "seconds": 0.2,
     "goose": "v2026.6",
     "ran_at": "2026-12-14T20:05:55Z"
+   }
+  },
+  "azurakey07-ux-gooseforge": {
+   "linux": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "gooseforge.goose",
+    "stage": "build",
+    "seconds": 6.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:33:36Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "gooseforge.goose",
+    "stage": "build",
+    "seconds": 18.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:19Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "gooseforge.goose",
+    "stage": "build",
+    "seconds": 8.8,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:37Z"
    }
   },
   "badman594-glog": {
@@ -2667,6 +2722,64 @@
     "ran_at": "2026-12-07T14:27:36Z"
    }
   },
+  "coltsvanilla-sashimono-editor": {
+   "linux": {
+    "status": "pass",
+    "ref": "v0.1.0",
+    "entry": "editor.goose",
+    "stage": "build",
+    "seconds": 5.7,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:20Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "v0.1.0",
+    "entry": "editor.goose",
+    "stage": "build",
+    "seconds": 14.6,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:13Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "v0.1.0",
+    "entry": "editor.goose",
+    "stage": "build",
+    "seconds": 3.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:27Z"
+   }
+  },
+  "coltsvanilla-sashimono-player": {
+   "linux": {
+    "status": "pass",
+    "ref": "v0.2.1",
+    "entry": "player.goose",
+    "stage": "build",
+    "seconds": 1.8,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:33:38Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "v0.2.1",
+    "entry": "player.goose",
+    "stage": "build",
+    "seconds": 2.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:22Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "v0.2.1",
+    "entry": "player.goose",
+    "stage": "build",
+    "seconds": 2.6,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:41Z"
+   }
+  },
   "compusophy-goose-wasm": {
    "macos": {
     "status": "skip",
@@ -3628,6 +3741,82 @@
     "ran_at": "2026-12-14T20:05:57Z"
    }
   },
+  "grepjava-baguio": {
+   "linux": {
+    "status": "pass",
+    "ref": "v0.1.0",
+    "stage": "build",
+    "requires": [],
+    "seconds": 1.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:02Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "v0.1.0",
+    "stage": "build",
+    "requires": [],
+    "seconds": 8.9,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:07Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "v0.1.0",
+    "stage": "build",
+    "requires": [],
+    "seconds": 2.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:33Z"
+   }
+  },
+  "grepjava-sagada": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0",
+    "detail": "probe.goose:2: error: the package baguio's source ../home/pkg/github.com/grepjava/sagada/baguio is not a directory (github.com/grepjava/sagada/baguio/)",
+    "stage": "check",
+    "log": "probe.goose:2: error: the package baguio's source ../home/pkg/github.com/grepjava/sagada/baguio is not a directory (github.com/grepjava/sagada/baguio/)\n",
+    "requires": [
+     {
+      "name": "baguio",
+      "source": "../home/pkg/github.com/grepjava/sagada/baguio"
+     }
+    ],
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:20Z"
+   },
+   "windows": {
+    "status": "fail",
+    "ref": "v0.1.0",
+    "detail": "probe.goose:2: error: the package baguio's source ../home/pkg/github.com/grepjava/sagada/baguio is not a directory (github.com/grepjava/sagada/baguio/)",
+    "stage": "check",
+    "log": "probe.goose:2: error: the package baguio's source ../home/pkg/github.com/grepjava/sagada/baguio is not a directory (github.com/grepjava/sagada/baguio/)\n",
+    "requires": [
+     {
+      "name": "baguio",
+      "source": "../home/pkg/github.com/grepjava/sagada/baguio"
+     }
+    ],
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:14Z"
+   },
+   "macos": {
+    "status": "fail",
+    "ref": "v0.1.0",
+    "detail": "probe.goose:2: error: the package baguio's source ../../../../../../../..github.com/grepjava/sagada/baguio is not a directory (/private/..github.com/grepjava/sagada/baguio/)",
+    "stage": "check",
+    "log": "probe.goose:2: error: the package baguio's source ../../../../../../../..github.com/grepjava/sagada/baguio is not a directory (/private/..github.com/grepjava/sagada/baguio/)\n",
+    "requires": [
+     {
+      "name": "baguio",
+      "source": "../../../../../../../..github.com/grepjava/sagada/baguio"
+     }
+    ],
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:27Z"
+   }
+  },
   "grimmdev-goose-wasm": {
    "linux": {
     "status": "skip",
@@ -4048,6 +4237,35 @@
     "stage": "entry",
     "goose": "v2026.5",
     "ran_at": "2026-12-07T14:28:13Z"
+   }
+  },
+  "jochris-goose-wa": {
+   "linux": {
+    "status": "pass",
+    "ref": "main",
+    "stage": "build",
+    "requires": [],
+    "seconds": 0.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:21Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "main",
+    "stage": "build",
+    "requires": [],
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:15Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "main",
+    "stage": "build",
+    "requires": [],
+    "seconds": 0.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:28Z"
    }
   },
   "johmaru-goose-meiryo": {
@@ -5603,6 +5821,35 @@
     "ran_at": "2026-12-14T20:07:36Z"
    }
   },
+  "loclv-gen-llms-txt": {
+   "linux": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "generate-llms.goose",
+    "stage": "build",
+    "seconds": 3.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:24Z"
+   },
+   "windows": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "generate-llms.goose",
+    "stage": "build",
+    "seconds": 3.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:19Z"
+   },
+   "macos": {
+    "status": "pass",
+    "ref": "main",
+    "entry": "generate-llms.goose",
+    "stage": "build",
+    "seconds": 3.9,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:33Z"
+   }
+  },
   "loclv-gs3d": {
    "linux": {
     "status": "fail",
@@ -6332,6 +6579,32 @@
     "ran_at": "2026-12-14T20:11:04Z"
    }
   },
+  "mewhhaha-goose-surf": {
+   "linux": {
+    "status": "skip",
+    "ref": "v0.1.0-alpha.1",
+    "reason": "no single program file with `fn main` was found (a library, a WebAssembly module, or several programs); compat.entry in the entry file can name one",
+    "stage": "entry",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:26Z"
+   },
+   "windows": {
+    "status": "skip",
+    "ref": "v0.1.0-alpha.1",
+    "reason": "no single program file with `fn main` was found (a library, a WebAssembly module, or several programs); compat.entry in the entry file can name one",
+    "stage": "entry",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:21Z"
+   },
+   "macos": {
+    "status": "skip",
+    "ref": "v0.1.0-alpha.1",
+    "reason": "no single program file with `fn main` was found (a library, a WebAssembly module, or several programs); compat.entry in the entry file can name one",
+    "stage": "entry",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:34Z"
+   }
+  },
   "mewhhaha-goose-to-wasm": {
    "macos": {
     "status": "skip",
@@ -6752,6 +7025,38 @@
     "ran_at": "2026-12-14T20:08:13Z"
    }
   },
+  "nicodes-aukio": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.9.1",
+    "detail": "github.com/nicodes/aukio/v0.9.1/src/coro/deprecated.goose:30: error: coro fn notified is called while its own frame is being laid out: a coroutine's frame holds those of the coroutines it calls, so a coroutine cannot call itself, directly o",
+    "stage": "check",
+    "log": " error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(addr.v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_listen(aukio::Addr, i64, bool) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:46\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:67: error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_open(bool) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:66\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:80: error: unknown function: aukio_sys::sock_connect\n    let r = aukio_sys::sock_connect(s.fd, addr.v6, addr.bytes, addr.port);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_start(u64, aukio::Addr) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:75\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:98: error: unknown function: aukio_sys::sock_so_error\n    let e = aukio_sys::sock_so_error(s.fd);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_finish(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:94\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:121: error: unknown function: aukio_sys::sock_accept\n        let r = aukio_sys::sock_accept(l.fd, ip, port, v6);\n                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_accept(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:112\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:149: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_read(u64, u8[:]) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:145\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:183: error: unknown function: aukio_sys::sock_peek\n    let n = aukio_sys::sock_peek(s.fd, b, 1);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_readable(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:175\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:205: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_write(u64, const u8[:]) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:201\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:242: error: unknown function: aukio_sys::sock_shutdown_write\n    if s.connected && s.ready & detail_WRITE_CLOSED == 0 { aukio_sys::sock_shutdown_write(s.fd); }\n                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_shutdown_write(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:239\n",
+    "requires": [],
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:34:26Z"
+   },
+   "windows": {
+    "status": "fail",
+    "ref": "v0.9.1",
+    "detail": "github.com/nicodes/aukio/v0.9.1/src/coro/deprecated.goose:30: error: coro fn notified is called while its own frame is being laid out: a coroutine's frame holds those of the coroutines it calls, so a coroutine cannot call itself, directly o",
+    "stage": "check",
+    "log": " error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(addr.v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_listen(aukio::Addr, i64, bool) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:46\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:67: error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_open(bool) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:66\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:80: error: unknown function: aukio_sys::sock_connect\n    let r = aukio_sys::sock_connect(s.fd, addr.v6, addr.bytes, addr.port);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_start(u64, aukio::Addr) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:75\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:98: error: unknown function: aukio_sys::sock_so_error\n    let e = aukio_sys::sock_so_error(s.fd);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_finish(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:94\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:121: error: unknown function: aukio_sys::sock_accept\n        let r = aukio_sys::sock_accept(l.fd, ip, port, v6);\n                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_accept(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:112\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:149: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_read(u64, u8[:]) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:145\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:183: error: unknown function: aukio_sys::sock_peek\n    let n = aukio_sys::sock_peek(s.fd, b, 1);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_readable(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:175\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:205: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_write(u64, const u8[:]) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:201\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:242: error: unknown function: aukio_sys::sock_shutdown_write\n    if s.connected && s.ready & detail_WRITE_CLOSED == 0 { aukio_sys::sock_shutdown_write(s.fd); }\n                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_shutdown_write(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:239\n",
+    "requires": [],
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:22Z"
+   },
+   "macos": {
+    "status": "fail",
+    "ref": "v0.9.1",
+    "detail": "github.com/nicodes/aukio/v0.9.1/src/coro/deprecated.goose:30: error: coro fn notified is called while its own frame is being laid out: a coroutine's frame holds those of the coroutines it calls, so a coroutine cannot call itself, directly o",
+    "stage": "check",
+    "log": " error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(addr.v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_listen(aukio::Addr, i64, bool) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:46\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:67: error: unknown function: aukio_sys::sock_open\n    let fd = aukio_sys::sock_open(v6);\n             ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_open(bool) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:66\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:80: error: unknown function: aukio_sys::sock_connect\n    let r = aukio_sys::sock_connect(s.fd, addr.v6, addr.bytes, addr.port);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_start(u64, aukio::Addr) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:75\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:98: error: unknown function: aukio_sys::sock_so_error\n    let e = aukio_sys::sock_so_error(s.fd);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_connect_finish(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:94\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:121: error: unknown function: aukio_sys::sock_accept\n        let r = aukio_sys::sock_accept(l.fd, ip, port, v6);\n                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_accept(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:112\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:149: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_read(u64, u8[:]) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:145\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:183: error: unknown function: aukio_sys::sock_peek\n    let n = aukio_sys::sock_peek(s.fd, b, 1);\n            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_readable(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:175\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:205: error: unknown function: aukio_sys::err_of\n    if s.err != 0 { return Io { 0, aukio_sys::err_of(s.err) }; }\n                                   ^~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_try_write(u64, const u8[:]) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:201\ngithub.com/nicodes/aukio/v0.9.1/src/io/sock.goose:242: error: unknown function: aukio_sys::sock_shutdown_write\n    if s.connected && s.ready & detail_WRITE_CLOSED == 0 { aukio_sys::sock_shutdown_write(s.fd); }\n                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn aukio::detail_sock_shutdown_write(u64) instantiated from github.com/nicodes/aukio/v0.9.1/src/io/sock.goose:239\n",
+    "requires": [],
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:35Z"
+   }
+  },
   "nicodes-loon": {
    "linux": {
     "status": "pass",
@@ -6935,6 +7240,38 @@
     "seconds": 0.3,
     "goose": "v2026.6",
     "ran_at": "2026-12-14T20:08:17Z"
+   }
+  },
+  "peterkmg-nitpk": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "detail": "src/render/pipeline.goose:58: error: embed_file: cannot open src/render/../../build/quad.vert.spv",
+    "entry": "app.goose",
+    "stage": "check",
+    "log": "src/render/pipeline.goose:58: error: embed_file: cannot open src/render/../../build/quad.vert.spv\n  let vert = embed_file(\"../../build/quad.vert.spv\");\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn render::open_pipeline(const render::Device&, render::QuadPipeline&) instantiated from src/render/pipeline.goose:35\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:33:39Z"
+   },
+   "windows": {
+    "status": "fail",
+    "ref": "main",
+    "detail": "src/render/pipeline.goose:58: error: embed_file: cannot open src/render/../../build/quad.vert.spv",
+    "entry": "app.goose",
+    "stage": "check",
+    "log": "src/render/pipeline.goose:58: error: embed_file: cannot open src/render/../../build/quad.vert.spv\n  let vert = embed_file(\"../../build/quad.vert.spv\");\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn render::open_pipeline(const render::Device&, render::QuadPipeline&) instantiated from src/render/pipeline.goose:35\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:23Z"
+   },
+   "macos": {
+    "status": "fail",
+    "ref": "main",
+    "detail": "src/render/pipeline.goose:58: error: embed_file: cannot open src/render/../../build/quad.vert.spv",
+    "entry": "app.goose",
+    "stage": "check",
+    "log": "src/render/pipeline.goose:58: error: embed_file: cannot open src/render/../../build/quad.vert.spv\n  let vert = embed_file(\"../../build/quad.vert.spv\");\n             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  in fn render::open_pipeline(const render::Device&, render::QuadPipeline&) instantiated from src/render/pipeline.goose:35\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-15T05:32:42Z"
    }
   },
   "pleseisanidiot-goosecode": {
@@ -11688,6 +12025,6 @@
   }
  },
  "goose": "v2026.6",
- "ran_at": "2026-12-14T20:15:08Z",
- "run_url": "https://github.com/safdafang/goose-index/actions/runs/49379256884"
+ "ran_at": "2026-12-15T05:34:38Z",
+ "run_url": "https://github.com/safdafang/goose-index/actions/runs/49471679058"
 }
