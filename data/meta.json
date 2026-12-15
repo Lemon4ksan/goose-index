@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-14T22:45:57Z",
+ "fetched_at": "2026-12-15T05:32:38Z",
  "entries": {
   "20chan-aoc": {
    "exists": true,
@@ -14,6 +14,19 @@
    "license": "MIT",
    "upstream_description": null,
    "last_commit": "2026-12-10T03:36:35Z"
+  },
+  "99gamer-99-avis-kernel": {
+   "exists": true,
+   "repo_id": "R_kgDOWSTTbw",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-13T23:08:50Z",
+   "stars": 0,
+   "archived": false,
+   "license": "none",
+   "upstream_description": "This is a new kernel and its not linux, its not windows but you can use .exe files and linux apps so what you call it \"Avis\"",
+   "last_commit": "2026-12-14T18:26:04Z"
   },
   "a55uka-zed-goose": {
    "exists": true,
@@ -295,7 +308,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": "advent of code 2026 in goose",
-   "last_commit": "2026-12-14T21:48:01Z"
+   "last_commit": "2026-12-15T04:18:43Z"
   },
   "artsensiva-symidx": {
    "exists": true,
@@ -335,7 +348,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": "LLama.X-. llama.cpp ported to Rust, Zig, and Goose.  ",
-   "last_commit": "2026-12-14T05:53:35Z"
+   "last_commit": "2026-12-15T03:32:46Z"
   },
   "aurthurm-goose-web": {
    "exists": true,
@@ -364,6 +377,19 @@
    "upstream_description": null,
    "last_commit": "2026-12-09T09:12:42Z",
    "latest_tag_commit": "0147c625b92253fc66fbb60459be01ae402366a7"
+  },
+  "azurakey07-ux-gooseforge": {
+   "exists": true,
+   "repo_id": "R_kgDOWR4dFg",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-13T14:53:17Z",
+   "stars": 0,
+   "archived": false,
+   "license": "none",
+   "upstream_description": "GooseForge — 100% Pure-Goose Own-AI 2D & 3D Asset Engine (CLI + Native SDL3/Nuklear GUI) for Unity, Unreal Engine & Blender",
+   "last_commit": "2026-12-13T14:57:28Z"
   },
   "badman594-glog": {
    "exists": true,
@@ -1326,6 +1352,34 @@
    "upstream_description": null,
    "last_commit": "2026-11-18T12:10:55Z"
   },
+  "coltsvanilla-sashimono-editor": {
+   "exists": true,
+   "repo_id": "R_kgDOWQn8Jw",
+   "default_branch": "main",
+   "latest_tag": "v0.1.0",
+   "tag_count": 1,
+   "created": "2026-12-12T11:27:40Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "指物 (Sashimono) のテキストエディター。Goose だけで書いた。A tabbed text editor with Japanese encodings, written in pure Goose.",
+   "last_commit": "2026-12-12T11:27:00Z",
+   "latest_tag_commit": "77bef80a1427515e6c3cd571b8320a45e3a80db8"
+  },
+  "coltsvanilla-sashimono-player": {
+   "exists": true,
+   "repo_id": "R_kgDOWQjheA",
+   "default_branch": "main",
+   "latest_tag": "v0.2.1",
+   "tag_count": 3,
+   "created": "2026-12-12T10:00:20Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "Video and music player for the Sashimono Linux distribution, written in Goose (FFmpeg + libass + SDL3)",
+   "last_commit": "2026-12-13T15:54:25Z",
+   "latest_tag_commit": "526020628fb5757acff19ee97392413839b36c56"
+  },
   "compusophy-goose-wasm": {
    "exists": true,
    "repo_id": "R_kgDOVBpEXg",
@@ -1814,7 +1868,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-13T05:38:12Z"
+   "last_commit": "2026-12-15T05:13:23Z"
   },
   "goose-pond-phonelib": {
    "exists": true,
@@ -1828,6 +1882,34 @@
    "license": "MIT",
    "upstream_description": null,
    "last_commit": "2026-11-01T18:46:13Z"
+  },
+  "grepjava-baguio": {
+   "exists": true,
+   "repo_id": "R_kgDOWOPL9w",
+   "default_branch": "main",
+   "latest_tag": "v0.1.0",
+   "tag_count": 1,
+   "created": "2026-12-10T13:12:28Z",
+   "stars": 0,
+   "archived": false,
+   "license": "none",
+   "upstream_description": "A Tokio-inspired multi-threaded work-stealing async runtime and scheduler for Goose",
+   "last_commit": "2026-12-11T00:54:59Z",
+   "latest_tag_commit": "98eea186f5541df5b9fc9c26adef70acf40d6429"
+  },
+  "grepjava-sagada": {
+   "exists": true,
+   "repo_id": "R_kgDOWOxbHQ",
+   "default_branch": "main",
+   "latest_tag": "v0.1.0",
+   "tag_count": 1,
+   "created": "2026-12-10T21:49:24Z",
+   "stars": 0,
+   "archived": false,
+   "license": "none",
+   "upstream_description": "An Axum-inspired ergonomic async web framework for Goose built on baguio",
+   "last_commit": "2026-12-11T12:59:19Z",
+   "latest_tag_commit": "bfdf4fece9052566b1b1662f29cc43920b988528"
   },
   "grimmdev-goose-wasm": {
    "exists": true,
@@ -2043,6 +2125,19 @@
    "upstream_description": "Tsetlin machine implementation in Goose ",
    "last_commit": "2026-11-18T22:41:57Z"
   },
+  "jochris-goose-wa": {
+   "exists": true,
+   "repo_id": "R_kgDOWPW7Rw",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-11T10:12:20Z",
+   "stars": 2,
+   "archived": false,
+   "license": "none",
+   "upstream_description": "Experimental WhatsApp Web client library written in Goose.",
+   "last_commit": "2026-12-11T11:19:29Z"
+  },
   "johmaru-goose-meiryo": {
    "exists": true,
    "repo_id": "R_kgDOVzJiUA",
@@ -2232,7 +2327,7 @@
    "archived": false,
    "license": "other",
    "upstream_description": "The Dew programming language and its self-hosted AOT compiler — static native (x86-64, AArch64, RISC-V) and WebAssembly (WASI, JS) targets, deterministic region memory, zero GC.",
-   "last_commit": "2026-12-14T22:15:43Z",
+   "last_commit": "2026-12-15T04:18:21Z",
    "latest_tag_commit": "b8ce8d287b0cd179effb54b636a609a85a5342be",
    "canonical_repo": "https://github.com/dewdrop-org/dewdrop"
   },
@@ -2479,7 +2574,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "GotRo is a collection of libraries and a Golang web framework ",
-   "last_commit": "2026-12-14T22:41:14Z",
+   "last_commit": "2026-12-15T05:26:43Z",
    "latest_tag_commit": "d493e7d30a18207e30f6b16130464a67d53df75b"
   },
   "korolenkowork-honk": {
@@ -2772,6 +2867,19 @@
    "license": "none",
    "upstream_description": "`ls` and other commands for AI agents, not humans.",
    "last_commit": "2026-11-14T04:59:40Z"
+  },
+  "loclv-gen-llms-txt": {
+   "exists": true,
+   "repo_id": "R_kgDOWT1-1g",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-15T03:16:55Z",
+   "stars": 0,
+   "archived": false,
+   "license": "none",
+   "upstream_description": "Generate an [llmstxt.org](https://llmstxt.org)-compliant `llms.txt` for any Astro site — routes, sitemap metadata, home-page copy, content collections, FAQs, and contact links - discovered generically from source files. No site-specific hardcoding.",
+   "last_commit": "2026-12-15T03:25:45Z"
   },
   "loclv-gs3d": {
    "exists": true,
@@ -3116,6 +3224,20 @@
    "upstream_description": "Язык программирования Faloya: форк Goose со строковой интерполяцией, файлы .fal",
    "last_commit": "2026-11-10T15:09:52Z"
   },
+  "mewhhaha-goose-surf": {
+   "exists": true,
+   "repo_id": "R_kgDOWL1pTA",
+   "default_branch": "main",
+   "latest_tag": "v0.1.0-alpha.1",
+   "tag_count": 1,
+   "created": "2026-12-08T17:32:22Z",
+   "stars": 0,
+   "archived": false,
+   "license": "Apache-2.0",
+   "upstream_description": null,
+   "last_commit": "2026-12-14T14:12:33Z",
+   "latest_tag_commit": "645015268b73e5d59b66cf136692da3f5145b7fc"
+  },
   "mewhhaha-goose-to-wasm": {
    "exists": true,
    "repo_id": "R_kgDOVXov9w",
@@ -3141,7 +3263,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": null,
-   "last_commit": "2026-12-14T22:34:52Z"
+   "last_commit": "2026-12-14T22:50:42Z"
   },
   "mewhhaha-squid-lang": {
    "exists": true,
@@ -3348,6 +3470,20 @@
    "upstream_description": null,
    "last_commit": "2026-11-08T11:54:45Z"
   },
+  "nicodes-aukio": {
+   "exists": true,
+   "repo_id": "R_kgDOWK_AqQ",
+   "default_branch": "main",
+   "latest_tag": "v0.9.1",
+   "tag_count": 15,
+   "created": "2026-12-08T03:39:31Z",
+   "stars": 1,
+   "archived": false,
+   "license": "none",
+   "upstream_description": null,
+   "last_commit": "2026-12-14T00:44:47Z",
+   "latest_tag_commit": "43886b76c83ec350ccad9dc67ea6aaec13a3f32f"
+  },
   "nicodes-loon": {
    "exists": true,
    "repo_id": "R_kgDOWCaATQ",
@@ -3439,6 +3575,19 @@
    "license": "MIT",
    "upstream_description": "Handlebars style template engine for Goose",
    "last_commit": "2026-11-01T04:09:58Z"
+  },
+  "peterkmg-nitpk": {
+   "exists": true,
+   "repo_id": "R_kgDOWPuHAg",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-11T15:59:19Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": null,
+   "last_commit": "2026-12-14T08:39:39Z"
   },
   "pleseisanidiot-goosecode": {
    "exists": true,

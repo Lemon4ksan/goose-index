@@ -2,8 +2,8 @@
  "$schema": "https://safdafang.github.io/goose-index/schema/index.schema.json",
  "format": "goose-index",
  "version": 1,
- "generated_at": "2026-12-14T22:45:57Z",
- "meta_fetched_at": "2026-12-14T22:45:57Z",
+ "generated_at": "2026-12-15T05:32:38Z",
+ "meta_fetched_at": "2026-12-15T05:32:38Z",
  "compat": {
   "goose": "v2026.6",
   "ran_at": "2026-12-14T20:15:08Z",
@@ -16,7 +16,7 @@
    "id": "networking",
    "title": "Networking and web",
    "scope": "Sockets, HTTP clients and servers, web frameworks, URLs, ACME.",
-   "count": 32
+   "count": 34
   },
   {
    "id": "crypto-and-security",
@@ -70,7 +70,7 @@
    "id": "os-and-system",
    "title": "OS, files and time",
    "scope": "Files and streams, processes, dates and times, command-line arguments, logging to the system.",
-   "count": 25
+   "count": 27
   },
   {
    "id": "language-extensions",
@@ -130,7 +130,7 @@
    "id": "applications",
    "title": "Applications",
    "scope": "Programs written in Goose: tools, games, servers, simulations.",
-   "count": 96
+   "count": 103
   },
   {
    "id": "benchmarks",
@@ -1049,6 +1049,57 @@
    }
   },
   {
+   "id": "jochris-goose-wa",
+   "name": "goose-wa",
+   "kind": "package",
+   "category": "networking",
+   "tags": [
+    "whatsapp",
+    "whatsapp-web",
+    "protocol",
+    "jid",
+    "binary-codec"
+   ],
+   "description": "Experimental WhatsApp Web client library covering JID parsing and formatting, Signal addresses and binary string and node codecs. Networking, auth and transport are still unimplemented.",
+   "repo": "https://github.com/jochris/goose-wa",
+   "url": "https://github.com/jochris/goose-wa",
+   "page": "https://safdafang.github.io/goose-index/p/jochris-goose-wa/",
+   "available": true,
+   "archived": false,
+   "latest_tag": null,
+   "tag_count": 0,
+   "default_branch": "main",
+   "last_commit": "2026-12-11T11:19:29Z",
+   "created": "2026-12-11T10:12:20Z",
+   "stars": 2,
+   "license": "none",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": null,
+   "requires": [],
+   "import": {
+    "name": "goose_wa",
+    "source": "github.com/jochris/goose-wa",
+    "ref": "main",
+    "pinned": false,
+    "commit": null,
+    "line": "import goose_wa from \"github.com/jochris/goose-wa@main\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
    "id": "aurthurm-goose-web",
    "name": "goose-web",
    "kind": "package",
@@ -1314,7 +1365,7 @@
    "latest_tag": "v1.6708.1652",
    "tag_count": 199,
    "default_branch": "master",
-   "last_commit": "2026-12-14T22:41:14Z",
+   "last_commit": "2026-12-15T05:26:43Z",
    "created": "2017-02-23T04:52:07Z",
    "stars": 53,
    "license": "MIT",
@@ -1992,6 +2043,62 @@
     "pinned": true,
     "commit": "9a3344b2ee97e05e73fed8c3ff86a7fbc0ed995c",
     "line": "import plod from \"github.com/kaitk/plod@v0.5.22\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
+   "id": "grepjava-sagada",
+   "name": "sagada",
+   "kind": "package",
+   "category": "networking",
+   "tags": [
+    "web-framework",
+    "http2",
+    "http3",
+    "websocket",
+    "router",
+    "tls"
+   ],
+   "description": "Async web framework layered on the baguio runtime, with HTTP/1.1, HTTP/2, HTTP/3 and WebTransport servers, typed route enums, extractors, middleware and WebSocket and SSE support.",
+   "repo": "https://github.com/grepjava/sagada",
+   "url": "https://github.com/grepjava/sagada",
+   "page": "https://safdafang.github.io/goose-index/p/grepjava-sagada/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.1.0",
+   "tag_count": 1,
+   "default_branch": "main",
+   "last_commit": "2026-12-11T12:59:19Z",
+   "created": "2026-12-10T21:49:24Z",
+   "stars": 0,
+   "license": "none",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": true,
+    "cmake": false,
+    "system_libs": {
+     "linux": [
+      "libssl-dev"
+     ],
+     "macos": [
+      "openssl"
+     ],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": null,
+   "requires": [],
+   "import": {
+    "name": "sagada",
+    "source": "github.com/grepjava/sagada",
+    "ref": "v0.1.0",
+    "pinned": true,
+    "commit": "bfdf4fece9052566b1b1662f29cc43920b988528",
+    "line": "import sagada from \"github.com/grepjava/sagada@v0.1.0\";",
     "modules": [],
     "subdir": null
    }
@@ -12678,6 +12785,119 @@
    "import": null
   },
   {
+   "id": "nicodes-aukio",
+   "name": "aukio",
+   "kind": "package",
+   "category": "os-and-system",
+   "tags": [
+    "async-runtime",
+    "coroutines",
+    "epoll",
+    "kqueue",
+    "timers",
+    "simulation"
+   ],
+   "description": "An async task runtime whose coroutines wait with ordinary calls, backed by epoll, kqueue or Windows timers, with a deterministic simulation backend that replays runs from a seed.",
+   "repo": "https://github.com/nicodes/aukio",
+   "url": "https://github.com/nicodes/aukio",
+   "page": "https://safdafang.github.io/goose-index/p/nicodes-aukio/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.9.1",
+   "tag_count": 15,
+   "default_branch": "main",
+   "last_commit": "2026-12-14T00:44:47Z",
+   "created": "2026-12-08T03:39:31Z",
+   "stars": 1,
+   "license": "none",
+   "license_source": "github",
+   "platforms": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": null,
+   "requires": [],
+   "import": {
+    "name": "aukio",
+    "source": "github.com/nicodes/aukio",
+    "ref": "v0.9.1",
+    "pinned": true,
+    "commit": "43886b76c83ec350ccad9dc67ea6aaec13a3f32f",
+    "line": "import aukio from \"github.com/nicodes/aukio@v0.9.1\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
+   "id": "grepjava-baguio",
+   "name": "baguio",
+   "kind": "package",
+   "category": "os-and-system",
+   "tags": [
+    "async-runtime",
+    "work-stealing",
+    "scheduler",
+    "coroutines",
+    "tokio-like"
+   ],
+   "description": "An async task runtime with a work-stealing multi-threaded scheduler, a hierarchical timing wheel and edge-triggered socket, file and process I/O. Its scheduling core is written in C11 and exposed through Goose APIs.",
+   "repo": "https://github.com/grepjava/baguio",
+   "url": "https://github.com/grepjava/baguio",
+   "page": "https://safdafang.github.io/goose-index/p/grepjava-baguio/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.1.0",
+   "tag_count": 1,
+   "default_branch": "main",
+   "last_commit": "2026-12-11T00:54:59Z",
+   "created": "2026-12-10T13:12:28Z",
+   "stars": 0,
+   "license": "none",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": true,
+    "cmake": false,
+    "system_libs": {
+     "linux": [
+      "pthread"
+     ],
+     "macos": [
+      "pthread"
+     ],
+     "windows": [
+      "ws2_32"
+     ]
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": null,
+   "requires": [],
+   "import": {
+    "name": "baguio",
+    "source": "github.com/grepjava/baguio",
+    "ref": "v0.1.0",
+    "pinned": true,
+    "commit": "98eea186f5541df5b9fc9c26adef70acf40d6429",
+    "line": "import baguio from \"github.com/grepjava/baguio@v0.1.0\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
    "id": "shuklarnav-gander",
    "name": "Gander",
    "kind": "package",
@@ -18815,7 +19035,7 @@
    "latest_tag": "v0.3.1",
    "tag_count": 5,
    "default_branch": "master",
-   "last_commit": "2026-12-14T22:15:43Z",
+   "last_commit": "2026-12-15T04:18:21Z",
    "created": "2025-02-20T12:21:30Z",
    "stars": 3,
    "license": "other",
@@ -20045,7 +20265,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "default_branch": "main",
-   "last_commit": "2026-12-13T05:38:12Z",
+   "last_commit": "2026-12-15T05:13:23Z",
    "created": "2026-12-01T09:30:07Z",
    "stars": 0,
    "license": "Apache-2.0",
@@ -20680,6 +20900,55 @@
      "ran_at": "2026-12-14T20:05:14Z"
     }
    },
+   "requires": [],
+   "import": null
+  },
+  {
+   "id": "99gamer-99-avis-kernel",
+   "name": "Avis-Kernel",
+   "kind": "app",
+   "category": "applications",
+   "tags": [
+    "kernel",
+    "x86-64",
+    "bare-metal",
+    "multiboot",
+    "coroutines"
+   ],
+   "description": "An experimental x86-64 kernel in Goose that boots through Multiboot and interleaves two coroutine tasks, each on its own stack with guard bytes. It parses executable headers but has no loader for them yet.",
+   "repo": "https://github.com/99Gamer-99/Avis-Kernel",
+   "url": "https://github.com/99Gamer-99/Avis-Kernel",
+   "page": "https://safdafang.github.io/goose-index/p/99gamer-99-avis-kernel/",
+   "available": true,
+   "archived": false,
+   "latest_tag": null,
+   "tag_count": 0,
+   "default_branch": "main",
+   "last_commit": "2026-12-14T18:26:04Z",
+   "created": "2026-12-13T23:08:50Z",
+   "stars": 0,
+   "license": "none",
+   "license_source": "github",
+   "platforms": [
+    "linux"
+   ],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": [
+     "binutils",
+     "gdb",
+     "python3",
+     "qemu-system-x86_64"
+    ]
+   },
+   "upstream_fork": null,
+   "compat": null,
    "requires": [],
    "import": null
   },
@@ -21705,6 +21974,48 @@
      "ran_at": "2026-12-14T20:01:47Z"
     }
    },
+   "requires": [],
+   "import": null
+  },
+  {
+   "id": "loclv-gen-llms-txt",
+   "name": "gen-llms-txt",
+   "kind": "app",
+   "category": "applications",
+   "tags": [
+    "llms-txt",
+    "astro",
+    "static-site",
+    "documentation",
+    "cli"
+   ],
+   "description": "A command-line generator that scans an Astro project's routes, sitemap settings, home page copy, content collections and FAQs to write an llms.txt file, without site-specific configuration.",
+   "repo": "https://github.com/loclv/gen-llms-txt",
+   "url": "https://github.com/loclv/gen-llms-txt",
+   "page": "https://safdafang.github.io/goose-index/p/loclv-gen-llms-txt/",
+   "available": true,
+   "archived": false,
+   "latest_tag": null,
+   "tag_count": 0,
+   "default_branch": "main",
+   "last_commit": "2026-12-15T03:25:45Z",
+   "created": "2026-12-15T03:16:55Z",
+   "stars": 0,
+   "license": "none",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": null,
    "requires": [],
    "import": null
   },
@@ -22898,6 +23209,64 @@
    "import": null
   },
   {
+   "id": "mewhhaha-goose-surf",
+   "name": "goose-surf",
+   "kind": "app",
+   "category": "applications",
+   "tags": [
+    "headless-browser",
+    "javascript-engine",
+    "screenshots",
+    "pdf",
+    "playwright"
+   ],
+   "description": "A headless browser written in Goose that runs local web pages through a native Linux process, with a built-in JavaScript engine, layout, screenshots and PDF output for UI testing.",
+   "repo": "https://github.com/mewhhaha/goose-surf",
+   "url": "https://github.com/mewhhaha/goose-surf",
+   "page": "https://safdafang.github.io/goose-index/p/mewhhaha-goose-surf/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.1.0-alpha.1",
+   "tag_count": 1,
+   "default_branch": "main",
+   "last_commit": "2026-12-14T14:12:33Z",
+   "created": "2026-12-08T17:32:22Z",
+   "stars": 0,
+   "license": "Apache-2.0",
+   "license_source": "github",
+   "platforms": [
+    "linux"
+   ],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [
+      "libbrotli-dev",
+      "libegl-dev",
+      "libfontconfig1-dev",
+      "libgles-dev",
+      "libicu-dev",
+      "libjson-c-dev",
+      "libsoup-3.0-dev",
+      "libssl-dev"
+     ],
+     "macos": [],
+     "windows": []
+    },
+    "tools": [
+     "curl",
+     "node",
+     "pkg-config",
+     "python3"
+    ]
+   },
+   "upstream_fork": null,
+   "compat": null,
+   "requires": [],
+   "import": null
+  },
+  {
    "id": "qs-goose-term",
    "name": "goose-term",
    "kind": "app",
@@ -23586,6 +23955,48 @@
      "ran_at": "2026-12-14T20:06:57Z"
     }
    },
+   "requires": [],
+   "import": null
+  },
+  {
+   "id": "azurakey07-ux-gooseforge",
+   "name": "GooseForge",
+   "kind": "app",
+   "category": "applications",
+   "tags": [
+    "asset-generator",
+    "image-to-3d",
+    "sprite",
+    "pbr-textures",
+    "gltf"
+   ],
+   "description": "An offline asset generator with a CLI and a native desktop GUI that makes 2D sprites, PBR texture packs and 3D meshes from text prompts, with exports for Unity, Unreal and Blender. Its brain is a small neural network trained inside the program.",
+   "repo": "https://github.com/azurakey07-ux/gooseforge",
+   "url": "https://github.com/azurakey07-ux/gooseforge",
+   "page": "https://safdafang.github.io/goose-index/p/azurakey07-ux-gooseforge/",
+   "available": true,
+   "archived": false,
+   "latest_tag": null,
+   "tag_count": 0,
+   "default_branch": "main",
+   "last_commit": "2026-12-13T14:57:28Z",
+   "created": "2026-12-13T14:53:17Z",
+   "stars": 0,
+   "license": "none",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": null,
    "requires": [],
    "import": null
   },
@@ -24833,7 +25244,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "default_branch": "main",
-   "last_commit": "2026-12-14T05:53:35Z",
+   "last_commit": "2026-12-15T03:32:46Z",
    "created": "2026-11-14T22:48:13Z",
    "stars": 0,
    "license": "none",
@@ -25466,6 +25877,52 @@
    "import": null
   },
   {
+   "id": "peterkmg-nitpk",
+   "name": "nitpk",
+   "kind": "app",
+   "category": "applications",
+   "tags": [
+    "wayland",
+    "compositor",
+    "linux",
+    "epoll",
+    "wayland-compositor"
+   ],
+   "description": "A Wayland compositor written in Goose, with its own wire protocol codec, epoll event loop and nested-display support, using small C shims for libc and Linux headers.",
+   "repo": "https://github.com/peterkmg/nitpk",
+   "url": "https://github.com/peterkmg/nitpk",
+   "page": "https://safdafang.github.io/goose-index/p/peterkmg-nitpk/",
+   "available": true,
+   "archived": false,
+   "latest_tag": null,
+   "tag_count": 0,
+   "default_branch": "main",
+   "last_commit": "2026-12-14T08:39:39Z",
+   "created": "2026-12-11T15:59:19Z",
+   "stars": 0,
+   "license": "MIT",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": true,
+    "cmake": false,
+    "system_libs": {
+     "linux": [
+      "libpixman-1-dev",
+      "libvulkan-dev",
+      "libwayland-dev"
+     ],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": null,
+   "requires": [],
+   "import": null
+  },
+  {
    "id": "tomberek-nixgoose",
    "name": "nixgoose",
    "kind": "app",
@@ -25996,6 +26453,94 @@
    "import": null
   },
   {
+   "id": "coltsvanilla-sashimono-editor",
+   "name": "sashimono-editor",
+   "kind": "app",
+   "category": "applications",
+   "tags": [
+    "text-editor",
+    "gui",
+    "shift-jis",
+    "encoding",
+    "japanese"
+   ],
+   "description": "A tabbed text editor for Japanese text that detects and saves UTF-8, Shift_JIS, EUC-JP and UTF-16 files, with search, replace and go-to-line, drawn through Goose's gfx and ui modules.",
+   "repo": "https://github.com/Coltsvanilla/sashimono-editor",
+   "url": "https://github.com/Coltsvanilla/sashimono-editor",
+   "page": "https://safdafang.github.io/goose-index/p/coltsvanilla-sashimono-editor/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.1.0",
+   "tag_count": 1,
+   "default_branch": "main",
+   "last_commit": "2026-12-12T11:27:00Z",
+   "created": "2026-12-12T11:27:40Z",
+   "stars": 0,
+   "license": "MIT",
+   "license_source": "github",
+   "platforms": [
+    "linux"
+   ],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": null,
+   "requires": [],
+   "import": null
+  },
+  {
+   "id": "coltsvanilla-sashimono-player",
+   "name": "sashimono-player",
+   "kind": "app",
+   "category": "applications",
+   "tags": [
+    "video-player",
+    "ffmpeg",
+    "libass",
+    "subtitles",
+    "sdl3"
+   ],
+   "description": "A desktop video and music player with FFmpeg decoding, libass subtitles and a Vulkan window, calling the shared libraries directly through Goose extern blocks instead of a C layer.",
+   "repo": "https://github.com/Coltsvanilla/sashimono-player",
+   "url": "https://github.com/Coltsvanilla/sashimono-player",
+   "page": "https://safdafang.github.io/goose-index/p/coltsvanilla-sashimono-player/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.2.1",
+   "tag_count": 3,
+   "default_branch": "main",
+   "last_commit": "2026-12-13T15:54:25Z",
+   "created": "2026-12-12T10:00:20Z",
+   "stars": 0,
+   "license": "MIT",
+   "license_source": "github",
+   "platforms": [
+    "linux"
+   ],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": null,
+   "requires": [],
+   "import": null
+  },
+  {
    "id": "vlad-ioan0306-simple-goose-encryption",
    "name": "simple-goose-encryption",
    "kind": "app",
@@ -26212,7 +26757,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "default_branch": "main",
-   "last_commit": "2026-12-14T22:34:52Z",
+   "last_commit": "2026-12-14T22:50:42Z",
    "created": "2026-11-28T09:43:40Z",
    "stars": 1,
    "license": "none",
@@ -27869,7 +28414,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "default_branch": "main",
-   "last_commit": "2026-12-14T21:48:01Z",
+   "last_commit": "2026-12-15T04:18:43Z",
    "created": "2026-12-01T20:13:45Z",
    "stars": 0,
    "license": "none",
