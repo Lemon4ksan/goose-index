@@ -4,8 +4,8 @@ Results: pass (goose build works), check (goose check passes, the build fails),
 fail (cannot be fetched, resolved or typechecked), skip (not built).
 
     python scripts/compat.py install DIR
-    python scripts/compat.py libs
-    python scripts/compat.py run --out F [--shard 0/3] [--only id,id]
+    python scripts/compat.py libs [--shard 0/3] [--only id,id] [--stale]
+    python scripts/compat.py run --out F [--shard 0/3] [--only id,id] [--stale]
     python scripts/compat.py merge F... [--run-url URL]
 """
 
@@ -81,10 +81,31 @@ def goose_version():
     return exe, (v.read_text(encoding="utf-8").strip() if v.exists() else "unknown")
 
 
-def libs():
+def load_compat():
+    p = ROOT / "data" / "compat.json"
+    return json.loads(p.read_text(encoding="utf-8")).get("results", {}) if p.exists() else {}
+
+
+def select_ids(es, shard="0/1", only="", stale=False, version=None):
+    k, n = (int(x) for x in shard.split("/"))
+    ids = {i.strip() for i in only.split(",") if i.strip()} if only else None
+    todo = [i for i in es if (ids is None or i in ids) and shard_of(i, n) == k]
+    if not stale:
+        return todo
+    prev = load_compat()
+    return [i for i in todo
+            if not (r := (prev.get(i) or {}).get(OS))
+            or (r.get("status") != "skip" and r.get("goose") != version)]
+
+
+def libs(shard="0/1", only="", stale=False):
+    es, ms = entries(), load_meta()
+    version = goose_version()[1] if stale else None
     seen = []
-    for e in entries().values():
-        for lib in (e.get("native", {}).get("system_libs") or {}).get(OS, []):
+    for id_ in select_ids(es, shard, only, stale, version):
+        if plan(es[id_], ms.get(id_))[0] == "skip":
+            continue
+        for lib in (es[id_].get("native", {}).get("system_libs") or {}).get(OS, []):
             if lib not in seen:
                 seen.append(lib)
     print("\n".join(seen))
@@ -244,12 +265,10 @@ def shard_of(id_, n):
     return int(hashlib.sha1(id_.encode()).hexdigest(), 16) % n
 
 
-def run(out_path, shard, only):
+def run(out_path, shard, only, stale=False):
     exe, version = goose_version()
-    k, n = (int(x) for x in shard.split("/"))
-    ids = {i.strip() for i in only.split(",") if i.strip()} if only else None
     es, ms = entries(), load_meta()
-    todo = [i for i in es if (ids is None or i in ids) and shard_of(i, n) == k]
+    todo = select_ids(es, shard, only, stale, version)
     global BASE
     base = BASE = pathlib.Path(tempfile.mkdtemp(prefix="goose-compat-"))
     env = dict(os.environ, GOOSE_HOME=str(base / "home"))
@@ -405,11 +424,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("install").add_argument("dir")
-    sub.add_parser("libs")
+    lb = sub.add_parser("libs")
+    lb.add_argument("--shard", default="0/1")
+    lb.add_argument("--only", default="")
+    lb.add_argument("--stale", action="store_true")
     r = sub.add_parser("run")
     r.add_argument("--out", required=True)
     r.add_argument("--shard", default="0/1")
     r.add_argument("--only", default="")
+    r.add_argument("--stale", action="store_true")
     m = sub.add_parser("merge")
     m.add_argument("files", nargs="+")
     m.add_argument("--run-url", default="")
@@ -417,9 +440,9 @@ def main():
     if a.cmd == "install":
         install(a.dir)
     elif a.cmd == "libs":
-        libs()
+        libs(a.shard, a.only, a.stale)
     elif a.cmd == "run":
-        run(a.out, a.shard, a.only)
+        run(a.out, a.shard, a.only, a.stale)
     else:
         merge(a.files, a.run_url)
 

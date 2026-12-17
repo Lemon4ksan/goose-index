@@ -9,6 +9,11 @@ on:
         description: "Entry ids to test, comma-separated (empty: all)"
         required: false
         default: ""
+      stale:
+        description: "Only test entries missing or from an earlier Goose release"
+        type: boolean
+        required: false
+        default: false
   pull_request:
     paths: ["packages/**"]
 
@@ -22,7 +27,7 @@ jobs:
       only: ${{ steps.plan.outputs.only }}
       run: ${{ steps.plan.outputs.run }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -55,10 +60,10 @@ jobs:
         shell: bash
     steps:
       # this job builds other people's code: leave it no token to find
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install the latest Goose release
@@ -73,13 +78,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ONLY: ${{ needs.plan.outputs.only }}
       - name: Install the system libraries the entries ask for
+        env:
+          ONLY: ${{ needs.plan.outputs.only }}
+          SHARD: ${{ matrix.shard }}
+          STALE: ${{ inputs.stale && '1' || '' }}
         run: |
-          libs=$(python scripts/compat.py libs)
+          libs=$(python scripts/compat.py libs --shard "$SHARD/3" --only "$ONLY" ${STALE:+--stale})
           [ -n "$libs" ] || exit 0
           case "$RUNNER_OS" in
             Linux)
               sudo apt-get update -q
-              for p in $libs; do sudo apt-get install -y -q "$p" || echo "::warning::apt could not install $p"; done ;;
+              for p in $libs; do
+                if ! apt-cache show "$p" >/dev/null 2>&1; then
+                  echo "apt: $p is not in Ubuntu's repositories, skipping"
+                else
+                  sudo apt-get install -y -q "$p" || echo "::warning::apt could not install $p"
+                fi
+              done ;;
             macOS)
               for p in $libs; do brew install -q "$p" || echo "::warning::brew could not install $p"; done ;;
           esac
@@ -87,8 +102,9 @@ jobs:
         env:
           ONLY: ${{ needs.plan.outputs.only }}
           SHARD: ${{ matrix.shard }}
-        run: python scripts/compat.py run --shard "$SHARD/3" --only "$ONLY" --out "compat-$RUNNER_OS-$SHARD.json"
-      - uses: actions/upload-artifact@v4
+          STALE: ${{ inputs.stale && '1' || '' }}
+        run: python scripts/compat.py run --shard "$SHARD/3" --only "$ONLY" ${STALE:+--stale} --out "compat-$RUNNER_OS-$SHARD.json"
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: compat-${{ runner.os }}-${{ matrix.shard }}
@@ -100,15 +116,15 @@ jobs:
     if: ${{ !cancelled() && needs.plan.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # a run started on another branch (the scout's pull request) merges into that branch's file
           ref: ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && github.sha || 'main' }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: compat-*
           merge-multiple: true
@@ -117,7 +133,7 @@ jobs:
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python scripts/compat.py merge results/*.json --run-url "$RUN_URL"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: merged-results
           path: data/compat.json
@@ -132,10 +148,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: merged-results
           path: data
@@ -147,5 +163,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Record build-test results"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1
