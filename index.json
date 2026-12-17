@@ -1481,13 +1481,18 @@
    "kind": "package",
    "category": "networking",
    "tags": [
+    "http",
+    "http2",
     "http3",
     "quic",
-    "tls13",
-    "http2",
-    "web-framework"
+    "tls",
+    "websocket",
+    "grpc",
+    "server",
+    "client",
+    "sans-io"
    ],
-   "description": "A protocol engine and framework covering the HTTP generations, QUIC and TLS 1.3 in Goose, driven by fixed-capacity buffers and an event loop that can sit on io_uring, epoll, kqueue or RIO.",
+   "description": "A networking stack and sans-IO protocol engine covering all three HTTP generations, QUIC, WebSocket, gRPC, SSE and TLS 1.3, driven by fixed-capacity buffers and an io_uring, epoll, kqueue or RIO reactor.",
    "repo": "https://github.com/Lemon4ksan/goose-wing",
    "url": "https://github.com/Lemon4ksan/goose-wing",
    "page": "https://safdafang.github.io/goose-index/p/lemon4ksan-goose-wing/",
@@ -1512,10 +1517,7 @@
     "system_libs": {
      "linux": [],
      "macos": [],
-     "windows": [
-      "mswsock",
-      "ws2_32"
-     ]
+     "windows": []
     },
     "tools": []
    },
@@ -1556,7 +1558,10 @@
     "pinned": true,
     "commit": "1ba7090d33a9b19b0c788a80aa697f44294ac3bc",
     "line": "import wing from \"github.com/Lemon4ksan/goose-wing@v0.4.0\";",
-    "modules": [],
+    "modules": [
+     "wing.core",
+     "wing.wing_h1"
+    ],
     "subdir": null
    }
   },
