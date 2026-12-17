@@ -6,10 +6,10 @@ repositories automatically. Most of what it finds has nothing to do with this la
 the word "goose". For each candidate you decide whether it belongs in the index and, if it does, you
 write its catalog entry.
 
-A maintainer reviews everything you mark "include" in a pull request before it is published. Be
-accurate rather than generous: a wrong "include" costs the maintainer more time than an honest
-"unsure". But do not reject small or young projects for being small: size, stars, license and polish
-are not criteria.
+Confident "include" entries that pass validation are added to the index automatically (a maintainer
+reviews them first only when manual review is enabled). Be accurate rather than generous: a wrong
+"include" pollutes the index, whereas an honest "unsure" goes to a person to check. But do not reject
+small or young projects for being small: size, stars, license and polish are not criteria.
 
 # What Goose is
 

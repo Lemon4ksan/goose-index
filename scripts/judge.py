@@ -519,9 +519,9 @@ def pr_body(results, run_url):
     head = [f"{len(inc)} {'entry' if len(inc) == 1 else 'entries'} found by the weekly scout and judged to be Goose "
             f"projects by `{MODEL}`" + (f" (doubtful cases re-judged by `{ESCALATE}`)" if ESCALATE else "") + ".",
             "",
-            "`validate.py` passed in the scout run. The scout merges this itself unless the repository variable "
-            "`SCOUT_REVIEW` is `true`; to fix a description or a category, or to drop an entry, edit or delete "
-            "`packages/<id>.toml` on main. The build test runs after the merge.",
+            "`validate.py` passed in the scout run. Unless the repository variable `SCOUT_REVIEW` is `true`, "
+            "the scout pushes these entries straight to `main`; to fix a description or category, or to drop "
+            "an entry, edit or delete `packages/<id>.toml` on main. The build test runs after.",
             "", f"Cost of this run: ${cost:.3f}." + (f" [Run]({run_url})" if run_url else ""), "",
             "| Entry | Kind | Category | Confidence | Model |", "|---|---|---|---|---|"]
     for r in inc:

@@ -67,12 +67,16 @@ _Sockets, HTTP clients and servers, web frameworks, URLs, ACME._
   `import discord from "github.com/MrewyOrg/goose-discord@v0.1.0";`
 - **[goose-http](https://github.com/kaitk/goose-http)** — The most complete HTTP server stack for Goose: per-worker event loops on io_uring, epoll, kqueue or IOCP, with WebSockets, HTTP/2, HTTP/3, static files and an outbound client. Upstream benchmarks against it. ★ 26 · 🏷 v0.8.4 · ✅ ✅⏳ ✅
   `import http from "github.com/kaitk/goose-http@v0.8.4";`
+- **[goose-http](https://github.com/SorinS/goose-http)** — HTTP/1.1 and HTTP/2 protocol code with no I/O of its own (parsing, framing, chunked bodies, URLs), so the caller owns the sockets; HTTPS comes from tlsgoose. Also part of gslib. 🏷 v0.9.9 · ✅ ✅ ✅
+  `import http from "github.com/SorinS/goose-http@v0.9.9";`
 - **[goose-io](https://github.com/BHare1985/goose-io)** — Defines one set of operations that network protocol libraries and event loops can both target, so either side can be swapped. Includes a test-only in-memory loop and a suite that checks an event loop's conformance. 🏷 v0.4 · ✅ ✅ ✅
   `import goose_io from "github.com/BHare1985/goose-io@v0.4";`
 - **[goose-io-dns](https://github.com/BHare1985/goose-io-dns)** — Adds host-name lookup to a goose-io event loop by wrapping the system resolver in a layer that delivers ip:port strings to dial. Includes standalone parse and lookup helpers for synchronous use. ❌ ❌ ❌
   `import goose_io_dns from "github.com/BHare1985/goose-io-dns@main";`
 - **[goose-io-epoll](https://github.com/BHare1985/goose-io-epoll)** — A Linux epoll event loop implementing the goose-io contract on real sockets, one loop per thread, with conformance tests and a C layer for socket calls. It omits the unix, relay and peek capabilities. ⚠️ no license · ❌ ❌ ❌
   `import epoll from "github.com/BHare1985/goose-io-epoll@main";`
+- **[goose-ldap](https://github.com/SorinS/goose-ldap)** — An LDAPv3 client modelled on go-ldap that encodes requests and decodes responses without touching sockets, with command-line tools mirroring the OpenLDAP utilities. 🏷 v0.9.9 · ✅ ✅⏳ ✅
+  `import ldap from "github.com/SorinS/goose-ldap@v0.9.9";`
 - **[goose-net](https://github.com/Felmond13/goose-net)** — Nonblocking TCP, UDP and Unix sockets for Goose with poll-based timeouts, DNS caching and RFC 8305 dialing across families. POSIX calls are declared to libc, so the stack itself stays in Goose, with crypto and a TLS 1.3 client. ★ 1 · ✅ ✅ ✅
   `import net from "github.com/Felmond13/goose-net@main";`
 - **[goose-quic](https://github.com/SorinS/goose-quic)** — QUIC version 1 with HTTP/3 and QPACK, both client and server, as a sans-IO connection that a test can run in memory or a UDP driver can carry. Uses a TLS 1.3 implementation in its QUIC mode. 🏷 v0.9.5 · ❌ ❌ ❌
@@ -87,6 +91,8 @@ _Sockets, HTTP clients and servers, web frameworks, URLs, ACME._
   `import goose_wa from "github.com/jochris/goose-wa@main";`
 - **[goose-web](https://github.com/aurthurm/goose-web)** — A web framework built on a non-blocking readiness loop, with typed routes, JSON validation, HTML templates, streaming responses and an optional SQLite layer. ★ 2 · 🏷 v0.6.0 · ✅ ✅ ✅
   `import goose_web from "github.com/aurthurm/goose-web@v0.6.0";`
+- **[goose-websocket](https://github.com/SorinS/goose-websocket)** — Client and server WebSocket support with RFC 6455 framing, permessage-deflate and TLS, plus a pure protocol core usable over caller-supplied bytes. Includes wscat and echo command-line tools. 🏷 v0.9.5 · ❌ ❌ ❌
+  `import websocket from "github.com/SorinS/goose-websocket@v0.9.5";`
 - **[goose-wing](https://github.com/Lemon4ksan/goose-wing)** — A protocol engine and framework covering the HTTP generations, QUIC and TLS 1.3 in Goose, driven by fixed-capacity buffers and an event loop that can sit on io_uring, epoll, kqueue or RIO. ★ 13 · 🏷 v0.4.0 · ✅ ✅ ✅
   `import wing from "github.com/Lemon4ksan/goose-wing@v0.4.0";`
 - **[goost](https://github.com/bsandham/goost)** — Goose reimplementations of Boost.Asio and Boost.Beast: an epoll reactor with timers and sockets, plus in-place HTTP/1.1 head parsing and WebSocket handshakes and frames, with no allocator. ★ 1 · ✅ ✅⏳ ✅
@@ -99,10 +105,6 @@ _Sockets, HTTP clients and servers, web frameworks, URLs, ACME._
   `import honk from "github.com/ZeDoExter/Honk@v1.4.0";`
 - **[honkmqtt](https://github.com/x4g4p3x/honkmqtt)** — Pure-Goose library for encoding, decoding and validating MQTT 3.1.1 packets plus wildcard topic filter matching. Buffers belong to the caller, so sockets and session handling stay outside the library. 🏷 v0.1.0-alpha.1 · ✅ ✅ ✅
   `import honkmqtt from "github.com/x4g4p3x/honkmqtt@v0.1.0-alpha.1";`
-- **[httpgoose](https://github.com/SorinS/goose-http)** — HTTP/1.1 and HTTP/2 protocol code with no I/O of its own (parsing, framing, chunked bodies, URLs), so the caller owns the sockets; HTTPS comes from tlsgoose. Also part of gslib. 🏷 v0.9.9 · ✅ ✅ ✅
-  `import http from "github.com/SorinS/goose-http@v0.9.9";`
-- **[ldapgoose](https://github.com/SorinS/goose-ldap)** — An LDAPv3 client modelled on go-ldap that encodes requests and decodes responses without touching sockets, with command-line tools mirroring the OpenLDAP utilities. 🏷 v0.9.9 · ✅ ✅⏳ ✅
-  `import ldap from "github.com/SorinS/goose-ldap@v0.9.9";`
 - **[net](https://github.com/jdrobertso/net)** — General networking: TCP clients and servers with client-side TLS, URL handling, and a full-featured HTTP/1.1 client with cookies, redirects and a non-blocking threaded mode. TLS uses Schannel on Windows and OpenSSL elsewhere. 🏷 v0.2.0 · ✅ ✅⏳ ✅
   `import net from "github.com/jdrobertso/net@v0.2.0";`
 - **[plod](https://github.com/kaitk/plod)** — An Actix-inspired REST framework on goose-http with scopes, extractors and middleware, plus a generator that produces types, JSON codecs and a router from an OpenAPI 3.1 spec. ★ 28 · 🏷 v0.5.28 · ✅ ✅⏳ ✅
@@ -115,8 +117,6 @@ _Sockets, HTTP clients and servers, web frameworks, URLs, ACME._
   `import smb from "github.com/SorinS/goose-smb@v0.9.9";`
 - **[tcprouter](https://github.com/BHare1985/goose-io-tcpproxy)** — A TCP proxy and server library that runs an event loop per core, picks backends from the listening port or from a peeked TLS hostname, and offers a handler mode for custom protocols. ✅ ✅ ✅
   `import tcprouter from "github.com/BHare1985/goose-io-tcpproxy@main";`
-- **[websocketgoose](https://github.com/SorinS/goose-websocket)** — Client and server WebSocket support with RFC 6455 framing, permessage-deflate and TLS, plus a pure protocol core usable over caller-supplied bytes. Includes wscat and echo command-line tools. 🏷 v0.9.5 · ❌ ❌ ❌
-  `import websocket from "github.com/SorinS/goose-websocket@v0.9.5";`
 - **[goose-blob](https://github.com/josephheinz/goose-blob)** _binding_ — Storage library offering a local filesystem store and a remote bucket store that speaks the S3 API through libcurl, with request signing and checks that keep keys inside their root. 🏷 v0.1.0 · ❌ ❌⏳ ❌
   `import blob from "github.com/josephheinz/goose-blob@v0.1.0";`
 - **[goose-http](https://github.com/carabistouflette/goose-http)** _binding_ — A synchronous HTTP client that uses system libcurl through a C adapter, with caller-owned output buffers, body and header limits, and HTTPS required unless explicitly allowed. 🏷 v0.1.0 · ✅ ✅⏳ ✅
@@ -146,26 +146,26 @@ _TLS, hashes, ciphers, X.509, SSH, big-number arithmetic for crypto._
   `import crypto from "github.com/SorinS/goose-crypto@v0.9.9";`
 - **[goose-hash](https://github.com/kaitk/goose-hash)** — SHA-1, SHA-256, HMAC, PBKDF2, constant-time comparison and OS random bytes, using CPU SHA instructions where they exist. ★ 1 · 🏷 v0.0.6 · ✅ ✅ ✅
   `import hash from "github.com/kaitk/goose-hash@v0.0.6";`
+- **[goose-kmip](https://github.com/SorinS/goose-kmip)** — A KMIP 1.0 to 2.1 implementation with both client and server sides, covering TTLV, the XML and JSON encodings, wrapped and split keys, and an in-memory key manager with strict decoding. 🏷 v0.9.9 · ✅ ✅⏳ ✅
+  `import kmip from "github.com/SorinS/goose-kmip@v0.9.9";`
 - **[goose-krb5](https://github.com/SorinS/goose-krb5)** — Kerberos V5 client and service library with GSS-API, SPNEGO and HTTP Negotiate, reading and writing MIT keytab and credential cache files. Includes FAST armor, SPAKE and PKINIT pre-authentication, and PAC parsing. 🏷 v0.9.9 · ✅ ✅ ✅
   `import krb5 from "github.com/SorinS/goose-krb5@v0.9.9";`
 - **[goose-ntlm](https://github.com/SorinS/goose-ntlm)** — NTLMv2 authentication in Goose, covering both initiator and acceptor sides, session signing and sealing, and NTLM carried over HTTP and SASL. It refuses NTLMv1 and LM responses outright. 🏷 v0.9.9 · ✅ ✅ ✅
   `import ntlm from "github.com/SorinS/goose-ntlm@v0.9.9";`
 - **[goose-sha256](https://github.com/clintecker/goose-sha256)** — Incremental SHA-256 in pure Goose with caller-owned state; an optional module hashes files through goose-file. 🏷 v1 · ✅ ✅ ✅
   `import sha256 from "github.com/clintecker/goose-sha256@v1";`
+- **[goose-ssh](https://github.com/SorinS/goose-ssh)** — The SSH protocol after Go's x/crypto/ssh, with no I/O of its own, shipped with a client, server, scp, an SFTP server and a key generator built on it. 🏷 v0.9.5 · ❌ ❌ ❌
+  `import ssh from "github.com/SorinS/goose-ssh@v0.9.5";`
 - **[goose-sspi](https://github.com/SorinS/goose-sspi)** — Binds Windows' SSPI and Schannel with extern blocks and no C, giving credentials, security contexts, sign and seal, a Schannel TLS client and HTTP Negotiate authentication. Other platforms get a status instead of a crash. 🏷 v0.9.9 · ✅ ✅ ✅
   `import sspi from "github.com/SorinS/goose-sspi@v0.9.9";`
 - **[goose-tls](https://github.com/nicodes/goose-tls)** — A TLS 1.3 client written entirely in Goose, sans-IO like rustls, with its own DER reader, X.509 chain verification against bundled roots, and ChaCha20-Poly1305 and AES-GCM record protection. 🏷 v0.2.2 · ⚠️ no license · ✅ ✅ ✅
   `import tls from "github.com/nicodes/goose-tls@v0.2.2";`
+- **[goose-tls](https://github.com/SorinS/goose-tls)** — TLS 1.3 and 1.2 clients and servers with no I/O of their own: the caller feeds received bytes and sends what comes back; it builds on the same author's bignum, x509 and asn1 packages checked out beside it. 🏷 v0.9.5 · ❌ ❌⏳ ❌
+  `import tls from "github.com/SorinS/goose-tls@v0.9.5";`
+- **[goose-x509](https://github.com/SorinS/goose-x509)** — X.509 certificate parsing and chain verification for TLS: names and SANs, host matching, name constraints, policies and CRLs, built on the author's ASN.1 and bignum packages. 🏷 v0.9.5 · ❌ ❌ ❌
+  `import x509 from "github.com/SorinS/goose-x509@v0.9.5";`
 - **[gslib](https://github.com/SorinS/gslib)** — A batteries-included collection modelled on Go's standard library: big numbers and crypto, X.509, TLS, SSH, Kerberos, HTTP/1.1 and HTTP/2, LDAP, ASN.1, YAML and compression, versioned as one package. Supersedes the author's separate repositories. ★ 5 · 🏷 v0.9.9 · ✅ ✅ ✅
   `import gslib from "github.com/SorinS/gslib@v0.9.9";`
-- **[kmipgoose](https://github.com/SorinS/goose-kmip)** — A KMIP 1.0 to 2.1 implementation with both client and server sides, covering TTLV, the XML and JSON encodings, wrapped and split keys, and an in-memory key manager with strict decoding. 🏷 v0.9.9 · ✅ ✅⏳ ✅
-  `import kmip from "github.com/SorinS/goose-kmip@v0.9.9";`
-- **[sshgoose](https://github.com/SorinS/goose-ssh)** — The SSH protocol after Go's x/crypto/ssh, with no I/O of its own, shipped with a client, server, scp, an SFTP server and a key generator built on it. 🏷 v0.9.5 · ❌ ❌ ❌
-  `import ssh from "github.com/SorinS/goose-ssh@v0.9.5";`
-- **[tlsgoose](https://github.com/SorinS/goose-tls)** — TLS 1.3 and 1.2 clients and servers with no I/O of their own: the caller feeds received bytes and sends what comes back; it builds on the same author's bignum, x509 and asn1 packages checked out beside it. 🏷 v0.9.5 · ❌ ❌⏳ ❌
-  `import tls from "github.com/SorinS/goose-tls@v0.9.5";`
-- **[x509goose](https://github.com/SorinS/goose-x509)** — X.509 certificate parsing and chain verification for TLS: names and SANs, host matching, name constraints, policies and CRLs, built on the author's ASN.1 and bignum packages. 🏷 v0.9.5 · ❌ ❌ ❌
-  `import x509 from "github.com/SorinS/goose-x509@v0.9.5";`
 - **[goose-crypto](https://github.com/carabistouflette/goose-crypto)** _binding_ — Bounded SHA-256 with caller-owned streaming state, strict hex encoding and decoding, and detached Ed25519 verification, backed by the system libsodium through a small C layer. 🏷 v0.1.0-alpha.1 · ✅ ✅ ✅
   `import crypto from "github.com/carabistouflette/goose-crypto@v0.1.0-alpha.1";`
 - **[goose-tls](https://github.com/kaitk/goose-tls)** _binding_ — TLS on OpenSSL 3: a TLS 1.3 server whose protocol layer is Goose (with OpenSSL's libcrypto for primitives) and OpenSSL's own client, both byte-in, byte-out with kTLS support. ★ 2 · 🏷 v0.0.10 · ✅ ✅⏳ ✅
@@ -236,7 +236,7 @@ _DEFLATE, gzip, zstd and friends; tar and zip._
 
 _Data formats: JSON, YAML, ASN.1, binary layouts, bit packing._
 
-- **[asn1goose](https://github.com/SorinS/goose-asn1)** — A strict, zero-copy ASN.1 DER reader and writer with typed decoders and PEM support; the base of the same author's X.509 and TLS packages. 🏷 v0.9.5 · ✅ ✅ ✅
+- **[goose-asn1](https://github.com/SorinS/goose-asn1)** — A strict, zero-copy ASN.1 DER reader and writer with typed decoders and PEM support; the base of the same author's X.509 and TLS packages. 🏷 v0.9.5 · ✅ ✅ ✅
   `import asn1 from "github.com/SorinS/goose-asn1@v0.9.5";`
 - **[goose-base64](https://github.com/carabistouflette/goose-base64)** — Base64 and Base64url codec with a selectable padding policy, rejection of non-zero trailing bits, and a caller-set cap on bytes appended per call. Written in pure Goose and checked against the standard library's base64. ✅ ✅ ✅
   `import b64 from "github.com/carabistouflette/goose-base64@master";`
@@ -278,15 +278,15 @@ _Data formats: JSON, YAML, ASN.1, binary layouts, bit packing._
   `import uuid from "github.com/Macho0x/goose-uuid@v0.4.1";`
 - **[goose-xml](https://github.com/rekanalar/goose-xml)** — An XML 1.0 parser and writer modeled on Python's ElementTree API, with an ElementPath-style search language, a pull reader, C14N canonicalization and many text encodings. Written in pure Goose with no C. 🏷 v2.0.0 · ✅ ✅ ✅
   `import xml from "github.com/rekanalar/goose-xml@v2.0.0";`
+- **[goose-xml](https://github.com/SorinS/goose-xml)** — An XML parser, builder and writer that refuses DTDs and entities, with canonicalization, XML Signature and XML Encryption modules built on the crypto library for signed documents from untrusted sources. 🏷 v0.9.9 · ✅ ✅ ✅
+  `import xml from "github.com/SorinS/goose-xml@v0.9.9";`
+- **[goose-yaml](https://github.com/SorinS/goose-yaml)** — A YAML 1.2 reader and writer ported from Go's yaml.v3 (and its libyaml core), accepting and rejecting exactly what yaml.v3 does; the API mirrors the standard json module. 🏷 v0.9.9 · ✅ ✅ ✅
+  `import yaml from "github.com/SorinS/goose-yaml@v0.9.9";`
 - **[goose_wire](https://github.com/levkoldas/goose_wire)** — Generates Goose codec functions from resolved types and a JSON field policy, covering dozens of data formats from text to columnar files, with streaming decoders and canonical output. ⚠️ no license
   `import goose_wire from "github.com/levkoldas/goose_wire@main";`
 - **[gooson](https://github.com/rogpeppe/gooson)** — A JSON value stored as a flat array of tagged items that doubles as its own binary serialization, with repeated keys shared through back-references and an optional index for random access. ⚠️ no license · ✅ ✅ ✅
   `import gooson from "github.com/rogpeppe/gooson@main";`
 - **[serialize.goose](https://github.com/mas-bandwidth/serialize.goose)** — A bit-packing serializer for game and network messages that produces exactly the same bytes as the C and C++ serialize libraries, covering every field type they support. 🏷 v2.1.3
-- **[xmlgoose](https://github.com/SorinS/goose-xml)** — An XML parser, builder and writer that refuses DTDs and entities, with canonicalization, XML Signature and XML Encryption modules built on the crypto library for signed documents from untrusted sources. 🏷 v0.9.9 · ✅ ✅ ✅
-  `import xml from "github.com/SorinS/goose-xml@v0.9.9";`
-- **[yamlgoose](https://github.com/SorinS/goose-yaml)** — A YAML 1.2 reader and writer ported from Go's yaml.v3 (and its libyaml core), accepting and rejecting exactly what yaml.v3 does; the API mirrors the standard json module. 🏷 v0.9.9 · ✅ ✅ ✅
-  `import yaml from "github.com/SorinS/goose-yaml@v0.9.9";`
 - **[goose-json](https://github.com/carabistouflette/goose-json)** _binding_ — Reads JSON into Goose structs and writes them back using compile-time field reflection, with strict required-field checks and input limits. A C native backend handles the heavy parsing and number conversion. ★ 1 · 🏷 v0.2.0 · ✅ ✅ ✅
   `import json_codec from "github.com/carabistouflette/goose-json@v0.2.0";`
 - **[goose-pixel](https://github.com/rekanalar/goose-pixel)** _binding_ — Reads and writes image formats such as PNG, JPEG, GIF, WebP, TIFF and AVIF by wrapping vendored stb, libwebp, dav1d and libaom code, with EXIF and ICC metadata access. 🏷 v2.0.2 · ✅ ✅ ✅
@@ -301,6 +301,8 @@ _Template engines, string utilities, parsing helpers, logging formats._
 
 - **[goose-ansi](https://github.com/rekanalar/goose-ansi)** — Writes SGR styling, 256 and truecolor palettes, OSC 8 hyperlinks and width-aware measuring and wrapping for terminal text, with a small C layer for TTY and size checks. 🏷 v1.0.1 · ✅ ✅ ✅
   `import ansi from "github.com/rekanalar/goose-ansi@v1.0.1";`
+- **[goose-bstr](https://github.com/sstadick/goose-bstr)** — Byte-string searching, splitting and transforming that works on arbitrary bytes, NUL and broken UTF-8 included, following Rust's bstr; uses goose-simd for fast search. 🏷 v0.4.0 · ❌ ❌⏳ ❌
+  `import bstr from "github.com/sstadick/goose-bstr@v0.4.0";`
 - **[goose-config](https://github.com/carabistouflette/goose-config)** — Typed settings library that parses JSON and TOML into layered stores with range checks and source labels. Reads no files itself; the host application supplies the layers, triggers reloads and decides precedence. ✅ ✅ ✅
   `import config from "github.com/carabistouflette/goose-config@main";`
 - **[goose-diff](https://github.com/carabistouflette/goose-diff)** — Byte-exact line diff library with explicit resource limits, returning minimal insertion and deletion edits, plus a separate opt-in sparse comparison strategy and unified patch rendering. 🏷 v0.1.0 · ✅ ✅ ✅
@@ -329,8 +331,6 @@ _Template engines, string utilities, parsing helpers, logging formats._
   `import unicode from "github.com/rekanalar/goose-unicode@v0.34.0";`
 - **[gooseneck](https://github.com/paulosuzart/gooseneck)** — A Handlebars-compatible template engine in pure Goose: compile a template once, then render it from typed structs or JSON with output tested against handlebars.js. ★ 2 · ✅ ✅ ✅
   `import gooseneck from "github.com/paulosuzart/gooseneck@main";`
-- **[goostr](https://github.com/sstadick/goose-bstr)** — Byte-string searching, splitting and transforming that works on arbitrary bytes, NUL and broken UTF-8 included, following Rust's bstr; uses goosimd for fast search. 🏷 v0.4.0 · ❌ ❌⏳ ❌
-  `import goostr from "github.com/sstadick/goose-bstr@v0.4.0";`
 - **[quill](https://github.com/rx-bob/quill)** — A structured logger that writes one complete line per call, with pretty, logfmt and JSON output, typed struct fields, scoped child contexts and a rotating file sink with an optional bounded async queue. ⚠️ no license · ✅ ✅⏳ ✅
   `import quill from "github.com/rx-bob/quill@main";`
 - **[sayable](https://github.com/dnf/sayable)** — Zero-dependency libraries that phrase ages, dates, durations and clock times the way people speak them, in 51 languages; the Goose versions cover age, date, duration and time with a CLI.
@@ -453,6 +453,10 @@ _Files and streams, processes, dates and times, command-line arguments, logging 
   `import glob from "github.com/carabistouflette/goose-glob@v0.1.0";`
 - **[goose-glob](https://github.com/rekanalar/goose-glob)** — Glob matching, path helpers and a filtered directory walk for Goose. Offers fnmatch-style single-name checks, capture of wildcard parts, and case-insensitive matching over Unicode letters, with a small C file for symlink detection. 🏷 v1.2.0 · ✅ ✅ ✅
   `import glob from "github.com/rekanalar/goose-glob@v1.2.0";`
+- **[goose-io](https://github.com/sstadick/goose-io)** — Synchronous file handles with buffered readers and writers and line reads that borrow from the buffer, tested with several C compilers on each OS. 🏷 v0.3.0 · ❌ ❌⏳ ❌
+  `import io from "github.com/sstadick/goose-io@v0.3.0";`
+- **[goose-opts](https://github.com/sstadick/goose-opts)** — Describes command-line options as fields of a struct and parses flags, values and positionals into it, generating help text from the field descriptions. ★ 1 · 🏷 v0.1.0 · ❌ ❌ ❌
+  `import opts from "github.com/sstadick/goose-opts@v0.1.0";`
 - **[goose-process](https://github.com/carabistouflette/goose-process)** — Spawns child programs through an argument vector with no shell involved, capturing bounded output, feeding stdin, adjusting the environment and enforcing timeouts. Live child handles and two-command pipelines are also available. 🏷 v0.1.0 · ✅ ✅ ✅
   `import process from "github.com/carabistouflette/goose-process@v0.1.0";`
 - **[goose-service](https://github.com/SorinS/goose-service)** — Runs a Goose program as a Windows service, systemd unit or launchd agent behind one API, and installs, starts and stops it from the same binary. A small C layer talks to the platform service manager. 🏷 v0.9.9 · ✅ ✅ ✅
@@ -469,10 +473,6 @@ _Files and streams, processes, dates and times, command-line arguments, logging 
   `import watch from "github.com/rekanalar/goose-watch@v1.1.0";`
 - **[goosemem](https://github.com/Xs-and-10s/goosemem)** — Bounded memory policies for Goose: a generation-checked handle pool with occupancy metrics, a root-owned byte arena with budgets, and scratch scopes, all with fixed logical ceilings. 🏷 v0.1.0 · ✅ ✅ ✅
   `import goosemem from "github.com/Xs-and-10s/goosemem@v0.1.0";`
-- **[goosio](https://github.com/sstadick/goose-io)** — Synchronous file handles with buffered readers and writers and line reads that borrow from the buffer, tested with several C compilers on each OS. 🏷 v0.3.0 · ❌ ❌⏳ ❌
-  `import goosio from "github.com/sstadick/goose-io@v0.3.0";`
-- **[goosopt](https://github.com/sstadick/goose-opts)** — Describes command-line options as fields of a struct and parses flags, values and positionals into it, generating help text from the field descriptions. ★ 1 · 🏷 v0.1.0 · ❌ ❌ ❌
-  `import goosopt from "github.com/sstadick/goose-opts@v0.1.0";`
 - **[goose-fs](https://github.com/carabistouflette/goose-fs)** _binding_ — Lets programs read whole files, list and inspect directories, stream through handles and rename entries, with paths and contents kept as raw bytes and every limit enforced explicitly. It wraps a small C layer for the system calls. ✅ ✅⏳ ✅
   `import fs from "github.com/carabistouflette/goose-fs@main";`
 - **[goose-os](https://github.com/SorinS/goose-os)** _binding_ — Operating-system calls for Goose across Windows, Linux and macOS: host and user info, file stat and descriptors, processes, and terminals, with a C layer over POSIX and Win32 APIs. 🏷 v0.9.9 · ✅ ✅ ✅
@@ -494,8 +494,8 @@ _Libraries that add programming models on top of Goose: effects, SIMD, generics 
 
 - **[goose-llm](https://github.com/ZHENGSY/goose-llm)** — A f32 tensor layer for transformer forward passes, with fused norms, softmax and SwiGLU gate kernels, GGUF-layout projections and a C ABI for zero-copy host calls. 🏷 v0.2.0 · ❌ ❌ ❌
   `import nn from "github.com/ZHENGSY/goose-llm@v0.2.0";`
-- **[goosimd](https://github.com/sstadick/goose-simd)** — Compares 16 or 32 bytes at once and turns the results into position masks; the author marks it an experimental placeholder whose API will change. 🏷 v0.3.0 · ❌ ❌ ❌
-  `import goosimd from "github.com/sstadick/goose-simd@v0.3.0";`
+- **[goose-simd](https://github.com/sstadick/goose-simd)** — Compares 16 or 32 bytes at once and turns the results into position masks; the author marks it an experimental placeholder whose API will change. 🏷 v0.3.0 · ❌ ❌ ❌
+  `import simd_bytes from "github.com/sstadick/goose-simd@v0.3.0";`
 - **[okay-goose](https://github.com/okay-effects/okay-goose)** _tool_ — Brings the okay language's typed algebraic effects to Goose: effects in function types, handlers and resumable functions lowered to flat values, with the front end itself written in Goose.
 
 ## Interop with other languages
@@ -567,7 +567,7 @@ _Test runners, assertion libraries, property testing, fuzzing._
 
 _API reference generators and doc testing._
 
-- **[goosdoc](https://github.com/sstadick/goose-doc)** _tool_ — Builds a Markdown API reference from doc comments, with signatures and source links, and runs the code examples in those comments as tests; a check mode keeps the committed reference current in CI. 🏷 v0.3.1 · ✅ ✅ ✅
+- **[goose-doc](https://github.com/sstadick/goose-doc)** _tool_ — Builds a Markdown API reference from doc comments, with signatures and source links, and runs the code examples in those comments as tests; a check mode keeps the committed reference current in CI. 🏷 v0.3.1 · ✅ ✅ ✅
 
 ## Formatting, linting and analysis
 
@@ -797,8 +797,8 @@ _Tutorials, guides, articles, notes, starter templates and example collections._
 
 ## How the index works
 
-- **How entries were found.** Repository, code and topic search across GitHub, every fork of `aardappel/goose`, the upstream issues, pull requests and discussions, and the links in the READMEs of verified Goose projects. Each candidate was kept or dropped by reading its files: projects that merely share the name (the `pressly/goose` migration tool, the `block/goose` agent and others) are excluded. The full record, with a reason for every decision, is in [`discovery/candidates.csv`](discovery/candidates.csv). A weekly scout repeats the search for what is new and opens an issue with a draft entry for each find, for a person to judge.
-- **What updates by itself.** Tags, stars, last commit, archived state and license are fetched daily; build status is tested weekly. Descriptions and categories change only by pull request.
+- **How entries were found.** Repository, code and topic search across GitHub, every fork of `aardappel/goose`, the upstream issues, pull requests and discussions, and the links in the READMEs of verified Goose projects. Each candidate was kept or dropped by reading its files: projects that merely share the name (the `pressly/goose` migration tool, the `block/goose` agent and others) are excluded. The full record, with a reason for every decision, is in [`discovery/candidates.csv`](discovery/candidates.csv). A weekly scout repeats the search for what is new, adds confident finds that pass validation, and opens an issue for doubtful ones.
+- **What updates by itself.** Tags, stars, last commit, archived state and license are fetched daily; build status is tested weekly. Edits to existing descriptions, categories and native requirements happen by pull request.
 - **Data for tools.** [`index.json`](index.json) (also at https://safdafang.github.io/goose-index/index.json) holds every entry with its import line, native requirements and build results. Its format is documented in [docs/index-json.md](docs/index-json.md) and versioned.
 
 ## Contributing
@@ -809,4 +809,4 @@ Adding a project is one file, `packages/<id>.toml`, in a pull request: see [CONT
 
 The code here (`scripts/`, `web/`, `.github/`) is [MIT](LICENSE); the entry data and descriptions (`packages/`, `data/`, this README and `index.json`) are [CC0 1.0](LICENSE). Listed projects keep their own licenses. Goose is a project of its own authors; this index is not affiliated with it.
 
-<sub>Generated 2026-12-17T11:43:59Z.</sub>
+<sub>Generated 2026-12-17T13:27:20Z.</sub>

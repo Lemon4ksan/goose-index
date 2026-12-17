@@ -2,8 +2,8 @@
  "$schema": "https://safdafang.github.io/goose-index/schema/index.schema.json",
  "format": "goose-index",
  "version": 1,
- "generated_at": "2026-12-17T11:43:59Z",
- "meta_fetched_at": "2026-12-17T11:43:59Z",
+ "generated_at": "2026-12-17T13:27:20Z",
+ "meta_fetched_at": "2026-12-17T13:27:20Z",
  "compat": {
   "goose": "v2026.6",
   "ran_at": "2026-12-15T05:37:16Z",
@@ -402,6 +402,91 @@
    }
   },
   {
+   "id": "sorins-httpgoose",
+   "name": "goose-http",
+   "kind": "package",
+   "category": "networking",
+   "tags": [
+    "http",
+    "http2",
+    "url",
+    "sans-io"
+   ],
+   "description": "HTTP/1.1 and HTTP/2 protocol code with no I/O of its own (parsing, framing, chunked bodies, URLs), so the caller owns the sockets; HTTPS comes from tlsgoose. Also part of gslib.",
+   "repo": "https://github.com/SorinS/goose-http",
+   "url": "https://github.com/SorinS/goose-http",
+   "page": "https://safdafang.github.io/goose-index/p/sorins-httpgoose/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.9.9",
+   "tag_count": 5,
+   "default_branch": "main",
+   "last_commit": "2026-12-15T22:25:14Z",
+   "created": "2026-10-29T16:07:34Z",
+   "stars": 0,
+   "license": "Apache-2.0",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": true,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:21Z"
+    },
+    "macos": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:14:29Z"
+    },
+    "windows": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:10:32Z"
+    }
+   },
+   "requires": [
+    {
+     "name": "crypto",
+     "source": "SorinS/goose-crypto@v0.9.8"
+    },
+    {
+     "name": "net",
+     "source": "SorinS/netgoose@v0.9.8"
+    },
+    {
+     "name": "ntlm",
+     "source": "SorinS/ntlmgoose@v0.9.8"
+    }
+   ],
+   "import": {
+    "name": "http",
+    "source": "github.com/SorinS/goose-http",
+    "ref": "v0.9.9",
+    "pinned": true,
+    "commit": "a19d2e856d38ac05f07b4354c8485f9adc3e0d77",
+    "line": "import http from \"github.com/SorinS/goose-http@v0.9.9\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
    "id": "bhare1985-goose-io",
    "name": "goose-io",
    "kind": "package",
@@ -630,6 +715,87 @@
     "pinned": false,
     "commit": null,
     "line": "import epoll from \"github.com/BHare1985/goose-io-epoll@main\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
+   "id": "sorins-ldapgoose",
+   "name": "goose-ldap",
+   "kind": "package",
+   "category": "networking",
+   "tags": [
+    "ldap",
+    "ber",
+    "directory",
+    "sans-io"
+   ],
+   "description": "An LDAPv3 client modelled on go-ldap that encodes requests and decodes responses without touching sockets, with command-line tools mirroring the OpenLDAP utilities.",
+   "repo": "https://github.com/SorinS/goose-ldap",
+   "url": "https://github.com/SorinS/goose-ldap",
+   "page": "https://safdafang.github.io/goose-index/p/sorins-ldapgoose/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.9.9",
+   "tag_count": 5,
+   "default_branch": "main",
+   "last_commit": "2026-12-15T22:25:13Z",
+   "created": "2026-10-27T15:01:58Z",
+   "stars": 0,
+   "license": "Apache-2.0",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": true,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:04Z"
+    },
+    "macos": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.5",
+     "ran_at": "2026-12-07T14:32:09Z"
+    },
+    "windows": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:08:54Z"
+    }
+   },
+   "requires": [
+    {
+     "name": "crypto",
+     "source": "SorinS/goose-crypto@v0.9.8"
+    },
+    {
+     "name": "net",
+     "source": "SorinS/netgoose@v0.9.8"
+    }
+   ],
+   "import": {
+    "name": "ldap",
+    "source": "github.com/SorinS/goose-ldap",
+    "ref": "v0.9.9",
+    "pinned": true,
+    "commit": "39729169d80d9e247b191135352e0cbf0d3f1f02",
+    "line": "import ldap from \"github.com/SorinS/goose-ldap@v0.9.9\";",
     "modules": [],
     "subdir": null
    }
@@ -1201,6 +1367,115 @@
    }
   },
   {
+   "id": "sorins-websocketgoose",
+   "name": "goose-websocket",
+   "kind": "package",
+   "category": "networking",
+   "tags": [
+    "websocket",
+    "rfc6455",
+    "permessage-deflate",
+    "wss",
+    "autobahn"
+   ],
+   "description": "Client and server WebSocket support with RFC 6455 framing, permessage-deflate and TLS, plus a pure protocol core usable over caller-supplied bytes. Includes wscat and echo command-line tools.",
+   "repo": "https://github.com/SorinS/goose-websocket",
+   "url": "https://github.com/SorinS/goose-websocket",
+   "page": "https://safdafang.github.io/goose-index/p/sorins-websocketgoose/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.9.5",
+   "tag_count": 2,
+   "default_branch": "main",
+   "last_commit": "2026-11-28T23:53:43Z",
+   "created": "2026-11-19T20:20:13Z",
+   "stars": 0,
+   "license": "Apache-2.0",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "fail",
+     "ref": "v0.9.5",
+     "stage": "check",
+     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:08:06Z"
+    },
+    "macos": {
+     "status": "fail",
+     "ref": "v0.9.5",
+     "stage": "check",
+     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:11:41Z"
+    },
+    "windows": {
+     "status": "fail",
+     "ref": "v0.9.5",
+     "stage": "check",
+     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:05:55Z"
+    }
+   },
+   "requires": [
+    {
+     "name": "asn1",
+     "source": "SorinS/asn1goose@v0.9.5"
+    },
+    {
+     "name": "bignum",
+     "source": "SorinS/bigmongoose@v0.9.5"
+    },
+    {
+     "name": "compress",
+     "source": "SorinS/compressgoose@v0.9.5"
+    },
+    {
+     "name": "http",
+     "source": "SorinS/httpgoose@v0.9.5"
+    },
+    {
+     "name": "net",
+     "source": "SorinS/netgoose@v0.9.5"
+    },
+    {
+     "name": "ntlm",
+     "source": "SorinS/ntlmgoose@v0.9.5"
+    },
+    {
+     "name": "tls",
+     "source": "SorinS/tlsgoose@v0.9.5"
+    },
+    {
+     "name": "x509",
+     "source": "SorinS/x509goose@v0.9.5"
+    }
+   ],
+   "import": {
+    "name": "websocket",
+    "source": "github.com/SorinS/goose-websocket",
+    "ref": "v0.9.5",
+    "pinned": true,
+    "commit": "b77d99c539a7b62db7e3f028fd852de0af03ff6d",
+    "line": "import websocket from \"github.com/SorinS/goose-websocket@v0.9.5\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
    "id": "lemon4ksan-goose-wing",
    "name": "goose-wing",
    "kind": "package",
@@ -1734,172 +2009,6 @@
    }
   },
   {
-   "id": "sorins-httpgoose",
-   "name": "httpgoose",
-   "kind": "package",
-   "category": "networking",
-   "tags": [
-    "http",
-    "http2",
-    "url",
-    "sans-io"
-   ],
-   "description": "HTTP/1.1 and HTTP/2 protocol code with no I/O of its own (parsing, framing, chunked bodies, URLs), so the caller owns the sockets; HTTPS comes from tlsgoose. Also part of gslib.",
-   "repo": "https://github.com/SorinS/goose-http",
-   "url": "https://github.com/SorinS/goose-http",
-   "page": "https://safdafang.github.io/goose-index/p/sorins-httpgoose/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.9.9",
-   "tag_count": 5,
-   "default_branch": "main",
-   "last_commit": "2026-12-15T22:25:14Z",
-   "created": "2026-10-29T16:07:34Z",
-   "stars": 0,
-   "license": "Apache-2.0",
-   "license_source": "github",
-   "platforms": [],
-   "native": {
-    "c": true,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:21Z"
-    },
-    "macos": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:14:29Z"
-    },
-    "windows": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:10:32Z"
-    }
-   },
-   "requires": [
-    {
-     "name": "crypto",
-     "source": "SorinS/goose-crypto@v0.9.8"
-    },
-    {
-     "name": "net",
-     "source": "SorinS/netgoose@v0.9.8"
-    },
-    {
-     "name": "ntlm",
-     "source": "SorinS/ntlmgoose@v0.9.8"
-    }
-   ],
-   "import": {
-    "name": "http",
-    "source": "github.com/SorinS/goose-http",
-    "ref": "v0.9.9",
-    "pinned": true,
-    "commit": "a19d2e856d38ac05f07b4354c8485f9adc3e0d77",
-    "line": "import http from \"github.com/SorinS/goose-http@v0.9.9\";",
-    "modules": [],
-    "subdir": null
-   }
-  },
-  {
-   "id": "sorins-ldapgoose",
-   "name": "ldapgoose",
-   "kind": "package",
-   "category": "networking",
-   "tags": [
-    "ldap",
-    "ber",
-    "directory",
-    "sans-io"
-   ],
-   "description": "An LDAPv3 client modelled on go-ldap that encodes requests and decodes responses without touching sockets, with command-line tools mirroring the OpenLDAP utilities.",
-   "repo": "https://github.com/SorinS/goose-ldap",
-   "url": "https://github.com/SorinS/goose-ldap",
-   "page": "https://safdafang.github.io/goose-index/p/sorins-ldapgoose/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.9.9",
-   "tag_count": 5,
-   "default_branch": "main",
-   "last_commit": "2026-12-15T22:25:13Z",
-   "created": "2026-10-27T15:01:58Z",
-   "stars": 0,
-   "license": "Apache-2.0",
-   "license_source": "github",
-   "platforms": [],
-   "native": {
-    "c": true,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:04Z"
-    },
-    "macos": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:09Z"
-    },
-    "windows": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:08:54Z"
-    }
-   },
-   "requires": [
-    {
-     "name": "crypto",
-     "source": "SorinS/goose-crypto@v0.9.8"
-    },
-    {
-     "name": "net",
-     "source": "SorinS/netgoose@v0.9.8"
-    }
-   ],
-   "import": {
-    "name": "ldap",
-    "source": "github.com/SorinS/goose-ldap",
-    "ref": "v0.9.9",
-    "pinned": true,
-    "commit": "39729169d80d9e247b191135352e0cbf0d3f1f02",
-    "line": "import ldap from \"github.com/SorinS/goose-ldap@v0.9.9\";",
-    "modules": [],
-    "subdir": null
-   }
-  },
-  {
    "id": "jdrobertso-net",
    "name": "net",
    "kind": "package",
@@ -2406,115 +2515,6 @@
     "pinned": false,
     "commit": null,
     "line": "import tcprouter from \"github.com/BHare1985/goose-io-tcpproxy@main\";",
-    "modules": [],
-    "subdir": null
-   }
-  },
-  {
-   "id": "sorins-websocketgoose",
-   "name": "websocketgoose",
-   "kind": "package",
-   "category": "networking",
-   "tags": [
-    "websocket",
-    "rfc6455",
-    "permessage-deflate",
-    "wss",
-    "autobahn"
-   ],
-   "description": "Client and server WebSocket support with RFC 6455 framing, permessage-deflate and TLS, plus a pure protocol core usable over caller-supplied bytes. Includes wscat and echo command-line tools.",
-   "repo": "https://github.com/SorinS/goose-websocket",
-   "url": "https://github.com/SorinS/goose-websocket",
-   "page": "https://safdafang.github.io/goose-index/p/sorins-websocketgoose/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.9.5",
-   "tag_count": 2,
-   "default_branch": "main",
-   "last_commit": "2026-11-28T23:53:43Z",
-   "created": "2026-11-19T20:20:13Z",
-   "stars": 0,
-   "license": "Apache-2.0",
-   "license_source": "github",
-   "platforms": [],
-   "native": {
-    "c": false,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "fail",
-     "ref": "v0.9.5",
-     "stage": "check",
-     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:08:06Z"
-    },
-    "macos": {
-     "status": "fail",
-     "ref": "v0.9.5",
-     "stage": "check",
-     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:11:41Z"
-    },
-    "windows": {
-     "status": "fail",
-     "ref": "v0.9.5",
-     "stage": "check",
-     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:05:55Z"
-    }
-   },
-   "requires": [
-    {
-     "name": "asn1",
-     "source": "SorinS/asn1goose@v0.9.5"
-    },
-    {
-     "name": "bignum",
-     "source": "SorinS/bigmongoose@v0.9.5"
-    },
-    {
-     "name": "compress",
-     "source": "SorinS/compressgoose@v0.9.5"
-    },
-    {
-     "name": "http",
-     "source": "SorinS/httpgoose@v0.9.5"
-    },
-    {
-     "name": "net",
-     "source": "SorinS/netgoose@v0.9.5"
-    },
-    {
-     "name": "ntlm",
-     "source": "SorinS/ntlmgoose@v0.9.5"
-    },
-    {
-     "name": "tls",
-     "source": "SorinS/tlsgoose@v0.9.5"
-    },
-    {
-     "name": "x509",
-     "source": "SorinS/x509goose@v0.9.5"
-    }
-   ],
-   "import": {
-    "name": "websocket",
-    "source": "github.com/SorinS/goose-websocket",
-    "ref": "v0.9.5",
-    "pinned": true,
-    "commit": "b77d99c539a7b62db7e3f028fd852de0af03ff6d",
-    "line": "import websocket from \"github.com/SorinS/goose-websocket@v0.9.5\";",
     "modules": [],
     "subdir": null
    }
@@ -3450,6 +3450,100 @@
    }
   },
   {
+   "id": "sorins-kmipgoose",
+   "name": "goose-kmip",
+   "kind": "package",
+   "category": "crypto-and-security",
+   "tags": [
+    "kmip",
+    "key-management",
+    "ttlv",
+    "tls",
+    "hsm"
+   ],
+   "description": "A KMIP 1.0 to 2.1 implementation with both client and server sides, covering TTLV, the XML and JSON encodings, wrapped and split keys, and an in-memory key manager with strict decoding.",
+   "repo": "https://github.com/SorinS/goose-kmip",
+   "url": "https://github.com/SorinS/goose-kmip",
+   "page": "https://safdafang.github.io/goose-index/p/sorins-kmipgoose/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.9.9",
+   "tag_count": 4,
+   "default_branch": "main",
+   "last_commit": "2026-12-15T22:25:16Z",
+   "created": "2026-11-19T20:21:47Z",
+   "stars": 0,
+   "license": "Apache-2.0",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:04Z"
+    },
+    "macos": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.5",
+     "ran_at": "2026-12-07T14:32:08Z"
+    },
+    "windows": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:08:52Z"
+    }
+   },
+   "requires": [
+    {
+     "name": "crypto",
+     "source": "SorinS/goose-crypto@v0.9.8"
+    },
+    {
+     "name": "http",
+     "source": "SorinS/httpgoose@v0.9.8"
+    },
+    {
+     "name": "net",
+     "source": "SorinS/netgoose@v0.9.8"
+    },
+    {
+     "name": "ntlm",
+     "source": "SorinS/ntlmgoose@v0.9.8"
+    },
+    {
+     "name": "xml",
+     "source": "SorinS/xmlgoose@v0.9.8"
+    }
+   ],
+   "import": {
+    "name": "kmip",
+    "source": "github.com/SorinS/goose-kmip",
+    "ref": "v0.9.9",
+    "pinned": true,
+    "commit": "a0fef04e876d461e9b3824dd60d3ab8dad9bb062",
+    "line": "import kmip from \"github.com/SorinS/goose-kmip@v0.9.9\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
    "id": "sorins-goose-krb5",
    "name": "goose-krb5",
    "kind": "package",
@@ -3694,6 +3788,94 @@
    }
   },
   {
+   "id": "sorins-sshgoose",
+   "name": "goose-ssh",
+   "kind": "package",
+   "category": "crypto-and-security",
+   "tags": [
+    "ssh",
+    "sftp",
+    "scp",
+    "sans-io"
+   ],
+   "description": "The SSH protocol after Go's x/crypto/ssh, with no I/O of its own, shipped with a client, server, scp, an SFTP server and a key generator built on it.",
+   "repo": "https://github.com/SorinS/goose-ssh",
+   "url": "https://github.com/SorinS/goose-ssh",
+   "page": "https://safdafang.github.io/goose-index/p/sorins-sshgoose/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.9.5",
+   "tag_count": 3,
+   "default_branch": "main",
+   "last_commit": "2026-11-28T23:53:41Z",
+   "created": "2026-10-27T09:08:22Z",
+   "stars": 0,
+   "license": "Apache-2.0",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": true,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "fail",
+     "ref": "v0.9.5",
+     "stage": "check",
+     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:22Z"
+    },
+    "macos": {
+     "status": "fail",
+     "ref": "v0.9.5",
+     "stage": "check",
+     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:14:29Z"
+    },
+    "windows": {
+     "status": "fail",
+     "ref": "v0.9.5",
+     "stage": "check",
+     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:10:33Z"
+    }
+   },
+   "requires": [
+    {
+     "name": "asn1",
+     "source": "SorinS/asn1goose@v0.9.5"
+    },
+    {
+     "name": "bignum",
+     "source": "SorinS/bigmongoose@v0.9.5"
+    },
+    {
+     "name": "x509",
+     "source": "SorinS/x509goose@v0.9.5"
+    }
+   ],
+   "import": {
+    "name": "ssh",
+    "source": "github.com/SorinS/goose-ssh",
+    "ref": "v0.9.5",
+    "pinned": true,
+    "commit": "eaedd9fe60d8f3f2730870900444a42e12296e29",
+    "line": "import ssh from \"github.com/SorinS/goose-ssh@v0.9.5\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
    "id": "sorins-goose-sspi",
    "name": "goose-sspi",
    "kind": "package",
@@ -3852,274 +4034,8 @@
    }
   },
   {
-   "id": "sorins-gslib",
-   "name": "gslib",
-   "kind": "package",
-   "category": "crypto-and-security",
-   "tags": [
-    "batteries",
-    "crypto",
-    "tls",
-    "ssh",
-    "http",
-    "ldap",
-    "yaml",
-    "compress"
-   ],
-   "description": "A batteries-included collection modelled on Go's standard library: big numbers and crypto, X.509, TLS, SSH, Kerberos, HTTP/1.1 and HTTP/2, LDAP, ASN.1, YAML and compression, versioned as one package. Supersedes the author's separate repositories.",
-   "repo": "https://github.com/SorinS/gslib",
-   "url": "https://github.com/SorinS/gslib",
-   "page": "https://safdafang.github.io/goose-index/p/sorins-gslib/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.9.9",
-   "tag_count": 10,
-   "default_branch": "main",
-   "last_commit": "2026-12-15T22:25:06Z",
-   "created": "2026-10-31T10:47:22Z",
-   "stars": 5,
-   "license": "Apache-2.0",
-   "license_source": "github",
-   "platforms": [
-    "linux",
-    "macos"
-   ],
-   "native": {
-    "c": true,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:20Z"
-    },
-    "macos": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:14:27Z"
-    },
-    "windows": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:10:30Z"
-    }
-   },
-   "requires": [
-    {
-     "name": "crypto",
-     "source": "SorinS/goose-crypto@v0.9.8"
-    }
-   ],
-   "import": {
-    "name": "gslib",
-    "source": "github.com/SorinS/gslib",
-    "ref": "v0.9.9",
-    "pinned": true,
-    "commit": "1c23e17c87a71ffdc021ec5b128122d83a33d0a8",
-    "line": "import gslib from \"github.com/SorinS/gslib@v0.9.9\";",
-    "modules": [],
-    "subdir": null
-   }
-  },
-  {
-   "id": "sorins-kmipgoose",
-   "name": "kmipgoose",
-   "kind": "package",
-   "category": "crypto-and-security",
-   "tags": [
-    "kmip",
-    "key-management",
-    "ttlv",
-    "tls",
-    "hsm"
-   ],
-   "description": "A KMIP 1.0 to 2.1 implementation with both client and server sides, covering TTLV, the XML and JSON encodings, wrapped and split keys, and an in-memory key manager with strict decoding.",
-   "repo": "https://github.com/SorinS/goose-kmip",
-   "url": "https://github.com/SorinS/goose-kmip",
-   "page": "https://safdafang.github.io/goose-index/p/sorins-kmipgoose/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.9.9",
-   "tag_count": 4,
-   "default_branch": "main",
-   "last_commit": "2026-12-15T22:25:16Z",
-   "created": "2026-11-19T20:21:47Z",
-   "stars": 0,
-   "license": "Apache-2.0",
-   "license_source": "github",
-   "platforms": [],
-   "native": {
-    "c": false,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:04Z"
-    },
-    "macos": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:08Z"
-    },
-    "windows": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:08:52Z"
-    }
-   },
-   "requires": [
-    {
-     "name": "crypto",
-     "source": "SorinS/goose-crypto@v0.9.8"
-    },
-    {
-     "name": "http",
-     "source": "SorinS/httpgoose@v0.9.8"
-    },
-    {
-     "name": "net",
-     "source": "SorinS/netgoose@v0.9.8"
-    },
-    {
-     "name": "ntlm",
-     "source": "SorinS/ntlmgoose@v0.9.8"
-    },
-    {
-     "name": "xml",
-     "source": "SorinS/xmlgoose@v0.9.8"
-    }
-   ],
-   "import": {
-    "name": "kmip",
-    "source": "github.com/SorinS/goose-kmip",
-    "ref": "v0.9.9",
-    "pinned": true,
-    "commit": "a0fef04e876d461e9b3824dd60d3ab8dad9bb062",
-    "line": "import kmip from \"github.com/SorinS/goose-kmip@v0.9.9\";",
-    "modules": [],
-    "subdir": null
-   }
-  },
-  {
-   "id": "sorins-sshgoose",
-   "name": "sshgoose",
-   "kind": "package",
-   "category": "crypto-and-security",
-   "tags": [
-    "ssh",
-    "sftp",
-    "scp",
-    "sans-io"
-   ],
-   "description": "The SSH protocol after Go's x/crypto/ssh, with no I/O of its own, shipped with a client, server, scp, an SFTP server and a key generator built on it.",
-   "repo": "https://github.com/SorinS/goose-ssh",
-   "url": "https://github.com/SorinS/goose-ssh",
-   "page": "https://safdafang.github.io/goose-index/p/sorins-sshgoose/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.9.5",
-   "tag_count": 3,
-   "default_branch": "main",
-   "last_commit": "2026-11-28T23:53:41Z",
-   "created": "2026-10-27T09:08:22Z",
-   "stars": 0,
-   "license": "Apache-2.0",
-   "license_source": "github",
-   "platforms": [],
-   "native": {
-    "c": true,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "fail",
-     "ref": "v0.9.5",
-     "stage": "check",
-     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:22Z"
-    },
-    "macos": {
-     "status": "fail",
-     "ref": "v0.9.5",
-     "stage": "check",
-     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:14:29Z"
-    },
-    "windows": {
-     "status": "fail",
-     "ref": "v0.9.5",
-     "stage": "check",
-     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:10:33Z"
-    }
-   },
-   "requires": [
-    {
-     "name": "asn1",
-     "source": "SorinS/asn1goose@v0.9.5"
-    },
-    {
-     "name": "bignum",
-     "source": "SorinS/bigmongoose@v0.9.5"
-    },
-    {
-     "name": "x509",
-     "source": "SorinS/x509goose@v0.9.5"
-    }
-   ],
-   "import": {
-    "name": "ssh",
-    "source": "github.com/SorinS/goose-ssh",
-    "ref": "v0.9.5",
-    "pinned": true,
-    "commit": "eaedd9fe60d8f3f2730870900444a42e12296e29",
-    "line": "import ssh from \"github.com/SorinS/goose-ssh@v0.9.5\";",
-    "modules": [],
-    "subdir": null
-   }
-  },
-  {
    "id": "sorins-tlsgoose",
-   "name": "tlsgoose",
+   "name": "goose-tls",
    "kind": "package",
    "category": "crypto-and-security",
    "tags": [
@@ -4208,7 +4124,7 @@
   },
   {
    "id": "sorins-x509goose",
-   "name": "x509goose",
+   "name": "goose-x509",
    "kind": "package",
    "category": "crypto-and-security",
    "tags": [
@@ -4286,6 +4202,90 @@
     "pinned": true,
     "commit": "1d8ff5bfc0528821e010d6963e26fefe4a01551b",
     "line": "import x509 from \"github.com/SorinS/goose-x509@v0.9.5\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
+   "id": "sorins-gslib",
+   "name": "gslib",
+   "kind": "package",
+   "category": "crypto-and-security",
+   "tags": [
+    "batteries",
+    "crypto",
+    "tls",
+    "ssh",
+    "http",
+    "ldap",
+    "yaml",
+    "compress"
+   ],
+   "description": "A batteries-included collection modelled on Go's standard library: big numbers and crypto, X.509, TLS, SSH, Kerberos, HTTP/1.1 and HTTP/2, LDAP, ASN.1, YAML and compression, versioned as one package. Supersedes the author's separate repositories.",
+   "repo": "https://github.com/SorinS/gslib",
+   "url": "https://github.com/SorinS/gslib",
+   "page": "https://safdafang.github.io/goose-index/p/sorins-gslib/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.9.9",
+   "tag_count": 10,
+   "default_branch": "main",
+   "last_commit": "2026-12-15T22:25:06Z",
+   "created": "2026-10-31T10:47:22Z",
+   "stars": 5,
+   "license": "Apache-2.0",
+   "license_source": "github",
+   "platforms": [
+    "linux",
+    "macos"
+   ],
+   "native": {
+    "c": true,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:20Z"
+    },
+    "macos": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:14:27Z"
+    },
+    "windows": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:10:30Z"
+    }
+   },
+   "requires": [
+    {
+     "name": "crypto",
+     "source": "SorinS/goose-crypto@v0.9.8"
+    }
+   ],
+   "import": {
+    "name": "gslib",
+    "source": "github.com/SorinS/gslib",
+    "ref": "v0.9.9",
+    "pinned": true,
+    "commit": "1c23e17c87a71ffdc021ec5b128122d83a33d0a8",
+    "line": "import gslib from \"github.com/SorinS/gslib@v0.9.9\";",
     "modules": [],
     "subdir": null
    }
@@ -6441,7 +6441,7 @@
   },
   {
    "id": "sorins-asn1goose",
-   "name": "asn1goose",
+   "name": "goose-asn1",
    "kind": "package",
    "category": "encoding-and-serialization",
    "tags": [
@@ -8003,6 +8003,159 @@
    }
   },
   {
+   "id": "sorins-xmlgoose",
+   "name": "goose-xml",
+   "kind": "package",
+   "category": "encoding-and-serialization",
+   "tags": [
+    "xml",
+    "xml-dsig",
+    "xml-enc",
+    "c14n",
+    "saml"
+   ],
+   "description": "An XML parser, builder and writer that refuses DTDs and entities, with canonicalization, XML Signature and XML Encryption modules built on the crypto library for signed documents from untrusted sources.",
+   "repo": "https://github.com/SorinS/goose-xml",
+   "url": "https://github.com/SorinS/goose-xml",
+   "page": "https://safdafang.github.io/goose-index/p/sorins-xmlgoose/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.9.9",
+   "tag_count": 4,
+   "default_branch": "main",
+   "last_commit": "2026-12-15T22:25:09Z",
+   "created": "2026-11-19T21:48:36Z",
+   "stars": 0,
+   "license": "Apache-2.0",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:22Z"
+    },
+    "macos": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:14:30Z"
+    },
+    "windows": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:10:35Z"
+    }
+   },
+   "requires": [
+    {
+     "name": "crypto",
+     "source": "SorinS/goose-crypto@v0.9.8"
+    }
+   ],
+   "import": {
+    "name": "xml",
+    "source": "github.com/SorinS/goose-xml",
+    "ref": "v0.9.9",
+    "pinned": true,
+    "commit": "e31eaa7897f0d3440d812514ed593712dd2537b1",
+    "line": "import xml from \"github.com/SorinS/goose-xml@v0.9.9\";",
+    "modules": [
+     "xml.dsig",
+     "xml.enc",
+     "xml.c14n"
+    ],
+    "subdir": null
+   }
+  },
+  {
+   "id": "sorins-yamlgoose",
+   "name": "goose-yaml",
+   "kind": "package",
+   "category": "encoding-and-serialization",
+   "tags": [
+    "yaml",
+    "parser",
+    "go-yaml"
+   ],
+   "description": "A YAML 1.2 reader and writer ported from Go's yaml.v3 (and its libyaml core), accepting and rejecting exactly what yaml.v3 does; the API mirrors the standard json module.",
+   "repo": "https://github.com/SorinS/goose-yaml",
+   "url": "https://github.com/SorinS/goose-yaml",
+   "page": "https://safdafang.github.io/goose-index/p/sorins-yamlgoose/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.9.9",
+   "tag_count": 5,
+   "default_branch": "main",
+   "last_commit": "2026-12-15T22:25:09Z",
+   "created": "2026-10-28T10:06:45Z",
+   "stars": 0,
+   "license": "Apache-2.0",
+   "license_source": "github",
+   "platforms": [],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:23Z"
+    },
+    "macos": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:14:31Z"
+    },
+    "windows": {
+     "status": "pass",
+     "ref": "v0.9.8",
+     "stage": "build",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:10:36Z"
+    }
+   },
+   "requires": [],
+   "import": {
+    "name": "yaml",
+    "source": "github.com/SorinS/goose-yaml",
+    "ref": "v0.9.9",
+    "pinned": true,
+    "commit": "cb24c90882402082ce5a8a50782635fac4584186",
+    "line": "import yaml from \"github.com/SorinS/goose-yaml@v0.9.9\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
    "id": "levkoldas-goose-wire",
    "name": "goose_wire",
    "kind": "package",
@@ -8220,159 +8373,6 @@
     "line": null,
     "modules": [],
     "subdir": "src"
-   }
-  },
-  {
-   "id": "sorins-xmlgoose",
-   "name": "xmlgoose",
-   "kind": "package",
-   "category": "encoding-and-serialization",
-   "tags": [
-    "xml",
-    "xml-dsig",
-    "xml-enc",
-    "c14n",
-    "saml"
-   ],
-   "description": "An XML parser, builder and writer that refuses DTDs and entities, with canonicalization, XML Signature and XML Encryption modules built on the crypto library for signed documents from untrusted sources.",
-   "repo": "https://github.com/SorinS/goose-xml",
-   "url": "https://github.com/SorinS/goose-xml",
-   "page": "https://safdafang.github.io/goose-index/p/sorins-xmlgoose/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.9.9",
-   "tag_count": 4,
-   "default_branch": "main",
-   "last_commit": "2026-12-15T22:25:09Z",
-   "created": "2026-11-19T21:48:36Z",
-   "stars": 0,
-   "license": "Apache-2.0",
-   "license_source": "github",
-   "platforms": [],
-   "native": {
-    "c": false,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:22Z"
-    },
-    "macos": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:14:30Z"
-    },
-    "windows": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:10:35Z"
-    }
-   },
-   "requires": [
-    {
-     "name": "crypto",
-     "source": "SorinS/goose-crypto@v0.9.8"
-    }
-   ],
-   "import": {
-    "name": "xml",
-    "source": "github.com/SorinS/goose-xml",
-    "ref": "v0.9.9",
-    "pinned": true,
-    "commit": "e31eaa7897f0d3440d812514ed593712dd2537b1",
-    "line": "import xml from \"github.com/SorinS/goose-xml@v0.9.9\";",
-    "modules": [
-     "xml.dsig",
-     "xml.enc",
-     "xml.c14n"
-    ],
-    "subdir": null
-   }
-  },
-  {
-   "id": "sorins-yamlgoose",
-   "name": "yamlgoose",
-   "kind": "package",
-   "category": "encoding-and-serialization",
-   "tags": [
-    "yaml",
-    "parser",
-    "go-yaml"
-   ],
-   "description": "A YAML 1.2 reader and writer ported from Go's yaml.v3 (and its libyaml core), accepting and rejecting exactly what yaml.v3 does; the API mirrors the standard json module.",
-   "repo": "https://github.com/SorinS/goose-yaml",
-   "url": "https://github.com/SorinS/goose-yaml",
-   "page": "https://safdafang.github.io/goose-index/p/sorins-yamlgoose/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.9.9",
-   "tag_count": 5,
-   "default_branch": "main",
-   "last_commit": "2026-12-15T22:25:09Z",
-   "created": "2026-10-28T10:06:45Z",
-   "stars": 0,
-   "license": "Apache-2.0",
-   "license_source": "github",
-   "platforms": [],
-   "native": {
-    "c": false,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:23Z"
-    },
-    "macos": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:14:31Z"
-    },
-    "windows": {
-     "status": "pass",
-     "ref": "v0.9.8",
-     "stage": "build",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:10:36Z"
-    }
-   },
-   "requires": [],
-   "import": {
-    "name": "yaml",
-    "source": "github.com/SorinS/goose-yaml",
-    "ref": "v0.9.9",
-    "pinned": true,
-    "commit": "cb24c90882402082ce5a8a50782635fac4584186",
-    "line": "import yaml from \"github.com/SorinS/goose-yaml@v0.9.9\";",
-    "modules": [],
-    "subdir": null
    }
   },
   {
@@ -8785,6 +8785,86 @@
     "pinned": true,
     "commit": "f20296e64fc5e09708b0392549306d81a317049a",
     "line": "import ansi from \"github.com/rekanalar/goose-ansi@v1.0.1\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
+   "id": "sstadick-goostr",
+   "name": "goose-bstr",
+   "kind": "package",
+   "category": "text-and-templates",
+   "tags": [
+    "strings",
+    "bytes",
+    "search",
+    "utf8",
+    "simd"
+   ],
+   "description": "Byte-string searching, splitting and transforming that works on arbitrary bytes, NUL and broken UTF-8 included, following Rust's bstr; uses goose-simd for fast search.",
+   "repo": "https://github.com/sstadick/goose-bstr",
+   "url": "https://github.com/sstadick/goose-bstr",
+   "page": "https://safdafang.github.io/goose-index/p/sstadick-goostr/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.4.0",
+   "tag_count": 6,
+   "default_branch": "main",
+   "last_commit": "2026-12-08T10:53:30Z",
+   "created": "2026-10-29T13:52:08Z",
+   "stars": 0,
+   "license": "MIT",
+   "license_source": "github",
+   "platforms": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "fail",
+     "ref": "v0.4.0",
+     "stage": "check",
+     "detail": "probe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:28Z"
+    },
+    "macos": {
+     "status": "fail",
+     "ref": "v0.4.0",
+     "stage": "check",
+     "detail": "probe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose",
+     "goose": "v2026.5",
+     "ran_at": "2026-12-07T14:32:41Z"
+    },
+    "windows": {
+     "status": "fail",
+     "ref": "v0.4.0",
+     "stage": "check",
+     "detail": "probe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:13Z"
+    }
+   },
+   "requires": [],
+   "import": {
+    "name": "bstr",
+    "source": "github.com/sstadick/goose-bstr",
+    "ref": "v0.4.0",
+    "pinned": true,
+    "commit": "00735914337fee969d3afa4ac204771121d5f5d2",
+    "line": "import bstr from \"github.com/sstadick/goose-bstr@v0.4.0\";",
     "modules": [],
     "subdir": null
    }
@@ -9818,86 +9898,6 @@
     "pinned": false,
     "commit": null,
     "line": "import gooseneck from \"github.com/paulosuzart/gooseneck@main\";",
-    "modules": [],
-    "subdir": null
-   }
-  },
-  {
-   "id": "sstadick-goostr",
-   "name": "goostr",
-   "kind": "package",
-   "category": "text-and-templates",
-   "tags": [
-    "strings",
-    "bytes",
-    "search",
-    "utf8",
-    "simd"
-   ],
-   "description": "Byte-string searching, splitting and transforming that works on arbitrary bytes, NUL and broken UTF-8 included, following Rust's bstr; uses goosimd for fast search.",
-   "repo": "https://github.com/sstadick/goose-bstr",
-   "url": "https://github.com/sstadick/goose-bstr",
-   "page": "https://safdafang.github.io/goose-index/p/sstadick-goostr/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.4.0",
-   "tag_count": 6,
-   "default_branch": "main",
-   "last_commit": "2026-12-08T10:53:30Z",
-   "created": "2026-10-29T13:52:08Z",
-   "stars": 0,
-   "license": "MIT",
-   "license_source": "github",
-   "platforms": [
-    "linux",
-    "macos",
-    "windows"
-   ],
-   "native": {
-    "c": false,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "fail",
-     "ref": "v0.4.0",
-     "stage": "check",
-     "detail": "probe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:28Z"
-    },
-    "macos": {
-     "status": "fail",
-     "ref": "v0.4.0",
-     "stage": "check",
-     "detail": "probe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:41Z"
-    },
-    "windows": {
-     "status": "fail",
-     "ref": "v0.4.0",
-     "stage": "check",
-     "detail": "probe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:13Z"
-    }
-   },
-   "requires": [],
-   "import": {
-    "name": "goostr",
-    "source": "github.com/sstadick/goose-bstr",
-    "ref": "v0.4.0",
-    "pinned": true,
-    "commit": "00735914337fee969d3afa4ac204771121d5f5d2",
-    "line": "import goostr from \"github.com/sstadick/goose-bstr@v0.4.0\";",
     "modules": [],
     "subdir": null
    }
@@ -14126,6 +14126,162 @@
    }
   },
   {
+   "id": "sstadick-goosio",
+   "name": "goose-io",
+   "kind": "package",
+   "category": "os-and-system",
+   "tags": [
+    "files",
+    "io",
+    "buffered",
+    "lines"
+   ],
+   "description": "Synchronous file handles with buffered readers and writers and line reads that borrow from the buffer, tested with several C compilers on each OS.",
+   "repo": "https://github.com/sstadick/goose-io",
+   "url": "https://github.com/sstadick/goose-io",
+   "page": "https://safdafang.github.io/goose-index/p/sstadick-goosio/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.3.0",
+   "tag_count": 5,
+   "default_branch": "main",
+   "last_commit": "2026-12-08T10:53:34Z",
+   "created": "2026-11-02T20:15:16Z",
+   "stars": 0,
+   "license": "MIT",
+   "license_source": "github",
+   "platforms": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "native": {
+    "c": true,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "fail",
+     "ref": "v0.3.0",
+     "stage": "check",
+     "detail": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:27Z"
+    },
+    "macos": {
+     "status": "fail",
+     "ref": "v0.3.0",
+     "stage": "check",
+     "detail": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose",
+     "goose": "v2026.5",
+     "ran_at": "2026-12-07T14:32:40Z"
+    },
+    "windows": {
+     "status": "fail",
+     "ref": "v0.3.0",
+     "stage": "check",
+     "detail": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:12Z"
+    }
+   },
+   "requires": [],
+   "import": {
+    "name": "io",
+    "source": "github.com/sstadick/goose-io",
+    "ref": "v0.3.0",
+    "pinned": true,
+    "commit": "c3554678191cd3e1ff04d2c5207ddd526f3535fe",
+    "line": "import io from \"github.com/sstadick/goose-io@v0.3.0\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
+   "id": "sstadick-goosopt",
+   "name": "goose-opts",
+   "kind": "package",
+   "category": "os-and-system",
+   "tags": [
+    "cli",
+    "arguments",
+    "flags",
+    "help"
+   ],
+   "description": "Describes command-line options as fields of a struct and parses flags, values and positionals into it, generating help text from the field descriptions.",
+   "repo": "https://github.com/sstadick/goose-opts",
+   "url": "https://github.com/sstadick/goose-opts",
+   "page": "https://safdafang.github.io/goose-index/p/sstadick-goosopt/",
+   "available": true,
+   "archived": false,
+   "latest_tag": "v0.1.0",
+   "tag_count": 1,
+   "default_branch": "main",
+   "last_commit": "2026-12-08T10:53:32Z",
+   "created": "2026-10-31T11:05:14Z",
+   "stars": 1,
+   "license": "MIT",
+   "license_source": "github",
+   "platforms": [
+    "linux"
+   ],
+   "native": {
+    "c": false,
+    "cmake": false,
+    "system_libs": {
+     "linux": [],
+     "macos": [],
+     "windows": []
+    },
+    "tools": []
+   },
+   "upstream_fork": null,
+   "compat": {
+    "linux": {
+     "status": "fail",
+     "ref": "v0.1.0",
+     "stage": "check",
+     "detail": "probe.goose:1: error: the package goosopt at github.com/sstadick/goose-opts/v0.1.0/ has no goosopt.goose",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:09:26Z"
+    },
+    "macos": {
+     "status": "fail",
+     "ref": "v0.1.0",
+     "stage": "check",
+     "detail": "probe.goose:1: error: the package goosopt at github.com/sstadick/goose-opts/v0.1.0/ has no goosopt.goose",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:14:39Z"
+    },
+    "windows": {
+     "status": "fail",
+     "ref": "v0.1.0",
+     "stage": "check",
+     "detail": "probe.goose:1: error: the package goosopt at github.com/sstadick/goose-opts/v0.1.0/ has no goosopt.goose",
+     "goose": "v2026.6",
+     "ran_at": "2026-12-14T20:10:46Z"
+    }
+   },
+   "requires": [],
+   "import": {
+    "name": "opts",
+    "source": "github.com/sstadick/goose-opts",
+    "ref": "v0.1.0",
+    "pinned": true,
+    "commit": "e2149c4d924caf515a4db18882d75b49b99ffb1a",
+    "line": "import opts from \"github.com/sstadick/goose-opts@v0.1.0\";",
+    "modules": [],
+    "subdir": null
+   }
+  },
+  {
    "id": "carabistouflette-goose-process",
    "name": "goose-process",
    "kind": "package",
@@ -14731,162 +14887,6 @@
     "pinned": true,
     "commit": "b661e42cf7c9f0e7165951f1958ea471b480da1a",
     "line": "import goosemem from \"github.com/Xs-and-10s/goosemem@v0.1.0\";",
-    "modules": [],
-    "subdir": null
-   }
-  },
-  {
-   "id": "sstadick-goosio",
-   "name": "goosio",
-   "kind": "package",
-   "category": "os-and-system",
-   "tags": [
-    "files",
-    "io",
-    "buffered",
-    "lines"
-   ],
-   "description": "Synchronous file handles with buffered readers and writers and line reads that borrow from the buffer, tested with several C compilers on each OS.",
-   "repo": "https://github.com/sstadick/goose-io",
-   "url": "https://github.com/sstadick/goose-io",
-   "page": "https://safdafang.github.io/goose-index/p/sstadick-goosio/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.3.0",
-   "tag_count": 5,
-   "default_branch": "main",
-   "last_commit": "2026-12-08T10:53:34Z",
-   "created": "2026-11-02T20:15:16Z",
-   "stars": 0,
-   "license": "MIT",
-   "license_source": "github",
-   "platforms": [
-    "linux",
-    "macos",
-    "windows"
-   ],
-   "native": {
-    "c": true,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "fail",
-     "ref": "v0.3.0",
-     "stage": "check",
-     "detail": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:27Z"
-    },
-    "macos": {
-     "status": "fail",
-     "ref": "v0.3.0",
-     "stage": "check",
-     "detail": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:40Z"
-    },
-    "windows": {
-     "status": "fail",
-     "ref": "v0.3.0",
-     "stage": "check",
-     "detail": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:12Z"
-    }
-   },
-   "requires": [],
-   "import": {
-    "name": "goosio",
-    "source": "github.com/sstadick/goose-io",
-    "ref": "v0.3.0",
-    "pinned": true,
-    "commit": "c3554678191cd3e1ff04d2c5207ddd526f3535fe",
-    "line": "import goosio from \"github.com/sstadick/goose-io@v0.3.0\";",
-    "modules": [],
-    "subdir": null
-   }
-  },
-  {
-   "id": "sstadick-goosopt",
-   "name": "goosopt",
-   "kind": "package",
-   "category": "os-and-system",
-   "tags": [
-    "cli",
-    "arguments",
-    "flags",
-    "help"
-   ],
-   "description": "Describes command-line options as fields of a struct and parses flags, values and positionals into it, generating help text from the field descriptions.",
-   "repo": "https://github.com/sstadick/goose-opts",
-   "url": "https://github.com/sstadick/goose-opts",
-   "page": "https://safdafang.github.io/goose-index/p/sstadick-goosopt/",
-   "available": true,
-   "archived": false,
-   "latest_tag": "v0.1.0",
-   "tag_count": 1,
-   "default_branch": "main",
-   "last_commit": "2026-12-08T10:53:32Z",
-   "created": "2026-10-31T11:05:14Z",
-   "stars": 1,
-   "license": "MIT",
-   "license_source": "github",
-   "platforms": [
-    "linux"
-   ],
-   "native": {
-    "c": false,
-    "cmake": false,
-    "system_libs": {
-     "linux": [],
-     "macos": [],
-     "windows": []
-    },
-    "tools": []
-   },
-   "upstream_fork": null,
-   "compat": {
-    "linux": {
-     "status": "fail",
-     "ref": "v0.1.0",
-     "stage": "check",
-     "detail": "probe.goose:1: error: the package goosopt at github.com/sstadick/goose-opts/v0.1.0/ has no goosopt.goose",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:09:26Z"
-    },
-    "macos": {
-     "status": "fail",
-     "ref": "v0.1.0",
-     "stage": "check",
-     "detail": "probe.goose:1: error: the package goosopt at github.com/sstadick/goose-opts/v0.1.0/ has no goosopt.goose",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:14:39Z"
-    },
-    "windows": {
-     "status": "fail",
-     "ref": "v0.1.0",
-     "stage": "check",
-     "detail": "probe.goose:1: error: the package goosopt at github.com/sstadick/goose-opts/v0.1.0/ has no goosopt.goose",
-     "goose": "v2026.6",
-     "ran_at": "2026-12-14T20:10:46Z"
-    }
-   },
-   "requires": [],
-   "import": {
-    "name": "goosopt",
-    "source": "github.com/sstadick/goose-opts",
-    "ref": "v0.1.0",
-    "pinned": true,
-    "commit": "e2149c4d924caf515a4db18882d75b49b99ffb1a",
-    "line": "import goosopt from \"github.com/sstadick/goose-opts@v0.1.0\";",
     "modules": [],
     "subdir": null
    }
@@ -15625,7 +15625,7 @@
   },
   {
    "id": "sstadick-goosimd",
-   "name": "goosimd",
+   "name": "goose-simd",
    "kind": "package",
    "category": "language-extensions",
    "tags": [
@@ -15690,13 +15690,15 @@
    },
    "requires": [],
    "import": {
-    "name": "goosimd",
+    "name": "simd_bytes",
     "source": "github.com/sstadick/goose-simd",
     "ref": "v0.3.0",
     "pinned": true,
     "commit": "ec7cbc80e5af2af8266a3facb03144bc1c83721a",
-    "line": "import goosimd from \"github.com/sstadick/goose-simd@v0.3.0\";",
-    "modules": [],
+    "line": "import simd_bytes from \"github.com/sstadick/goose-simd@v0.3.0\";",
+    "modules": [
+     "simd_bytes.simd_int"
+    ],
     "subdir": null
    }
   },
@@ -17964,7 +17966,7 @@
   },
   {
    "id": "sstadick-goosdoc",
-   "name": "goosdoc",
+   "name": "goose-doc",
    "kind": "tool",
    "category": "documentation",
    "tags": [
@@ -27134,9 +27136,7 @@
     "cmake": false,
     "system_libs": {
      "linux": [],
-     "macos": [
-      "cblas"
-     ],
+     "macos": [],
      "windows": []
     },
     "tools": []

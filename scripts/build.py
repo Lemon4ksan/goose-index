@@ -281,9 +281,10 @@ def write_readme(cats, entries, compat_doc, at, ref_time):
         "projects that merely share the name (the `pressly/goose` migration tool, the `block/goose` "
         "agent and others) are excluded. The full record, with a reason for every decision, is in "
         "[`discovery/candidates.csv`](discovery/candidates.csv). A weekly scout repeats the search for what "
-        "is new and opens an issue with a draft entry for each find, for a person to judge.",
+        "is new, adds confident finds that pass validation, and opens an issue for doubtful ones.",
         "- **What updates by itself.** Tags, stars, last commit, archived state and license are fetched "
-        "daily; build status is tested weekly. Descriptions and categories change only by pull request.",
+        "daily; build status is tested weekly. Edits to existing descriptions, categories and native "
+        "requirements happen by pull request.",
         f"- **Data for tools.** [`index.json`](index.json) (also at {SITE}index.json) holds every entry "
         "with its import line, native requirements and build results. Its format is documented in "
         "[docs/index-json.md](docs/index-json.md) and versioned.",
@@ -858,8 +859,8 @@ from a README.</p>
 <h2>What updates by itself</h2>
 <ul><li>Daily: latest tag, default branch, last commit, stars, archived state and detected license, from GitHub.</li>
 <li>Weekly: the <a href="{root}compat/">build test</a> on Linux, macOS and Windows against the latest Goose release.</li>
-<li>Weekly: a scout repeats the search for projects that appeared since, and lists them in an issue for a person to read and add.</li>
-<li>By pull request only: what an entry is, its description, category and native requirements.</li></ul>
+<li>Weekly: a scout repeats the search for new projects, adds confident finds that pass validation, and lists doubtful ones in an issue for a person to check.</li>
+<li>By pull request: edits to existing descriptions, categories and native requirements.</li></ul>
 <h2>Add or fix an entry</h2>
 <p>Add a file <code>packages/&lt;owner&gt;-&lt;repo&gt;.toml</code> in a pull request; the
 <a href="{CONTRIBUTE}">contributing guide</a> has a template. Checks run on the pull request,
