@@ -2,8 +2,8 @@
  "$schema": "https://safdafang.github.io/goose-index/schema/index.schema.json",
  "format": "goose-index",
  "version": 1,
- "generated_at": "2026-12-17T14:20:23Z",
- "meta_fetched_at": "2026-12-17T14:20:23Z",
+ "generated_at": "2026-12-17T14:23:04Z",
+ "meta_fetched_at": "2026-12-17T14:23:04Z",
  "compat": {
   "goose": "v2026.6",
   "ran_at": "2026-12-17T13:49:20Z",
