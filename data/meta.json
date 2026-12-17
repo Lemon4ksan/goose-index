@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-17T13:52:04Z",
+ "fetched_at": "2026-12-17T14:01:11Z",
  "entries": {
   "20chan-aoc": {
    "exists": true,
@@ -2424,7 +2424,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "An experimental HTTP/1.1 server in Goose",
-   "last_commit": "2026-12-17T13:39:07Z",
+   "last_commit": "2026-12-17T13:59:23Z",
    "latest_tag_commit": "4cae4aaf18141ea5a44618c472e4c9f56bc47bbf"
   },
   "kaitk-goose-ngfx": {
@@ -3287,7 +3287,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-17T13:43:27Z",
+   "last_commit": "2026-12-17T13:53:54Z",
    "latest_tag_commit": "a99489964d6f1c788e22733e720abbc41d4107b9"
   },
   "mewhhaha-goose-to-wasm": {
@@ -5404,7 +5404,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": null,
-   "last_commit": "2026-12-17T13:37:55Z",
+   "last_commit": "2026-12-17T13:56:22Z",
    "latest_tag_commit": "ef68496640a22872c323c4dfaaea4b09331cd888"
   },
   "vietnt-goose": {
