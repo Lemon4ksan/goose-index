@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-17T13:27:20Z",
+ "fetched_at": "2026-12-17T13:29:11Z",
  "entries": {
   "20chan-aoc": {
    "exists": true,
@@ -48,7 +48,7 @@
    "latest_tag": "v2026.6",
    "tag_count": 7,
    "created": "2026-08-30T21:10:01Z",
-   "stars": 4170,
+   "stars": 4171,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "The Goose Programming Language",
@@ -1565,7 +1565,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "Fast, lightweight native Wayland terminal emulator written in Goose with Pixman rendering",
-   "last_commit": "2026-12-16T20:03:51Z",
+   "last_commit": "2026-12-17T12:32:27Z",
    "latest_tag_commit": "fe7b7cdad8730ad72d55b6c5af6caf9a5ca66998"
   },
   "decryptu-goosedex": {
@@ -2424,7 +2424,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "An experimental HTTP/1.1 server in Goose",
-   "last_commit": "2026-12-17T11:41:41Z",
+   "last_commit": "2026-12-17T12:48:32Z",
    "latest_tag_commit": "4cae4aaf18141ea5a44618c472e4c9f56bc47bbf"
   },
   "kaitk-goose-ngfx": {
@@ -2508,7 +2508,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "A REST framework for Goose, on goose-http: Actix-style scopes, extractors and middleware, with an OpenAPI 3.1 generator. Takes its time, not yours. Mascot: Ari, a banana slug (genus Ariolimax).",
-   "last_commit": "2026-12-17T11:42:38Z",
+   "last_commit": "2026-12-17T11:55:19Z",
    "latest_tag_commit": "6cfb1e86606e8f556b8b445023ea8dc9651ce061"
   },
   "kajacx-hyperspace": {
@@ -3287,7 +3287,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-17T11:37:43Z",
+   "last_commit": "2026-12-17T13:17:27Z",
    "latest_tag_commit": "a99489964d6f1c788e22733e720abbc41d4107b9"
   },
   "mewhhaha-goose-to-wasm": {
@@ -3328,7 +3328,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": null,
-   "last_commit": "2026-12-17T11:39:54Z",
+   "last_commit": "2026-12-17T12:01:08Z",
    "latest_tag_commit": "d245c345f6563e6c06032a5d3fb9f2c6ddc3bb45"
   },
   "mg3994-ideatoapp": {
@@ -5610,7 +5610,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": null,
-   "last_commit": "2026-12-17T05:56:00Z",
+   "last_commit": "2026-12-17T13:03:17Z",
    "latest_tag_commit": "8613a69baf661bbe10767c1c8c1cad78d1710724"
   },
   "zhengsy-aiingoose": {
