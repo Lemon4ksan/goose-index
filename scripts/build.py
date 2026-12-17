@@ -645,7 +645,7 @@ def home(cats, entries, ref_time, compat_doc):
     catr = radio("cat", "", "Every category", len(entries), True) + "".join(
         radio("cat", c["id"], esc(c["title"]), c["count"]) for c in cats if c["count"])
     sorts = "".join(radio("sort", v, t, checked=(v == "relevance")) for v, t in
-                    (("relevance", "Best match"), ("updated", "Recently updated"), ("stars", "Stars"), ("name", "Name")))
+                    (("relevance", "Best match"), ("updated", "Recently updated"), ("created", "Newest"), ("stars", "Stars"), ("name", "Name")))
     tested = f"whether it builds with Goose {esc(compat_doc['goose'])}" if compat_doc else "build tests run weekly"
     fresh = sorted((x for x in entries if x["created"] and x["available"]), key=lambda x: x["created"], reverse=True)[:3]
     body = f"""<section class="hero">
@@ -669,28 +669,31 @@ def home(cats, entries, ref_time, compat_doc):
 <ul class="minis">{''.join(mini(x, root) for x in fresh)}</ul></section>
 <section class="yard" id="index" aria-label="All entries">
 <aside class="note paper filters">{art(root, "pin", "pin")}
-<h2 class="hand">Filter</h2>
+<div class="filter-head"><h2 class="hand">Filter</h2><button type="button" class="reset-btn" id="reset" hidden>Reset</button></div>
 <p class="hand count" id="count" aria-live="polite">{len(entries)} entries</p>
 <fieldset><legend class="hand">Kind:</legend>{kinds}</fieldset>
 <fieldset><legend class="hand">Sort by:</legend>{sorts}</fieldset>
 <fieldset><legend class="hand">Builds on:</legend>
 <select id="os" aria-label="Builds on"><option value="">any OS</option><option value="linux">Linux</option><option value="macos">macOS</option><option value="windows">Windows</option></select></fieldset>
 <fieldset><legend class="hand">Only:</legend>
+<label class="opt"><input type="checkbox" id="importable"><span class="box"></span><span class="t">importable only</span></label>
+<label class="opt"><input type="checkbox" id="pure"><span class="box"></span><span class="t">pure Goose</span></label>
 <label class="opt"><input type="checkbox" id="tagged"><span class="box"></span><span class="t">tagged releases</span></label>
-<label class="opt"><input type="checkbox" id="licensed"><span class="box"></span><span class="t">has a license</span></label></fieldset>
+<label class="opt"><input type="checkbox" id="licensed"><span class="box"></span><span class="t">has a license</span></label>
+<label class="opt"><input type="checkbox" id="avail"><span class="box"></span><span class="t">hide unavailable</span></label></fieldset>
 <details class="cats"><summary class="hand">Category:</summary><fieldset>{catr}</fieldset></details>
 </aside>
 <div class="board-wrap">
-<div class="board"><ol class="cards" id="cards" data-per-page="{PER_PAGE}">
-{''.join(card(x, root, cats_by_id, ref_time, (compat_doc or {}).get("goose"), off=i >= PER_PAGE) for i, x in enumerate(entries))}
-</ol>{empty_state(root)}</div>
+<div class="board"><ol class="cards" id="cards" data-per-page="{PER_PAGE}" data-total="{len(entries)}">
+{''.join(card(x, root, cats_by_id, ref_time, (compat_doc or {}).get("goose")) for x in entries[:PER_PAGE])}
+</ol>{empty_state(root)}
+<noscript><p class="noscript-note">Showing the first {PER_PAGE} of {len(entries)} entries. Enable JavaScript to search and filter, or browse the <a href="{SOURCE}#contents">full list on GitHub</a>.</p></noscript></div>
 <nav class="stones" id="pager" aria-label="Pages" hidden></nav>
 </div>
 </section>"""
     ld = [{"@type": "WebSite", "name": SITE_NAME, "url": SITE, "description": SITE_DESC, "inLanguage": "en",
            "about": GOOSE_LANG}]
-    return page(root, "", body, active="", cls="home", head="\n<noscript><style>.card.off { display: flex; }</style></noscript>",
-                path="", ld=ld)
+    return page(root, "", body, active="", cls="home", path="", ld=ld)
 
 
 def category_page(c, cats, entries, ref_time, compat_doc):
@@ -872,12 +875,14 @@ def entry_page(x, cats, entries, ref_time, compat_doc, resolve_req, used_by):
                   f'<div class="code sm"><code>{esc(badge_md)}</code>'
                   f'<button type="button" class="copy" data-copy="{esc(badge_md)}">{art(root, "i-clip")}<span>Copy</span></button></div>'
                   f'<p class="muted small badge-hint">Paste into your README to link here.</p></div>')
-    similar = [e for e in entries if e["category"] == x["category"] and e["id"] != x["id"]][:4]
+    similar = find_similar(x, entries)
     sim = ""
     if similar:
-        sim = (f'<div class="paper side-note"><h2>Also in {esc(cat["title"])}</h2><ul class="similar">' + "".join(
+        same_cat = all(e["category"] == x["category"] for e in similar)
+        sim_title = f'Similar in {esc(cat["title"])}' if same_cat else "Similar projects"
+        sim = (f'<div class="paper side-note"><h2>{sim_title}</h2><ul class="similar">' + "".join(
             f'<li><a href="{root}p/{e["id"]}/">{packet(root, e["kind"], "packet sm")}<span><b>{esc(e["name"])}</b>'
-            f'<span class="muted">{esc(e["description"][:70])}{"…" if len(e["description"]) > 70 else ""}</span></span></a></li>'
+            f'<span class="muted">by {esc(owner(e))} · {esc(e["description"][:58])}{"…" if len(e["description"]) > 58 else ""}</span></span></a></li>'
             for e in similar) + "</ul></div>")
     au = author_of(x)
     by_html = f'<a href="{root}u/{au[0]}/">{esc(au[1])}</a>' if au else esc(owner(x))
@@ -933,22 +938,31 @@ and program against the latest Goose release on Linux, macOS and Windows, weekly
     rows = []
     for x in tested:
         cells = []
+        sts = []
+        has_stale = False
         for o in OSES:
             r = (x["compat"] or {}).get(o) or {}
             s = r.get("status")
             if s:
+                sts.append(s)
                 tip = r.get("detail") or r.get("reason") or STATUS[s][2]
                 old = older(r, compat_doc.get("goose"))
                 if old:
+                    has_stale = True
                     tip = f"Last tested with Goose {old}. {tip}"
                 cells.append(f'<td class="c"><span class="dot s-{s}{" old" if old else ""}" title="{esc(tip)}">{STATUS[s][1]}</span></td>')
             else:
                 cells.append('<td class="c"></td>')
         claims = "".join(OSES[p][0] for p in x["platforms"])
         ref = next((r.get("ref") for r in x["compat"].values() if r.get("ref")), "")
-        rows.append(f'<tr data-text="{esc((x["name"] + " " + x["id"]).lower())}"><td class="nm">{packet(root, x["kind"], "packet xs")}<a href="{root}p/{x["id"]}/">{esc(x["name"])}</a></td>'
-                    f'<td class="muted">{esc(ref)}</td>'
-                    f'{"".join(cells)}<td class="muted" title="Platforms the author claims">{claims}</td></tr>')
+        all_pass = int(len(sts) == len(OSES) and all(s == "pass" for s in sts))
+        rows.append(
+            f'<tr data-text="{esc((x["name"] + " " + x["id"]).lower())}" data-kind="{esc(x["kind"])}" '
+            f'data-st="{esc(" ".join(sorted(set(sts))))}" data-allpass="{all_pass}" data-stale="{int(has_stale)}">'
+            f'<td class="nm">{packet(root, x["kind"], "packet xs")}<a href="{root}p/{x["id"]}/">{esc(x["name"])}</a></td>'
+            f'<td class="muted">{esc(ref)}</td>'
+            f'{"".join(cells)}<td class="muted" title="Platforms the author claims">{claims}</td></tr>'
+        )
     run = f' (<a href="{esc(compat_doc["run_url"])}">run logs</a>)' if compat_doc.get("run_url") else ""
     body = f"""<h1><span class="strip">Compatibility</span></h1>
 <p class="sub"><span class="strip">Every package and program with a buildable entry point, built against Goose {esc(compat_doc['goose'])}
@@ -960,7 +974,12 @@ on GitHub's Linux, macOS and Windows runners on {esc((compat_doc.get('ran_at') o
 <p class="legend"><span class="os s-pass">✓ builds</span> <span class="os s-check">◐ typechecks, native build failed</span>
 <span class="os s-fail">✕ fails to fetch or typecheck</span> <span class="os s-skip">– not built</span>
 <span class="os s-pass old">faded</span> <span class="muted">a result from an earlier Goose release · hover a mark for the first error</span></p>
+<div class="matrix-bar">
 <div class="sign small-sign"><label class="sr" for="cq">Filter by name</label><input id="cq" type="search" placeholder="Filter by name…" autocomplete="off">{art(root, "i-search")}</div>
+<select id="cs" class="mselect" aria-label="Status filter"><option value="">Any status</option><option value="fail">Failing on any OS</option><option value="check">Checks only on any OS</option><option value="allpass">Builds on all 3 OSes</option><option value="stale">Earlier Goose release</option></select>
+<select id="ck" class="mselect" aria-label="Kind filter"><option value="">Any kind</option><option value="importable">Packages &amp; bindings</option><option value="program">Apps &amp; tools</option></select>
+<span class="muted small mcount" id="ccount" aria-live="polite">{len(tested)} entries</span>
+</div>
 <div class="scroll"><table class="matrix" id="matrix"><thead><tr><th>Entry</th><th>Ref</th><th>Linux</th><th>macOS</th><th>Windows</th><th title="Platforms the author claims">Claims</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
 </section>"""
@@ -1441,6 +1460,71 @@ def feed_releases_xml(cats, entries, compat_doc, at):
                      items, cats_by_id, compat_doc, at)
 
 
+def name_tokens(name):
+    return {t for t in re.split(r"[^a-z0-9]+", name.lower()) if t and t != "goose"}
+
+
+def find_similar(x, entries, limit=4):
+    """Rank alternatives by shared name/tags, category and kind so duplicates appear together."""
+    xtags = set(x["tags"])
+    xname = x["name"].lower()
+    xtoks = name_tokens(x["name"])
+    scored = []
+    for e in entries:
+        if e["id"] == x["id"] or not e["available"]:
+            continue
+        score = 0
+        if e["name"].lower() == xname:
+            score += 12
+        score += 5 * len(xtoks & name_tokens(e["name"]))
+        score += 4 * len(xtags & set(e["tags"]))
+        if e["category"] == x["category"]:
+            score += 3
+        if e["kind"] == x["kind"]:
+            score += 2
+        if score <= 2:
+            continue
+        all_pass = int(bool(e["compat"]) and all(compat_status(e, o) == "pass" for o in OSES))
+        scored.append((score, all_pass, e["stars"] or 0, e["name"].lower(), e))
+    scored.sort(key=lambda t: (-t[0], -t[1], -t[2], t[3]))
+    return [t[4] for t in scored[:limit]]
+
+
+def search_json(cats, entries, ref_time, compat_doc):
+    """Compact JSON used by app.js to search, filter and render cards without embedding all cards in HTML."""
+    goose = (compat_doc or {}).get("goose")
+    items = []
+    for x in entries:
+        au = author_of(x)
+        comp = {}
+        if x["compat"]:
+            for o, label in OSES.items():
+                r = x["compat"].get(o)
+                s = (r or {}).get("status")
+                if not s:
+                    continue
+                tip = f"{label}: {STATUS[s][2]}" + (f" ({r.get('reason')})" if s == "skip" and r.get("reason") else "")
+                old = older(r, goose)
+                if old:
+                    tip += f". Last tested with Goose {old}"
+                comp[o] = [s, int(bool(old)), tip]
+            if all(v[0] == "skip" for v in comp.values()):
+                comp = {}
+        rec = {
+            "id": x["id"], "n": x["name"], "k": x["kind"], "c": x["category"], "d": x["description"],
+            "t": x["tags"], "o": au[1] if au else owner(x), "u": au[0] if au else "",
+            "r": int(bool(x["repo"])), "av": int(x["available"]), "ar": int(x["archived"]),
+            "s": x["stars"] or 0, "up": (x["last_commit"] or "")[:10], "ag": ago(x["last_commit"], ref_time),
+            "cr": (x["created"] or "")[:10], "tg": x["latest_tag"] or "", "lc": x["license"] or "",
+            "pu": int(not x["native"]["c"] and not x["native"]["cmake"]),
+            "im": (x["import"] or {}).get("line") or "", "in": (x["import"] or {}).get("name") or "",
+            "cp": comp,
+        }
+        items.append(rec)
+    doc = {"cats": {c["id"]: c["title"] for c in cats}, "entries": items}
+    return json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+
+
 def write_site(out, cats, entries, compat_doc, history_doc, index_text, ref_time, at):
     out = pathlib.Path(out)
     if out.exists():
@@ -1457,6 +1541,7 @@ def write_site(out, cats, entries, compat_doc, history_doc, index_text, ref_time
     total_repo_entries = sum(len(g["entries"]) for g in authors)
     w("index.html", home(cats, entries, ref_time, compat_doc))
     w("index.json", index_text)
+    w("search.json", search_json(cats, entries, ref_time, compat_doc))
     w("llms.txt", llms_txt(cats, entries, compat_doc, at))
     w("llms-full.txt", llms_full_txt(cats, entries, compat_doc, at))
     w("feed.xml", feed_new_xml(cats, entries, compat_doc, at))
