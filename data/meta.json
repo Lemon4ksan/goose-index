@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-17T11:43:59Z",
+ "fetched_at": "2026-12-17T13:27:20Z",
  "entries": {
   "20chan-aoc": {
    "exists": true,
@@ -2341,8 +2341,7 @@
    "license": "other",
    "upstream_description": "The Dew programming language and its self-hosted AOT compiler — static native (x86-64, AArch64, RISC-V) and WebAssembly (WASI, JS) targets, deterministic region memory, zero GC.",
    "last_commit": "2026-12-17T10:46:23Z",
-   "latest_tag_commit": "07f296a464dc44bc057343853028ae1474fca3c2",
-   "canonical_repo": "https://github.com/dewdrop-org/dewdrop"
+   "latest_tag_commit": "07f296a464dc44bc057343853028ae1474fca3c2"
   },
   "jtenner-goose": {
    "exists": true,
@@ -4609,8 +4608,7 @@
    "license": "Apache-2.0",
    "upstream_description": "ASN1 parser in goose",
    "last_commit": "2026-11-28T23:53:38Z",
-   "latest_tag_commit": "80cce44e533db782f429b833323608ce575629f5",
-   "canonical_repo": "https://github.com/SorinS/goose-asn1"
+   "latest_tag_commit": "80cce44e533db782f429b833323608ce575629f5"
   },
   "sorins-bigmongoose": {
    "exists": true,
@@ -4955,8 +4953,7 @@
    "license": "Apache-2.0",
    "upstream_description": null,
    "last_commit": "2026-12-15T22:25:14Z",
-   "latest_tag_commit": "a19d2e856d38ac05f07b4354c8485f9adc3e0d77",
-   "canonical_repo": "https://github.com/SorinS/goose-http"
+   "latest_tag_commit": "a19d2e856d38ac05f07b4354c8485f9adc3e0d77"
   },
   "sorins-kmipgoose": {
    "exists": true,
@@ -4970,8 +4967,7 @@
    "license": "Apache-2.0",
    "upstream_description": "KMIP implementation in Goose",
    "last_commit": "2026-12-15T22:25:16Z",
-   "latest_tag_commit": "a0fef04e876d461e9b3824dd60d3ab8dad9bb062",
-   "canonical_repo": "https://github.com/SorinS/goose-kmip"
+   "latest_tag_commit": "a0fef04e876d461e9b3824dd60d3ab8dad9bb062"
   },
   "sorins-ldapgoose": {
    "exists": true,
@@ -4985,8 +4981,7 @@
    "license": "Apache-2.0",
    "upstream_description": null,
    "last_commit": "2026-12-15T22:25:13Z",
-   "latest_tag_commit": "39729169d80d9e247b191135352e0cbf0d3f1f02",
-   "canonical_repo": "https://github.com/SorinS/goose-ldap"
+   "latest_tag_commit": "39729169d80d9e247b191135352e0cbf0d3f1f02"
   },
   "sorins-sshgoose": {
    "exists": true,
@@ -5000,8 +4995,7 @@
    "license": "Apache-2.0",
    "upstream_description": null,
    "last_commit": "2026-11-28T23:53:41Z",
-   "latest_tag_commit": "eaedd9fe60d8f3f2730870900444a42e12296e29",
-   "canonical_repo": "https://github.com/SorinS/goose-ssh"
+   "latest_tag_commit": "eaedd9fe60d8f3f2730870900444a42e12296e29"
   },
   "sorins-tlsgoose": {
    "exists": true,
@@ -5015,8 +5009,7 @@
    "license": "Apache-2.0",
    "upstream_description": "TLS implementation for goose",
    "last_commit": "2026-11-28T23:53:41Z",
-   "latest_tag_commit": "95e49dd4bfecdf62b4dd25239cf15f9bb2404f9c",
-   "canonical_repo": "https://github.com/SorinS/goose-tls"
+   "latest_tag_commit": "95e49dd4bfecdf62b4dd25239cf15f9bb2404f9c"
   },
   "sorins-websocketgoose": {
    "exists": true,
@@ -5030,8 +5023,7 @@
    "license": "Apache-2.0",
    "upstream_description": "Websockets for Goose",
    "last_commit": "2026-11-28T23:53:43Z",
-   "latest_tag_commit": "b77d99c539a7b62db7e3f028fd852de0af03ff6d",
-   "canonical_repo": "https://github.com/SorinS/goose-websocket"
+   "latest_tag_commit": "b77d99c539a7b62db7e3f028fd852de0af03ff6d"
   },
   "sorins-x509goose": {
    "exists": true,
@@ -5045,8 +5037,7 @@
    "license": "Apache-2.0",
    "upstream_description": "x509 implementation in goose language",
    "last_commit": "2026-11-28T23:53:39Z",
-   "latest_tag_commit": "1d8ff5bfc0528821e010d6963e26fefe4a01551b",
-   "canonical_repo": "https://github.com/SorinS/goose-x509"
+   "latest_tag_commit": "1d8ff5bfc0528821e010d6963e26fefe4a01551b"
   },
   "sorins-xmlgoose": {
    "exists": true,
@@ -5060,8 +5051,7 @@
    "license": "Apache-2.0",
    "upstream_description": "XML support for goose",
    "last_commit": "2026-12-15T22:25:09Z",
-   "latest_tag_commit": "e31eaa7897f0d3440d812514ed593712dd2537b1",
-   "canonical_repo": "https://github.com/SorinS/goose-xml"
+   "latest_tag_commit": "e31eaa7897f0d3440d812514ed593712dd2537b1"
   },
   "sorins-yamlgoose": {
    "exists": true,
@@ -5075,8 +5065,7 @@
    "license": "Apache-2.0",
    "upstream_description": null,
    "last_commit": "2026-12-15T22:25:09Z",
-   "latest_tag_commit": "cb24c90882402082ce5a8a50782635fac4584186",
-   "canonical_repo": "https://github.com/SorinS/goose-yaml"
+   "latest_tag_commit": "cb24c90882402082ce5a8a50782635fac4584186"
   },
   "sstadick-goosdoc": {
    "exists": true,
@@ -5090,8 +5079,7 @@
    "license": "MIT",
    "upstream_description": "Markdown API references for Goose libraries",
    "last_commit": "2026-12-08T10:53:27Z",
-   "latest_tag_commit": "bb399143866c0c42268f23c8dfda7a447173f93d",
-   "canonical_repo": "https://github.com/sstadick/goose-doc"
+   "latest_tag_commit": "bb399143866c0c42268f23c8dfda7a447173f93d"
   },
   "sstadick-goose-bgzf": {
    "exists": true,
@@ -5217,8 +5205,7 @@
    "license": "MIT",
    "upstream_description": "Placeholder Goose SIMD package for testing proposed c_headers support; implementation will be replaced.",
    "last_commit": "2026-12-08T10:53:29Z",
-   "latest_tag_commit": "ec7cbc80e5af2af8266a3facb03144bc1c83721a",
-   "canonical_repo": "https://github.com/sstadick/goose-simd"
+   "latest_tag_commit": "ec7cbc80e5af2af8266a3facb03144bc1c83721a"
   },
   "sstadick-goosio": {
    "exists": true,
@@ -5232,8 +5219,7 @@
    "license": "MIT",
    "upstream_description": "Synchronous file I/O, buffered readers and writers, and borrowed lines for Goose",
    "last_commit": "2026-12-08T10:53:34Z",
-   "latest_tag_commit": "c3554678191cd3e1ff04d2c5207ddd526f3535fe",
-   "canonical_repo": "https://github.com/sstadick/goose-io"
+   "latest_tag_commit": "c3554678191cd3e1ff04d2c5207ddd526f3535fe"
   },
   "sstadick-goosopt": {
    "exists": true,
@@ -5247,8 +5233,7 @@
    "license": "MIT",
    "upstream_description": "Experimental struct-derived CLI options for Goose",
    "last_commit": "2026-12-08T10:53:32Z",
-   "latest_tag_commit": "e2149c4d924caf515a4db18882d75b49b99ffb1a",
-   "canonical_repo": "https://github.com/sstadick/goose-opts"
+   "latest_tag_commit": "e2149c4d924caf515a4db18882d75b49b99ffb1a"
   },
   "sstadick-goostr": {
    "exists": true,
@@ -5262,8 +5247,7 @@
    "license": "MIT",
    "upstream_description": null,
    "last_commit": "2026-12-08T10:53:30Z",
-   "latest_tag_commit": "00735914337fee969d3afa4ac204771121d5f5d2",
-   "canonical_repo": "https://github.com/sstadick/goose-bstr"
+   "latest_tag_commit": "00735914337fee969d3afa4ac204771121d5f5d2"
   },
   "subhdotsol-goose-guide": {
    "exists": true,

@@ -1,14 +1,14 @@
 id = "sstadick-goosio"
-name = "goosio"
+name = "goose-io"
 kind = "package"
 category = "os-and-system"
 tags = ["files", "io", "buffered", "lines"]
-repo = "https://github.com/sstadick/goosio"
+repo = "https://github.com/sstadick/goose-io"
 description = "Synchronous file handles with buffered readers and writers and line reads that borrow from the buffer, tested with several C compilers on each OS."
 platforms = ["linux", "macos", "windows"]
 
 [import]
-name = "goosio"
+name = "io"
 
 [native]
 c = true

@@ -1,9 +1,9 @@
 id = "sorins-sshgoose"
-name = "sshgoose"
+name = "goose-ssh"
 kind = "package"
 category = "crypto-and-security"
 tags = ["ssh", "sftp", "scp", "sans-io"]
-repo = "https://github.com/SorinS/sshgoose"
+repo = "https://github.com/SorinS/goose-ssh"
 description = "The SSH protocol after Go's x/crypto/ssh, with no I/O of its own, shipped with a client, server, scp, an SFTP server and a key generator built on it."
 platforms = []
 

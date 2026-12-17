@@ -1,14 +1,14 @@
 id = "sstadick-goosopt"
-name = "goosopt"
+name = "goose-opts"
 kind = "package"
 category = "os-and-system"
 tags = ["cli", "arguments", "flags", "help"]
-repo = "https://github.com/sstadick/goosopt"
+repo = "https://github.com/sstadick/goose-opts"
 description = "Describes command-line options as fields of a struct and parses flags, values and positionals into it, generating help text from the field descriptions."
 platforms = ["linux"]
 
 [import]
-name = "goosopt"
+name = "opts"
 
 [native]
 c = false

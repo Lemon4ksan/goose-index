@@ -1,9 +1,9 @@
 id = "sorins-httpgoose"
-name = "httpgoose"
+name = "goose-http"
 kind = "package"
 category = "networking"
 tags = ["http", "http2", "url", "sans-io"]
-repo = "https://github.com/SorinS/httpgoose"
+repo = "https://github.com/SorinS/goose-http"
 description = "HTTP/1.1 and HTTP/2 protocol code with no I/O of its own (parsing, framing, chunked bodies, URLs), so the caller owns the sockets; HTTPS comes from tlsgoose. Also part of gslib."
 platforms = []
 

@@ -10,7 +10,6 @@ platforms = ["macos"]
 [native]
 c = true
 cmake = false
-system_libs.macos = ["cblas"]
 
 [compat]
 skip = "a macOS input method app with an IME host, which cannot be checked by a headless compile"

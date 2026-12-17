@@ -1,9 +1,9 @@
 id = "sorins-asn1goose"
-name = "asn1goose"
+name = "goose-asn1"
 kind = "package"
 category = "encoding-and-serialization"
 tags = ["asn1", "der", "pem", "x509"]
-repo = "https://github.com/SorinS/asn1goose"
+repo = "https://github.com/SorinS/goose-asn1"
 description = "A strict, zero-copy ASN.1 DER reader and writer with typed decoders and PEM support; the base of the same author's X.509 and TLS packages."
 platforms = []
 
