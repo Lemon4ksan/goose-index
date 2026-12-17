@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-17T13:29:11Z",
+ "fetched_at": "2026-12-17T13:43:13Z",
  "entries": {
   "20chan-aoc": {
    "exists": true,
@@ -3287,7 +3287,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-17T13:17:27Z",
+   "last_commit": "2026-12-17T13:41:19Z",
    "latest_tag_commit": "a99489964d6f1c788e22733e720abbc41d4107b9"
   },
   "mewhhaha-goose-to-wasm": {
@@ -3328,7 +3328,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": null,
-   "last_commit": "2026-12-17T12:01:08Z",
+   "last_commit": "2026-12-17T13:31:41Z",
    "latest_tag_commit": "d245c345f6563e6c06032a5d3fb9f2c6ddc3bb45"
   },
   "mg3994-ideatoapp": {
@@ -5397,15 +5397,15 @@
    "exists": true,
    "repo_id": "R_kgDOVmwdeQ",
    "default_branch": "main",
-   "latest_tag": "v0.4.8",
-   "tag_count": 38,
+   "latest_tag": "v0.4.9",
+   "tag_count": 39,
    "created": "2026-11-08T03:00:28Z",
    "stars": 0,
    "archived": false,
    "license": "none",
    "upstream_description": null,
-   "last_commit": "2026-11-27T12:23:21Z",
-   "latest_tag_commit": "d069b54f594e12168df9c8f28cb543031ce74628"
+   "last_commit": "2026-12-17T13:37:55Z",
+   "latest_tag_commit": "ef68496640a22872c323c4dfaaea4b09331cd888"
   },
   "vietnt-goose": {
    "exists": true,
