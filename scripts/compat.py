@@ -7,6 +7,7 @@ fail (cannot be fetched, resolved or typechecked), skip (not built).
     python scripts/compat.py libs [--shard 0/3] [--only id,id] [--stale]
     python scripts/compat.py run --out F [--shard 0/3] [--only id,id] [--stale]
     python scripts/compat.py merge F... [--run-url URL]
+    python scripts/compat.py backfill
 """
 
 import argparse
@@ -394,7 +395,102 @@ def merge(files, run_url):
         doc["run_url"] = run_url
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    record_history(doc)
     summary(doc, tested)
+
+
+HIST_OSES = ("linux", "macos", "windows")
+HIST_CODE = {"pass": "p", "check": "c", "fail": "f", "skip": "s"}
+HIST_NAME = {v: k for k, v in HIST_CODE.items()}
+
+
+def snap_of(doc):
+    """Build a compact release snapshot from a compat.json document."""
+    goose = doc.get("goose")
+    statuses = {}
+    counts = {o: {s: 0 for s in HIST_CODE} for o in HIST_OSES}
+    for id_, osmap in sorted(doc.get("results", {}).items()):
+        chars = []
+        for o in HIST_OSES:
+            r = osmap.get(o) or {}
+            st = r.get("status")
+            rg = r.get("goose")
+            if st in HIST_CODE and (rg in (None, goose) or st == "skip"):
+                chars.append(HIST_CODE[st])
+                counts[o][st] += 1
+            else:
+                chars.append("-")
+        if any(c != "-" for c in chars):
+            statuses[id_] = "".join(chars)
+    return {
+        "goose": goose,
+        "first_seen": doc.get("ran_at") or utc_now(),
+        "ran_at": doc.get("ran_at") or utc_now(),
+        "run_url": doc.get("run_url") or "",
+        "entries": len(doc.get("results", {})),
+        "counts": counts,
+        "statuses": statuses,
+        "regressed": [],
+        "fixed": [],
+    }
+
+
+def recompute_diffs(releases):
+    """Compute regressed and fixed entry lists between adjacent Goose releases."""
+    for i, curr in enumerate(releases):
+        if i == 0:
+            curr["regressed"], curr["fixed"] = [], []
+            continue
+        prev_st = releases[i - 1].get("statuses", {})
+        curr_st = curr.get("statuses", {})
+        regressed, fixed = [], []
+        for id_ in sorted(set(prev_st) & set(curr_st)):
+            a, b = prev_st[id_], curr_st[id_]
+            broke = [HIST_OSES[j] for j in range(3) if a[j] == "p" and b[j] in ("f", "c")]
+            cured = [HIST_OSES[j] for j in range(3) if a[j] in ("f", "c") and b[j] == "p"]
+            if broke:
+                regressed.append({"id": id_, "oses": broke, "from": a, "to": b})
+            if cured:
+                fixed.append({"id": id_, "oses": cured, "from": a, "to": b})
+        curr["regressed"], curr["fixed"] = regressed, fixed
+
+
+def record_history(doc, path=None):
+    """Upsert the current Goose release snapshot in data/history.json."""
+    if not doc.get("goose"):
+        return
+    path = path or (ROOT / "data" / "history.json")
+    hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"version": 1, "releases": []}
+    snap = snap_of(doc)
+    rels = hist.setdefault("releases", [])
+    existing = next((r for r in rels if r.get("goose") == snap["goose"]), None)
+    if existing:
+        snap["first_seen"] = existing.get("first_seen") or snap["first_seen"]
+        existing.update(snap)
+    else:
+        rels.append(snap)
+    recompute_diffs(rels)
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(hist, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def backfill_history():
+    """Rebuild data/history.json from the git history of data/compat.json."""
+    out = subprocess.run(["git", "-C", str(ROOT), "log", "--reverse", "--format=%H", "--", "data/compat.json"],
+                         capture_output=True, text=True, check=True).stdout.splitlines()
+    hist_path = ROOT / "data" / "history.json"
+    if hist_path.exists():
+        hist_path.unlink()
+    for h in out:
+        raw = subprocess.run(["git", "-C", str(ROOT), "show", f"{h}:data/compat.json"],
+                             capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        record_history(json.loads(raw), hist_path)
+    cur = ROOT / "data" / "compat.json"
+    if cur.exists():
+        record_history(json.loads(cur.read_text(encoding="utf-8")), hist_path)
+    hist = json.loads(hist_path.read_text(encoding="utf-8"))
+    for r in hist["releases"]:
+        print(f"{r['goose']}: {r['entries']} entries, {len(r['regressed'])} regressed, {len(r['fixed'])} fixed")
 
 
 def summary(doc, tested):
@@ -436,6 +532,7 @@ def main():
     m = sub.add_parser("merge")
     m.add_argument("files", nargs="+")
     m.add_argument("--run-url", default="")
+    sub.add_parser("backfill")
     a = ap.parse_args()
     if a.cmd == "install":
         install(a.dir)
@@ -443,6 +540,8 @@ def main():
         libs(a.shard, a.only, a.stale)
     elif a.cmd == "run":
         run(a.out, a.shard, a.only, a.stale)
+    elif a.cmd == "backfill":
+        backfill_history()
     else:
         merge(a.files, a.run_url)
 

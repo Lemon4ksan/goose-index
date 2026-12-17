@@ -136,7 +136,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: merged-results
-          path: data/compat.json
+          path: |
+            data/compat.json
+            data/history.json
           overwrite: true
 
   # the only job that may write to the repository; it runs none of the tested code
@@ -155,9 +157,9 @@ jobs:
         with:
           name: merged-results
           path: data
-      - name: Commit data/compat.json
+      - name: Commit data/compat.json and data/history.json
         run: |
-          git add data/compat.json
+          git add data/compat.json data/history.json
           if git diff --cached --quiet; then exit 0; fi
           # set for the repository, not with -c: the rebase below re-commits when main has moved
           git config user.name "github-actions[bot]"
