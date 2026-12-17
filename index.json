@@ -2,12 +2,12 @@
  "$schema": "https://safdafang.github.io/goose-index/schema/index.schema.json",
  "format": "goose-index",
  "version": 1,
- "generated_at": "2026-12-17T13:45:03Z",
+ "generated_at": "2026-12-17T13:49:20Z",
  "meta_fetched_at": "2026-12-17T13:45:03Z",
  "compat": {
   "goose": "v2026.6",
-  "ran_at": "2026-12-17T13:44:00Z",
-  "run_url": "https://github.com/safdafang/goose-index/actions/runs/50063928267"
+  "ran_at": "2026-12-17T13:49:20Z",
+  "run_url": "https://github.com/safdafang/goose-index/actions/runs/50063921730"
  },
  "site": "https://safdafang.github.io/goose-index/",
  "source": "https://github.com/safdafang/goose-index",
@@ -198,8 +198,8 @@
      "status": "pass",
      "ref": "v0.0.5",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:17Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:29Z"
     },
     "windows": {
      "status": "pass",
@@ -376,10 +376,10 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v0.5.20",
+     "ref": "v0.8.4",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:19Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:32Z"
     },
     "windows": {
      "status": "pass",
@@ -766,10 +766,10 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v0.9.8",
+     "ref": "v0.9.9",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:09Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:26Z"
     },
     "windows": {
      "status": "pass",
@@ -1613,8 +1613,8 @@
      "status": "pass",
      "ref": "main",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:26:53Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:02Z"
     },
     "windows": {
      "status": "pass",
@@ -2067,8 +2067,8 @@
      "status": "pass",
      "ref": "v0.2.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:11Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:23Z"
     },
     "windows": {
      "status": "pass",
@@ -2148,10 +2148,10 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v0.5.13",
+     "ref": "v0.5.28",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:26Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:39Z"
     },
     "windows": {
      "status": "pass",
@@ -2319,8 +2319,8 @@
      "ref": "main",
      "stage": "check",
      "detail": "probe.goose:1: error: cannot fetch the package silly from github.com/rx-bob/silly@main:",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T23:50:22Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:46:56Z"
     },
     "windows": {
      "status": "fail",
@@ -2573,8 +2573,8 @@
      "ref": "v0.1.0",
      "stage": "check",
      "detail": "github.com/josephheinz/goose-blob/v0.1.0/sigv4.goose:7: error: cannot find the module gweb.auth.crypto, looked for",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:14Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:26Z"
     },
     "windows": {
      "status": "fail",
@@ -2653,8 +2653,8 @@
      "status": "pass",
      "ref": "v0.1.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:08Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:19Z"
     },
     "windows": {
      "status": "pass",
@@ -3202,8 +3202,8 @@
      "ref": "v0.1.0-alpha.1",
      "stage": "check",
      "detail": "github.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/artifact.goose:3: error: cannot find the module crypto, looked for",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:05Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:16Z"
     },
     "windows": {
      "status": "fail",
@@ -3497,10 +3497,10 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v0.9.8",
+     "ref": "v0.9.9",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:08Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:25Z"
     },
     "windows": {
      "status": "pass",
@@ -3513,23 +3513,23 @@
    "requires": [
     {
      "name": "crypto",
-     "source": "SorinS/goose-crypto@v0.9.8"
+     "source": "SorinS/goose-crypto@v0.9.9"
     },
     {
      "name": "http",
-     "source": "SorinS/httpgoose@v0.9.8"
+     "source": "SorinS/goose-http@v0.9.9"
     },
     {
      "name": "net",
-     "source": "SorinS/netgoose@v0.9.8"
+     "source": "SorinS/goose-net@v0.9.9"
     },
     {
      "name": "ntlm",
-     "source": "SorinS/ntlmgoose@v0.9.8"
+     "source": "SorinS/goose-ntlm@v0.9.9"
     },
     {
      "name": "xml",
-     "source": "SorinS/xmlgoose@v0.9.8"
+     "source": "SorinS/goose-xml@v0.9.9"
     }
    ],
    "import": {
@@ -4085,8 +4085,8 @@
      "ref": "v0.9.5",
      "stage": "check",
      "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:12Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:30Z"
     },
     "windows": {
      "status": "fail",
@@ -4425,10 +4425,10 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v0.0.6",
+     "ref": "v0.0.10",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:22Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:36Z"
     },
     "windows": {
      "status": "pass",
@@ -4650,8 +4650,8 @@
      "status": "pass",
      "ref": "v0.1.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:13Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:31Z"
     },
     "windows": {
      "status": "pass",
@@ -4800,8 +4800,8 @@
      "status": "pass",
      "ref": "main",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:26:49Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:42:57Z"
     },
     "windows": {
      "status": "pass",
@@ -4877,10 +4877,10 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v0.0.10",
+     "ref": "v0.0.24",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:20Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:34Z"
     },
     "windows": {
      "status": "pass",
@@ -5045,8 +5045,8 @@
      "status": "pass",
      "ref": "v0.1.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:15Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:27Z"
     },
     "windows": {
      "status": "pass",
@@ -5121,8 +5121,8 @@
      "status": "pass",
      "ref": "main",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:31Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:43Z"
     },
     "windows": {
      "status": "pass",
@@ -5350,8 +5350,8 @@
      "status": "pass",
      "ref": "v0.0.4",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:21Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:35Z"
     },
     "windows": {
      "status": "pass",
@@ -5421,8 +5421,8 @@
      "status": "pass",
      "ref": "v0.1.2",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:30:48Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:46:58Z"
     },
     "windows": {
      "status": "pass",
@@ -5645,8 +5645,8 @@
      "status": "pass",
      "ref": "v0.2.3",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:54Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:05Z"
     },
     "windows": {
      "status": "pass",
@@ -6262,8 +6262,8 @@
      "status": "pass",
      "ref": "v0.1.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:14Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:32Z"
     },
     "windows": {
      "status": "pass",
@@ -6416,8 +6416,8 @@
      "status": "pass",
      "ref": "v1.26",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:26:48Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:42:56Z"
     },
     "windows": {
      "status": "pass",
@@ -6636,8 +6636,8 @@
      "status": "pass",
      "ref": "v1.0.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:29:07Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:23Z"
     },
     "windows": {
      "status": "pass",
@@ -7089,8 +7089,8 @@
      "status": "pass",
      "ref": "v1",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:35Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:47Z"
     },
     "windows": {
      "status": "pass",
@@ -7160,10 +7160,10 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v0.9.8",
+     "ref": "v0.9.9",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T23:52:52Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:14Z"
     },
     "windows": {
      "status": "pass",
@@ -7176,7 +7176,7 @@
    "requires": [
     {
      "name": "sys",
-     "source": "SorinS/osgoose@v0.9.8"
+     "source": "SorinS/goose-os@v0.9.9"
     }
    ],
    "import": {
@@ -7240,8 +7240,8 @@
      "status": "pass",
      "ref": "main",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:10Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:21Z"
     },
     "windows": {
      "status": "pass",
@@ -7614,8 +7614,8 @@
      "status": "pass",
      "ref": "v0.4.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:40Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:55Z"
     },
     "windows": {
      "status": "pass",
@@ -7834,8 +7834,8 @@
      "ref": "v0.1.1",
      "stage": "check",
      "detail": "github.com/carabistouflette/goose-toml-edit/v0.1.1/toml_edit.goose:3: error: cannot find the module toml.source.editor, looked for",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:34Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:46Z"
     },
     "windows": {
      "status": "fail",
@@ -8638,8 +8638,8 @@
      "ref": "master",
      "stage": "build",
      "entry": "src/parse_cli.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:26:47Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:42:55Z"
     },
     "windows": {
      "status": "pass",
@@ -8844,7 +8844,7 @@
      "ref": "v0.4.0",
      "stage": "build",
      "goose": "v2026.6",
-     "ran_at": "2026-12-17T13:28:41Z"
+     "ran_at": "2026-12-17T13:48:57Z"
     },
     "windows": {
      "status": "pass",
@@ -9151,8 +9151,8 @@
      "status": "pass",
      "ref": "v0.1.3",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:10Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:20Z"
     },
     "windows": {
      "status": "pass",
@@ -9296,8 +9296,8 @@
      "status": "pass",
      "ref": "v1.1.1",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:30:43Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:46:51Z"
     },
     "windows": {
      "status": "pass",
@@ -9439,10 +9439,10 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v0.9.8",
+     "ref": "v0.9.9",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T23:52:53Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:15Z"
     },
     "windows": {
      "status": "pass",
@@ -9959,8 +9959,8 @@
      "status": "pass",
      "ref": "main",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T23:52:50Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:46:53Z"
     },
     "windows": {
      "status": "pass",
@@ -10107,8 +10107,8 @@
      "status": "pass",
      "ref": "v0.1.0-alpha.1",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:11Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:22Z"
     },
     "windows": {
      "status": "pass",
@@ -10322,8 +10322,8 @@
      "status": "pass",
      "ref": "v0.2.1",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:53Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:04Z"
     },
     "windows": {
      "status": "pass",
@@ -10542,8 +10542,8 @@
      "status": "pass",
      "ref": "v0.1.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:30:37Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:46:48Z"
     },
     "windows": {
      "status": "pass",
@@ -10911,8 +10911,8 @@
      "status": "pass",
      "ref": "v0.7.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T23:52:54Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:49:06Z"
     },
     "windows": {
      "status": "pass",
@@ -12216,8 +12216,8 @@
      "status": "pass",
      "ref": "v0.1.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T23:50:19Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:51Z"
     },
     "windows": {
      "status": "pass",
@@ -12311,10 +12311,10 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v4",
+     "ref": "v5",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:23:39Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:39:34Z"
     },
     "windows": {
      "status": "pass",
@@ -12392,8 +12392,8 @@
      "status": "pass",
      "ref": "v1",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:23:43Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:39:37Z"
     },
     "windows": {
      "status": "pass",
@@ -12475,8 +12475,8 @@
      "status": "pass",
      "ref": "v0.1.1",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:38Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:48Z"
     },
     "windows": {
      "status": "pass",
@@ -12707,8 +12707,8 @@
      "stage": "check",
      "detail": "g3/gltf_native.goose:1400: error: variable vertex_influences may be used before it is assigned",
      "entry": "src/app_native.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:52Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:02Z"
     },
     "windows": {
      "status": "fail",
@@ -12774,8 +12774,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:28Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:40Z"
     },
     "windows": {
      "status": "pass",
@@ -12843,8 +12843,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "frontier.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:50Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:00Z"
     },
     "windows": {
      "status": "pass",
@@ -13044,8 +13044,8 @@
      "status": "pass",
      "ref": "v0.2.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:51Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:49:07Z"
     },
     "windows": {
      "status": "pass",
@@ -13731,8 +13731,8 @@
      "status": "pass",
      "ref": "v1.0.1",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:31:46Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:47:59Z"
     },
     "windows": {
      "status": "pass",
@@ -13803,8 +13803,8 @@
      "status": "pass",
      "ref": "main",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:04Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:15Z"
     },
     "windows": {
      "status": "pass",
@@ -14181,7 +14181,7 @@
      "ref": "v0.3.0",
      "stage": "build",
      "goose": "v2026.6",
-     "ran_at": "2026-12-17T13:28:40Z"
+     "ran_at": "2026-12-17T13:48:56Z"
     },
     "windows": {
      "status": "pass",
@@ -14490,8 +14490,8 @@
      "status": "pass",
      "ref": "v0.1.0-alpha.1",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:32Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:44Z"
     },
     "windows": {
      "status": "pass",
@@ -14566,8 +14566,8 @@
      "status": "pass",
      "ref": "v0.1.1",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:32Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:45Z"
     },
     "windows": {
      "status": "pass",
@@ -14951,8 +14951,8 @@
      "status": "pass",
      "ref": "main",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:08Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:18Z"
     },
     "windows": {
      "status": "pass",
@@ -15112,8 +15112,8 @@
      "status": "pass",
      "ref": "v1.0.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:30:43Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:46:51Z"
     },
     "windows": {
      "status": "pass",
@@ -15337,8 +15337,8 @@
      "ref": "v0.4.0",
      "stage": "build",
      "entry": "dap/src/main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:31:58Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:11Z"
     },
     "windows": {
      "status": "pass",
@@ -16274,8 +16274,8 @@
      "ref": "v0.2.2",
      "stage": "check",
      "detail": "probe.goose:2: error: the package crypto's source ../../../../../../../..github.com/Macho0x/goose-ethereum/crypto is not a directory (/private/..github.com/Macho0x/goose-ethereum/crypto/)",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:55Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:06Z"
     },
     "windows": {
      "status": "fail",
@@ -16352,8 +16352,8 @@
      "status": "pass",
      "ref": "v0.3.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:56Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:07Z"
     },
     "windows": {
      "status": "pass",
@@ -16425,8 +16425,8 @@
      "status": "pass",
      "ref": "v0.2.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:30:42Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:46:50Z"
     },
     "windows": {
      "status": "pass",
@@ -16658,8 +16658,8 @@
      "status": "pass",
      "ref": "v0.1.1",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:57Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:08Z"
     },
     "windows": {
      "status": "pass",
@@ -16812,8 +16812,8 @@
      "status": "pass",
      "ref": "main",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:08Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:20Z"
     },
     "windows": {
      "status": "pass",
@@ -16960,8 +16960,8 @@
      "ref": "v0.1.0",
      "stage": "build",
      "entry": "barn.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:24:06Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:39:56Z"
     },
     "windows": {
      "status": "pass",
@@ -17636,8 +17636,8 @@
      "status": "pass",
      "ref": "v1.3.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:30:40Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:46:49Z"
     },
     "windows": {
      "status": "pass",
@@ -17721,8 +17721,8 @@
      "status": "pass",
      "ref": "v0.1.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:39Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:49Z"
     },
     "windows": {
      "status": "pass",
@@ -17794,8 +17794,8 @@
      "status": "pass",
      "ref": "v0.6.0",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:30:44Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:46:52Z"
     },
     "windows": {
      "status": "pass",
@@ -18085,8 +18085,8 @@
      "status": "pass",
      "ref": "v0.1.4",
      "stage": "build",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:31:45Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:47:58Z"
     },
     "windows": {
      "status": "check",
@@ -21962,10 +21962,10 @@
      "status": "check",
      "ref": "v0.1.3",
      "stage": "build",
-     "detail": "/ddawnlll-bar/repo/c/wl_bridge.c:17:10: fatal error: 'wayland-client.h' file not found",
+     "detail": "/private/ddawnlll-bar/repo/c/wl_bridge.c:17:10: fatal error: 'wayland-client.h' file not found",
      "entry": "bar.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:39Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:50Z"
     },
     "windows": {
      "status": "check",
@@ -22237,10 +22237,10 @@
      "status": "fail",
      "ref": "codex/campfire-experiment",
      "stage": "check",
-     "detail": "campfire.goose:11: error: the package sqlite's source ./build/sqlite is not a directory (/aardappel-once-campfire-goose/repo/build/sqlite/)",
+     "detail": "campfire.goose:11: error: the package sqlite's source ./build/sqlite is not a directory (/private/aardappel-once-campfire-goose/repo/build/sqlite/)",
      "entry": "campfire.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:23:50Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:39:41Z"
     },
     "windows": {
      "status": "fail",
@@ -22381,10 +22381,10 @@
      "status": "check",
      "ref": "v0.4.0",
      "stage": "build",
-     "detail": "/ddawnlll-ddesktop/repo/c/dd_text.c:9:10: fatal error: 'GLES2/gl2.h' file not found",
+     "detail": "/private/ddawnlll-ddesktop/repo/c/dd_text.c:9:10: fatal error: 'GLES2/gl2.h' file not found",
      "entry": "ddesktop.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:41Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:52Z"
     },
     "windows": {
      "status": "check",
@@ -22451,8 +22451,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:30:46Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:46:57Z"
     },
     "windows": {
      "status": "pass",
@@ -22643,8 +22643,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "src/g64m.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:50Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:49:05Z"
     },
     "windows": {
      "status": "check",
@@ -22976,8 +22976,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "gffs.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:05Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:18Z"
     },
     "windows": {
      "status": "check",
@@ -23046,8 +23046,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "glog.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:26:46Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:42:53Z"
     },
     "windows": {
      "status": "pass",
@@ -23807,11 +23807,11 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v0.1.4",
+     "ref": "v0.1.5",
      "stage": "build",
      "entry": "main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:39Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:55Z"
     },
     "windows": {
      "status": "check",
@@ -23951,8 +23951,8 @@
      "stage": "build",
      "detail": "clang: error: linker command failed with exit code 1 (use -v to see invocation)",
      "entry": "pong.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:06Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:19Z"
     },
     "windows": {
      "status": "check",
@@ -24025,10 +24025,10 @@
      "status": "check",
      "ref": "v0.1.0-alpha.2",
      "stage": "build",
-     "detail": "/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs_internal.h:8:2: error: \"goose-fs currently requires 64-bit Linux\"",
+     "detail": "/private/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs_internal.h:8:2: error: \"goose-fs currently requires 64-bit Linux\"",
      "entry": "search.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:28Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:40Z"
     },
     "windows": {
      "status": "check",
@@ -24160,8 +24160,8 @@
      "stage": "build",
      "detail": "clang: error: linker command failed with exit code 1 (use -v to see invocation)",
      "entry": "src/main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:10Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:22Z"
     },
     "windows": {
      "status": "check",
@@ -24318,11 +24318,11 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v0.5.0",
+     "ref": "v0.6.0",
      "stage": "build",
      "entry": "src/main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:29:06Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:21Z"
     },
     "windows": {
      "status": "check",
@@ -24393,8 +24393,8 @@
      "stage": "build",
      "detail": "clang: error: linker command failed with exit code 1 (use -v to see invocation)",
      "entry": "goose_ai.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:36Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:48Z"
     },
     "windows": {
      "status": "check",
@@ -24728,8 +24728,8 @@
      "stage": "build",
      "detail": "clang: error: linker command failed with exit code 1 (use -v to see invocation)",
      "entry": "goosecode.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:29:00Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:14Z"
     },
     "windows": {
      "status": "check",
@@ -24935,8 +24935,8 @@
      "stage": "build",
      "detail": "clang: error: linker command failed with exit code 1 (use -v to see invocation)",
      "entry": "main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T23:52:49Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:45:11Z"
     },
     "windows": {
      "status": "check",
@@ -25472,11 +25472,11 @@
     },
     "macos": {
      "status": "pass",
-     "ref": "v1.3.0",
+     "ref": "v1.4.0",
      "stage": "build",
      "entry": "app/gooswan.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:27:03Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:13Z"
     },
     "windows": {
      "status": "pass",
@@ -26230,8 +26230,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "livingworld.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:26:35Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:42:42Z"
     },
     "windows": {
      "status": "pass",
@@ -26494,8 +26494,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "mandelbrot.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:12Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:25Z"
     },
     "windows": {
      "status": "pass",
@@ -26622,10 +26622,10 @@
      "status": "check",
      "ref": "master",
      "stage": "build",
-     "detail": "/home/build/prog/main-4c56a735/main.c:5342:6: error: conflicting types for 'gs_memmove'",
+     "detail": "/home/build/prog/main-ed191373/main.c:5456:6: error: conflicting types for 'gs_memmove'",
      "entry": "mayoi/main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:26:52Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:43:01Z"
     },
     "windows": {
      "status": "check",
@@ -26751,8 +26751,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:42Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:58Z"
     },
     "windows": {
      "status": "pass",
@@ -27091,8 +27091,8 @@
      "ref": "master",
      "stage": "build",
      "entry": "nixgoose/main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:44Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:48:59Z"
     },
     "windows": {
      "status": "pass",
@@ -27422,8 +27422,8 @@
      "ref": "master",
      "stage": "build",
      "entry": "main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:24:10Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:39:57Z"
     },
     "windows": {
      "status": "pass",
@@ -27489,8 +27489,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:26:43Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:42:51Z"
     },
     "windows": {
      "status": "pass",
@@ -27894,8 +27894,8 @@
      "ref": "main",
      "stage": "build",
      "entry": "src/main.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:32:45Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:49:00Z"
     },
     "windows": {
      "status": "pass",
@@ -28020,10 +28020,10 @@
      "status": "check",
      "ref": "master",
      "stage": "build",
-     "detail": "/ddawnlll-sketchdl/repo/vendor/proc.c:21:10: fatal error: 'sys/sendfile.h' file not found",
+     "detail": "/private/ddawnlll-sketchdl/repo/vendor/proc.c:21:10: fatal error: 'sys/sendfile.h' file not found",
      "entry": "sketchdl.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:28:02Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:44:15Z"
     },
     "windows": {
      "status": "check",
@@ -28763,8 +28763,8 @@
      "stage": "check",
      "detail": "symidx.goose:314: error: cannot assign groups: an `in groups` link may name a removed element of NameGroup[>..], whose elements vary in size, so another would overlay it (§5.1)",
      "entry": "goose/symidx.goose",
-     "goose": "v2026.5",
-     "ran_at": "2026-12-07T14:26:44Z"
+     "goose": "v2026.6",
+     "ran_at": "2026-12-17T13:42:52Z"
     },
     "windows": {
      "status": "fail",

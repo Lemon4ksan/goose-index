@@ -210,6 +210,7 @@ def write_readme(cats, entries, compat_doc, at, ref_time):
         f'<p align="center"><b><a href="{SITE}">Search the index</a></b> · '
         f'<a href="{SITE}compat/">Compatibility matrix</a> · '
         f'<a href="{SITE}index.json"><code>index.json</code></a> · '
+        f'<a href="{SITE}llms.txt"><code>llms.txt</code></a> · '
         '<a href="CONTRIBUTING.md">Add a project</a></p>',
         "",
         f"Libraries, tools, editor plugins, programs and guides for the [Goose programming language]({UPSTREAM}), "
@@ -307,7 +308,8 @@ def write_readme(cats, entries, compat_doc, at, ref_time):
         "requirements happen by pull request.",
         f"- **Data for tools.** [`index.json`](index.json) (also at {SITE}index.json) holds every entry "
         "with its import line, native requirements and build results. Its format is documented in "
-        "[docs/index-json.md](docs/index-json.md) and versioned.",
+        f"[docs/index-json.md](docs/index-json.md) and versioned. For AI agents, [`llms.txt`]({SITE}llms.txt) "
+        f"and [`llms-full.txt`]({SITE}llms-full.txt) provide plain-text summaries of the catalog.",
         "",
         "## Contributing",
         "",
@@ -411,6 +413,7 @@ def page(root, title, body, desc="", active=None, cls="", head="", path=None, ld
 <meta name="description" content="{esc(desc)}">{seo_head(title, desc, path, ld)}
 <meta name="theme-color" content="#8DB580">
 <link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="{root}llms.txt" title="LLM summary">
 <link rel="preload" href="{root}assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/style.css">{head}
 </head>
@@ -888,7 +891,9 @@ including a build test of the new entry.</p>
 <h2>For tools</h2>
 <p><a href="{root}index.json"><code>index.json</code></a> holds every entry with its import line, native requirements,
 the packages it requires and its build results. The format is <a href="{SOURCE}/blob/main/docs/index-json.md">documented</a>,
-versioned and described by a <a href="{root}schema/index.schema.json">JSON Schema</a>; package managers such as barn can read it directly.</p>
+versioned and described by a <a href="{root}schema/index.schema.json">JSON Schema</a>; package managers such as barn can read it directly.
+For AI assistants and coding agents, <a href="{root}llms.txt"><code>llms.txt</code></a> and
+<a href="{root}llms-full.txt"><code>llms-full.txt</code></a> expose the catalog in plain Markdown.</p>
 <h2>Licenses</h2>
 <p>The index's code is MIT licensed and its data, descriptions included, is CC0. Each listed project has its own
 license; entries without one are flagged, because without a license nobody may legally reuse that code.</p>
@@ -909,7 +914,7 @@ def not_found():
     return page(root, "Not found", body, cls="lost-page")
 
 
-def write_site(out, cats, entries, compat_doc, index_text, ref_time):
+def write_site(out, cats, entries, compat_doc, index_text, ref_time, at):
     out = pathlib.Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -922,6 +927,8 @@ def write_site(out, cats, entries, compat_doc, index_text, ref_time):
     w = lambda rel, text: (out / rel).parent.mkdir(parents=True, exist_ok=True) or (out / rel).write_text(text, encoding="utf-8", newline="\n")
     w("index.html", home(cats, entries, ref_time, compat_doc))
     w("index.json", index_text)
+    w("llms.txt", llms_txt(cats, entries, compat_doc, at))
+    w("llms-full.txt", llms_full_txt(cats, entries, compat_doc, at))
     w(".nojekyll", "")
     w("compat/index.html", compat_page(cats, entries, compat_doc))
     w("about/index.html", about_page(entries))
@@ -933,6 +940,149 @@ def write_site(out, cats, entries, compat_doc, index_text, ref_time):
     w("404.html", not_found())
     w("sitemap.xml", sitemap(cats, entries))
     return sum(1 for _ in out.rglob("*.html"))
+
+
+def llms_txt(cats, entries, compat_doc, at):
+    """Concise llmstxt.org index pointing agents to the full catalog, JSON feed and categories."""
+    by_kind = {k: sum(1 for x in entries if x["kind"] == k) for k in KINDS}
+    summary = ", ".join(f"{by_kind[k]} {KINDS[k][1].lower()}" for k in KINDS if by_kind[k])
+    goose = (compat_doc or {}).get("goose")
+    tested = f" Build-tested weekly on Linux, macOS and Windows against Goose {goose}." if goose else ""
+    sample = next((x["import"]["line"] for x in entries if x["id"] == "kaitk-goose-http" and x["import"] and x["import"]["line"]),
+                  'import http from "github.com/kaitk/goose-http@v0.8.4";')
+    out = [
+        f"# {SITE_NAME}",
+        "",
+        f"> Searchable community catalog of {len(entries)} libraries, bindings, tools, editor plugins, "
+        f"applications, compiler forks and learning resources for the Goose programming language ({UPSTREAM}). "
+        f"An index of git URLs, not a package registry: nothing is hosted or mirrored here.{tested}",
+        "",
+        f"Updated {at}. Contents: {summary}.",
+        "",
+        "Goose packages are imported directly from git URLs in a program's root `.goose` file, e.g.:",
+        f"`{sample}`",
+        "If a library requires other packages, Goose requires declaring those imports in the root file too "
+        "(listed under `Requires` in `llms-full.txt` and `requires` in `index.json`). Entries with "
+        "`license=none` have no license file and may not be legally reused.",
+        "",
+        "## Primary resources",
+        "",
+        f"- [Full catalog for LLMs]({SITE}llms-full.txt): every entry with exact import lines, transitive requirements, native dependencies, licenses and OS build status in plain Markdown.",
+        f"- [Machine-readable index]({SITE}index.json): complete versioned JSON catalog ({SITE}schema/index.schema.json).",
+        f"- [Compatibility matrix]({SITE}compat/): Linux, macOS and Windows build results against the latest Goose release.",
+        f"- [Web search]({SITE}): interactive filterable directory.",
+        f"- [About the index]({SITE}about/): methodology, update schedule and licensing (code MIT, data CC0).",
+        "",
+        "## Categories",
+        "",
+    ]
+    for c in cats:
+        if c["count"]:
+            noun = "entry" if c["count"] == 1 else "entries"
+            out.append(f"- [{c['title']}]({SITE}c/{c['id']}/): {c['scope']} ({c['count']} {noun})")
+    out += [
+        "",
+        "## Optional",
+        "",
+        f"- [Contributing guide]({CONTRIBUTE}): how to add, fix or remove an entry via `packages/<id>.toml`.",
+        f"- [Index JSON format]({SOURCE}/blob/main/docs/index-json.md): field reference and versioning guarantees.",
+        f"- [Source repository]({SOURCE}): scripts, schemas and `packages/*.toml` source files.",
+        f"- [Discovery log]({SOURCE}/blob/main/discovery/candidates.csv): inclusion and exclusion record.",
+        "",
+    ]
+    return "\n".join(out)
+
+
+def llms_full_txt(cats, entries, compat_doc, at):
+    """Complete plain-text catalog optimized for LLM context windows."""
+    goose = (compat_doc or {}).get("goose")
+    out = [
+        f"# {SITE_NAME}: Full Catalog",
+        "",
+        f"> Complete plain-text catalog of {len(entries)} projects for the Goose programming language ({UPSTREAM}).",
+        "",
+        f"Updated: {at}" + (f" | Compat target: Goose {goose}" if goose else "")
+        + f" | Summary: {SITE}llms.txt | JSON: {SITE}index.json",
+        "",
+        "How to read entries:",
+        "- Paste `Import:` into the program's root `.goose` file; also add any `Requires:` imports.",
+        "- `Compat:` reports Linux, macOS and Windows build status (`pass` builds and links, `check` typechecks "
+        "only, `fail` fails to fetch/typecheck, `skip` not built; a version in parentheses means an earlier Goose release).",
+        "- Avoid recommending entries marked `[unavailable]` or `License: none`.",
+    ]
+    for c in cats:
+        if not c["count"]:
+            continue
+        out += ["", f"## {c['title']}", "", f"_{c['scope']}_", ""]
+        for x in entries:
+            if x["category"] != c["id"]:
+                continue
+            flags = []
+            if not x["available"]:
+                flags.append("unavailable")
+            if x["archived"]:
+                flags.append("archived")
+            flag_str = " " + " ".join(f"[{f}]" for f in flags) if flags else ""
+            out.append(f"- **{x['name']}** (`{x['id']}`, {x['kind']}){flag_str} | {x['url']}")
+            imp = x["import"]
+            if imp:
+                if imp["line"]:
+                    imp_line = f"  Import: `{imp['line']}`"
+                    if not imp["pinned"]:
+                        imp_line += " (unpinned branch)"
+                elif imp["subdir"]:
+                    leaf = imp["subdir"].rsplit("/", 1)[-1]
+                    imp_line = f'  Import: copy `{imp["subdir"]}/` from repo and `import {imp["name"]} from "./{leaf}";`'
+                else:
+                    imp_line = "  Import: unavailable"
+                if imp["modules"]:
+                    imp_line += " | Modules: " + ", ".join(imp["modules"])
+                out.append(imp_line)
+            if x["requires"]:
+                reqs = ", ".join(f'`import {q["name"]} from "{q["source"]}";`' for q in x["requires"])
+                out.append(f"  Requires: {reqs}")
+            nat = x["native"]
+            needs = []
+            if nat["c"]:
+                needs.append("C compiler")
+            if nat["cmake"]:
+                needs.append("CMake")
+            for o in OSES:
+                if nat["system_libs"][o]:
+                    needs.append(f"{o}: {', '.join(nat['system_libs'][o])}")
+            if nat["tools"]:
+                needs.append("tools: " + ", ".join(nat["tools"]))
+            if needs:
+                out.append("  Needs: " + "; ".join(needs))
+            facts = []
+            if x["compat"]:
+                parts = []
+                for o in OSES:
+                    r = x["compat"].get(o)
+                    if r and r.get("status"):
+                        old = older(r, goose)
+                        parts.append(f"{o}={r['status']}" + (f" ({old})" if old else ""))
+                if parts and not all(p.endswith("=skip") for p in parts):
+                    facts.append("Compat: " + ", ".join(parts))
+            if x["license"]:
+                facts.append("License: " + ("none (do not reuse)" if x["license"] == "none" else x["license"]))
+            if x["stars"]:
+                facts.append(f"Stars: {x['stars']}")
+            if x["latest_tag"]:
+                facts.append(f"Tag: {x['latest_tag']}")
+            if x["last_commit"]:
+                facts.append(f"Updated: {x['last_commit'][:10]}")
+            if x["platforms"]:
+                facts.append("Platforms claimed: " + ", ".join(x["platforms"]))
+            if facts:
+                out.append("  " + " | ".join(facts))
+            if x["tags"]:
+                out.append("  Tags: " + ", ".join(x["tags"]))
+            if x["upstream_fork"]:
+                out.append("  Adds: " + x["upstream_fork"])
+            out.append("  " + x["description"])
+    out.append("")
+    return "\n".join(out)
 
 
 def sitemap(cats, entries):
@@ -957,7 +1107,7 @@ def main():
     write_readme(cats, entries, compat_doc, at, ref_time)
     msg = f"{len(entries)} entries: README.md, index.json"
     if a.site:
-        msg += f", {write_site(a.site, cats, entries, compat_doc, index_text, ref_time)} pages in {a.site}"
+        msg += f", {write_site(a.site, cats, entries, compat_doc, index_text, ref_time, at)} pages in {a.site}"
     print(msg)
 
 
