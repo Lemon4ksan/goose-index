@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-17T14:38:47Z",
+ "fetched_at": "2026-12-17T14:41:06Z",
  "entries": {
   "20chan-aoc": {
    "exists": true,
@@ -2613,7 +2613,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "GotRo is a collection of libraries and a Golang web framework ",
-   "last_commit": "2026-12-17T11:14:03Z",
+   "last_commit": "2026-12-17T14:39:32Z",
    "latest_tag_commit": "d493e7d30a18207e30f6b16130464a67d53df75b"
   },
   "korolenkowork-honk": {
@@ -3287,7 +3287,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-17T14:35:10Z",
+   "last_commit": "2026-12-17T14:36:50Z",
    "latest_tag_commit": "a99489964d6f1c788e22733e720abbc41d4107b9"
   },
   "mewhhaha-goose-to-wasm": {
