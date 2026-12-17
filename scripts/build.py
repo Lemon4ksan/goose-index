@@ -54,6 +54,7 @@ def load():
         cats = tomllib.load(f)["category"]
     meta_doc = read_json(ROOT / "data" / "meta.json") or {"entries": {}}
     compat_doc = read_json(ROOT / "data" / "compat.json")
+    history_doc = read_json(ROOT / "data" / "history.json")
     entries = []
     for id_, (_, e) in load_entries().items():
         entries.append(model(e, meta_doc["entries"].get(id_), (compat_doc or {}).get("results", {}).get(id_)))
@@ -62,7 +63,7 @@ def load():
     entries.sort(key=lambda x: (order[x["category"]], kord.index(x["kind"]), x["name"].lower()))
     for c in cats:
         c["count"] = sum(1 for x in entries if x["category"] == c["id"])
-    return cats, entries, meta_doc, compat_doc
+    return cats, entries, meta_doc, compat_doc, history_doc
 
 
 def read_json(p):
@@ -209,8 +210,10 @@ def write_readme(cats, entries, compat_doc, at, ref_time):
         "",
         f'<p align="center"><b><a href="{SITE}">Search the index</a></b> · '
         f'<a href="{SITE}compat/">Compatibility matrix</a> · '
+        f'<a href="{SITE}stats/">Stats</a> · '
         f'<a href="{SITE}index.json"><code>index.json</code></a> · '
         f'<a href="{SITE}llms.txt"><code>llms.txt</code></a> · '
+        f'<a href="{SITE}feed.xml">RSS</a> · '
         '<a href="CONTRIBUTING.md">Add a project</a></p>',
         "",
         f"Libraries, tools, editor plugins, programs and guides for the [Goose programming language]({UPSTREAM}), "
@@ -309,7 +312,8 @@ def write_readme(cats, entries, compat_doc, at, ref_time):
         f"- **Data for tools.** [`index.json`](index.json) (also at {SITE}index.json) holds every entry "
         "with its import line, native requirements and build results. Its format is documented in "
         f"[docs/index-json.md](docs/index-json.md) and versioned. For AI agents, [`llms.txt`]({SITE}llms.txt) "
-        f"and [`llms-full.txt`]({SITE}llms-full.txt) provide plain-text summaries of the catalog.",
+        f"and [`llms-full.txt`]({SITE}llms-full.txt) provide plain-text summaries of the catalog; Atom feeds "
+        f"list new projects ([`feed.xml`]({SITE}feed.xml)) and tagged releases ([`releases.xml`]({SITE}releases.xml)).",
         "",
         "## Contributing",
         "",
@@ -467,7 +471,7 @@ def seo_head(title, desc, path, ld):
 
 
 def page(root, title, body, desc="", active=None, cls="", head="", path=None, ld=None):
-    nav = [("", "Index"), ("compat/", "Compatibility"), ("about/", "About")]
+    nav = [("", "Index"), ("compat/", "Compatibility"), ("stats/", "Stats"), ("about/", "About")]
     links = "".join(f'<a href="{root}{h}"{" aria-current=page" if active == h else ""}>{t}</a>' for h, t in nav)
     links += f'<a href="{CONTRIBUTE}">Add a project</a>'
     full = SITE_NAME if not title else f"{title} · {SITE_NAME}"
@@ -482,6 +486,8 @@ def page(root, title, body, desc="", active=None, cls="", head="", path=None, ld
 <meta name="theme-color" content="#8DB580">
 <link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="{root}llms.txt" title="LLM summary">
+<link rel="alternate" type="application/atom+xml" href="{root}feed.xml" title="{SITE_NAME}: New projects">
+<link rel="alternate" type="application/atom+xml" href="{root}releases.xml" title="{SITE_NAME}: Tagged releases">
 <link rel="preload" href="{root}assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/style.css">{head}
 </head>
@@ -502,8 +508,9 @@ def page(root, title, body, desc="", active=None, cls="", head="", path=None, ld
 </main>
 <footer class="wrap foot"><div class="foot-in paper">
 <p>An index of links: every project lives in its author's repository, and nothing is hosted or mirrored here.
-Data is regenerated daily from <a href="{SOURCE}/tree/main/packages">packages/</a>, and all of it is in
-<a href="{root}index.json">index.json</a>. Not affiliated with the Goose project.</p>
+Data is regenerated daily from <a href="{SOURCE}/tree/main/packages">packages/</a>:
+<a href="{root}index.json">index.json</a>, <a href="{root}llms.txt">llms.txt</a>,
+<a href="{root}feed.xml">RSS</a>. Not affiliated with the Goose project.</p>
 </div></footer>
 <script src="{root}assets/app.js" defer></script>
 </body>
@@ -946,7 +953,8 @@ and program against the latest Goose release on Linux, macOS and Windows, weekly
     body = f"""<h1><span class="strip">Compatibility</span></h1>
 <p class="sub"><span class="strip">Every package and program with a buildable entry point, built against Goose {esc(compat_doc['goose'])}
 on GitHub's Linux, macOS and Windows runners on {esc((compat_doc.get('ran_at') or '')[:10])}{run}.</span>
-<span class="strip">A package is imported into an empty program, its requirements added as the compiler asks for them, then built.</span></p>
+<span class="strip">A package is imported into an empty program, its requirements added as the compiler asks for them, then built.
+<a href="{root}stats/">Release history and regressions</a>.</span></p>
 <ul class="signs os-signs">{summ}</ul>
 <section class="paper sheet matrix-sheet">{art(root, "pin", "pin")}
 <p class="legend"><span class="os s-pass">✓ builds</span> <span class="os s-check">◐ typechecks, native build failed</span>
@@ -997,7 +1005,8 @@ including a build test of the new entry.</p>
 the packages it requires and its build results. The format is <a href="{SOURCE}/blob/main/docs/index-json.md">documented</a>,
 versioned and described by a <a href="{root}schema/index.schema.json">JSON Schema</a>; package managers such as barn can read it directly.
 For AI assistants and coding agents, <a href="{root}llms.txt"><code>llms.txt</code></a> and
-<a href="{root}llms-full.txt"><code>llms-full.txt</code></a> expose the catalog in plain Markdown.</p>
+<a href="{root}llms-full.txt"><code>llms-full.txt</code></a> expose the catalog in plain Markdown.
+Atom feeds list <a href="{root}feed.xml">new projects</a> and <a href="{root}releases.xml">tagged releases</a>.</p>
 <h2>Licenses</h2>
 <p>The index's code is MIT licensed and its data, descriptions included, is CC0. Each listed project has its own
 license; entries without one are flagged, because without a license nobody may legally reuse that code.</p>
@@ -1161,7 +1170,278 @@ def author_page(g, cats, ref_time, compat_doc):
     return page(root, g["name"], body, desc=desc, cls="category author-page", path=path, ld=ld)
 
 
-def write_site(out, cats, entries, compat_doc, index_text, ref_time, at):
+HIST_CHAR = {"p": "pass", "c": "check", "f": "fail", "s": "skip"}
+
+
+def status_strip(code):
+    """Render a compact 3-OS status triplet from a 3-char history string like 'ppp'."""
+    out = []
+    for ch, label in zip(code, OSES.values()):
+        st = HIST_CHAR.get(ch)
+        if st:
+            out.append(f'<span class="os s-{st}" title="{label}: {STATUS[st][0]}">{STATUS[st][1]} {label[0]}</span>')
+        else:
+            out.append(f'<span class="os s-skip" title="{label}: not tested">– {label[0]}</span>')
+    return '<span class="oses">' + "".join(out) + "</span>"
+
+
+def stack_bar(c):
+    """Inline 3-segment pass/check/fail bar with percentage."""
+    p, ch, f = c.get("pass", 0), c.get("check", 0), c.get("fail", 0)
+    tot = p + ch + f
+    if not tot:
+        return '<span class="muted">–</span>'
+    pw, cw, fw = p * 100 / tot, ch * 100 / tot, f * 100 / tot
+    pct = round(p * 100 / tot)
+    tip = f"{p} builds, {ch} checks only, {f} fails ({tot} tested)"
+    return (f'<div class="sbar-wrap" title="{esc(tip)}"><div class="sbar">'
+            f'<span class="sb-pass" style="width:{pw:.1f}%"></span>'
+            f'<span class="sb-check" style="width:{cw:.1f}%"></span>'
+            f'<span class="sb-fail" style="width:{fw:.1f}%"></span></div>'
+            f'<span class="sbar-pct">{pct}%</span></div>')
+
+
+def metric_bar(label, value, total, href=None, extra=""):
+    pct = round(value * 100 / total) if total else 0
+    lbl = f'<a href="{href}">{esc(label)}</a>' if href else esc(label)
+    return (f'<div class="mbar-row"><div class="mbar-head"><span>{lbl}</span>'
+            f'<span class="muted">{value}{extra}</span></div>'
+            f'<div class="mbar-track"><span style="width:{pct}%"></span></div></div>')
+
+
+def stats_page(cats, entries, compat_doc, history_doc, authors, used_by):
+    root = "../"
+    by_id = {x["id"]: x for x in entries}
+    rels = (history_doc or {}).get("releases", [])
+    latest = rels[-1] if rels else None
+
+    # Top wooden summary plaques
+    signs = [
+        f'<li>{art(root, "i-box", "i")}{len(entries)} entries</li>',
+        f'<li>{art(root, "i-people", "i")}{len(authors)} authors</li>',
+    ]
+    if latest:
+        lc = latest["counts"]["linux"]
+        ltot = lc["pass"] + lc["check"] + lc["fail"]
+        lpct = round(lc["pass"] * 100 / ltot) if ltot else 0
+        signs.append(f'<li title="Linux build pass rate on Goose {esc(latest["goose"])}">{art(root, "i-check", "i")}{lc["pass"]}/{ltot} build on Linux ({lpct}%)</li>')
+        signs.append(f'<li>{art(root, "i-tag", "i")}{len(rels)} Goose {"release" if len(rels) == 1 else "releases"}</li>')
+
+    # Crater release timeline table + diffs
+    crater_html = ""
+    if rels:
+        trows = []
+        for i, r in enumerate(rels):
+            n_reg, n_fix = len(r.get("regressed", [])), len(r.get("fixed", []))
+            if i == 0:
+                chg = '<span class="muted">baseline</span>'
+            else:
+                bits = []
+                if n_reg:
+                    bits.append(f'<span class="os s-fail">-{n_reg} broke</span>')
+                if n_fix:
+                    bits.append(f'<span class="os s-pass">+{n_fix} fixed</span>')
+                chg = " ".join(bits) if bits else '<span class="muted">no change</span>'
+            g_label = esc(r["goose"])
+            if r.get("run_url"):
+                g_label = f'<a href="{esc(r["run_url"])}">{g_label}</a>'
+            trows.append(
+                f'<tr><td class="nm">{g_label}</td>'
+                f'<td class="muted">{esc((r.get("ran_at") or "")[:10])}</td>'
+                f'<td class="num">{r.get("entries", 0)}</td>'
+                f'<td>{stack_bar(r["counts"]["linux"])}</td>'
+                f'<td>{stack_bar(r["counts"]["macos"])}</td>'
+                f'<td>{stack_bar(r["counts"]["windows"])}</td>'
+                f'<td>{chg}</td></tr>'
+            )
+
+        def diff_list(items, show_err=False):
+            if not items:
+                return '<p class="muted small">None.</p>'
+            lis = []
+            for d in items:
+                e = by_id.get(d["id"])
+                nm = f'<a href="{root}p/{d["id"]}/">{esc(e["name"])}</a>' if e else esc(d["id"])
+                err = ""
+                if show_err and e and e.get("compat"):
+                    for o in d.get("oses", []):
+                        det = (e["compat"].get(o) or {}).get("detail")
+                        if det:
+                            err = f'<div class="diff-err muted">{esc(det[:140])}</div>'
+                            break
+                lis.append(f'<li><div class="diff-row"><b>{nm}</b><span class="diff-tr">{status_strip(d["from"])} → {status_strip(d["to"])}</span></div>{err}</li>')
+            return '<ul class="diff-list">' + "".join(lis) + "</ul>"
+
+        diffs_html = []
+        transitions = [(rels[i - 1]["goose"], rels[i]) for i in range(len(rels) - 1, 0, -1)]
+        for idx, (prev_g, r) in enumerate(transitions):
+            n_reg, n_fix = len(r["regressed"]), len(r["fixed"])
+            head_txt = f'{esc(prev_g)} → {esc(r["goose"])}: {n_reg} {"regression" if n_reg == 1 else "regressions"}, {n_fix} fixed'
+            inner = (f'<div class="diff-cols">'
+                     f'<div><h3>Regressions ({n_reg})</h3>{diff_list(r["regressed"], show_err=(idx == 0))}</div>'
+                     f'<div><h3>Fixed ({n_fix})</h3>{diff_list(r["fixed"])}</div></div>')
+            if idx == 0:
+                diffs_html.append(f'<div class="diff-latest"><h3>Latest release diff: {head_txt}</h3>{inner}</div>')
+            else:
+                diffs_html.append(f'<details class="build-log diff-older"><summary>{head_txt}</summary>{inner}</details>')
+
+        crater_html = f"""<section class="paper sheet stats-sheet">{art(root, "pin", "pin")}
+<h2>Compatibility across Goose releases</h2>
+<p class="muted">How the ecosystem compiles as Goose evolves. Each bar shows passing, typecheck-only and failing builds across all tested packages and programs (<a href="{root}compat/">full matrix</a>).</p>
+<div class="scroll"><table class="matrix crater-t"><thead><tr><th>Release</th><th>Tested</th><th class="num">Entries</th><th>Linux</th><th>macOS</th><th>Windows</th><th>Changes</th></tr></thead>
+<tbody>{"".join(trows)}</tbody></table></div>
+{"".join(diffs_html)}
+</section>"""
+
+    # Health & licensing metrics
+    n = len(entries) or 1
+    imp_entries = [x for x in entries if x["kind"] in ("package", "binding")]
+    n_imp = len(imp_entries) or 1
+    n_tagged = sum(1 for x in imp_entries if x["latest_tag"])
+    n_pure = sum(1 for x in imp_entries if not x["native"]["c"] and not x["native"]["cmake"])
+    n_licensed = sum(1 for x in entries if x["license"] not in (None, "none"))
+    n_avail = sum(1 for x in entries if x["available"])
+    health_bars = "".join([
+        metric_bar("Importable packages & bindings", len(imp_entries), n, extra=f" / {n} ({round(len(imp_entries)*100/n)}%)"),
+        metric_bar("Tagged releases (importable)", n_tagged, n_imp, extra=f" / {n_imp} ({round(n_tagged*100/n_imp)}%)"),
+        metric_bar("Pure Goose, no C/CMake (importable)", n_pure, n_imp, extra=f" / {n_imp} ({round(n_pure*100/n_imp)}%)"),
+        metric_bar("Entries with a license", n_licensed, n, extra=f" / {n} ({round(n_licensed*100/n)}%)"),
+        metric_bar("Available repositories", n_avail, n, extra=f" / {n} ({round(n_avail*100/n)}%)"),
+    ])
+
+    lic_counts = {}
+    for x in entries:
+        lic = x["license"] or "unknown"
+        lic_counts[lic] = lic_counts.get(lic, 0) + 1
+    top_lics = sorted(lic_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:7]
+    max_lic = top_lics[0][1] if top_lics else 1
+    lic_bars = "".join(metric_bar("No license" if k == "none" else k, v, max_lic, extra=f" ({round(v*100/n)}%)") for k, v in top_lics)
+
+    # Most depended on + by kind
+    top_deps = sorted(((by_id[k], len(v)) for k, v in used_by.items() if k in by_id), key=lambda kv: (-kv[1], kv[0]["name"].lower()))[:10]
+    max_dep = top_deps[0][1] if top_deps else 1
+    deps_bars = ("".join(metric_bar(f'{e["name"]} ({owner(e)})', cnt, max_dep, href=f'{root}p/{e["id"]}/', extra=f' {"dependent" if cnt == 1 else "dependents"}') for e, cnt in top_deps)
+                 if top_deps else '<p class="muted">No reverse dependencies recorded yet.</p>')
+
+    kind_counts = [(KINDS[k][1], sum(1 for x in entries if x["kind"] == k), k) for k in KINDS]
+    max_kind = max((v for _, v, _ in kind_counts), default=1)
+    kind_bars = "".join(metric_bar(label, v, max_kind, href=f"{root}?kind={k}#index") for label, v, k in kind_counts if v)
+
+    # Categories breakdown
+    sorted_cats = sorted((c for c in cats if c["count"]), key=lambda c: (-c["count"], c["title"]))
+    max_cat = sorted_cats[0]["count"] if sorted_cats else 1
+    cat_bars = "".join(metric_bar(c["title"], c["count"], max_cat, href=f"{root}c/{c['id']}/") for c in sorted_cats)
+
+    body = f"""<p class="crumbs"><span class="strip"><a href="{root}">All entries</a> / Stats</span></p>
+<h1><span class="strip">Stats &amp; release history</span></h1>
+<p class="sub"><span class="strip">Build compatibility across Goose releases, ecosystem health and dependency leaders.</span></p>
+<ul class="signs">{"".join(signs)}</ul>
+{crater_html}
+<div class="stats-grid">
+<section class="paper sheet stats-sheet">{art(root, "pin", "pin")}
+<h2>Ecosystem health</h2>
+<div class="mbars">{health_bars}</div>
+<h2>Top licenses</h2>
+<div class="mbars">{lic_bars}</div>
+</section>
+<section class="paper sheet stats-sheet">{art(root, "pin", "pin")}
+<h2>Most depended on</h2>
+<p class="muted small">Packages required by other indexed entries during build tests.</p>
+<div class="mbars">{deps_bars}</div>
+<h2>By kind</h2>
+<div class="mbars">{kind_bars}</div>
+</section>
+</div>
+<section class="paper sheet stats-sheet">{art(root, "pin", "pin")}
+<h2>Categories</h2>
+<div class="mbars cols">{cat_bars}</div>
+<h2>Subscribe (Atom / RSS)</h2>
+<p class="muted">Follow new Goose projects or tagged releases in any feed reader or Discord bot:
+<a href="{root}feed.xml"><code>feed.xml</code></a> (new projects) ·
+<a href="{root}releases.xml"><code>releases.xml</code></a> (tagged releases).</p>
+</section>"""
+    ld = [{"@type": "WebPage", "name": "Stats and release history", "url": SITE + "stats/",
+           "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE}},
+          crumbs_ld([("All entries", ""), ("Stats", "stats/")])]
+    return page(root, "Stats", body, desc="Goose ecosystem statistics, compatibility across compiler releases and dependency leaders.",
+                active="stats/", cls="compat stats-page", path="stats/", ld=ld)
+
+
+def atom_entry_summary(x, compat_doc):
+    bits = [x["description"]]
+    if x["import"] and x["import"]["line"]:
+        bits.append(x["import"]["line"])
+    meta = [KINDS[x["kind"]][0]]
+    if x["latest_tag"]:
+        meta.append(x["latest_tag"])
+    if x["license"]:
+        meta.append("no license" if x["license"] == "none" else x["license"])
+    if x["compat"]:
+        st = [f"{OSES[o][0]}:{x['compat'][o]['status']}" for o in OSES if o in x["compat"] and x["compat"][o]["status"] != "skip"]
+        if st:
+            g = (compat_doc or {}).get("goose") or ""
+            meta.append((f"Goose {g} " if g else "") + " ".join(st))
+    bits.append(" · ".join(meta))
+    return "\n\n".join(bits)
+
+
+def atom_feed(filename, title, subtitle, items, cats_by_id, compat_doc, at):
+    rows = []
+    for item_id, item_title, updated, x in items:
+        cat = cats_by_id[x["category"]]
+        au = author_of(x)
+        au_xml = (f"<author><name>{esc(au[1])}</name><uri>{esc(SITE + 'u/' + au[0] + '/')}</uri></author>"
+                  if au else f"<author><name>{esc(owner(x))}</name></author>")
+        related = f'<link rel="related" href="{esc(x["url"])}"/>' if x.get("url") else ""
+        rows.append(
+            f"  <entry>\n"
+            f"    <id>{esc(item_id)}</id>\n"
+            f"    <title>{esc(item_title)}</title>\n"
+            f"    <updated>{esc(updated)}</updated>\n"
+            f'    <link rel="alternate" type="text/html" href="{esc(x["page"])}"/>\n'
+            + (f"    {related}\n" if related else "")
+            + f"    {au_xml}\n"
+            f'    <category term="{esc(cat["id"])}" label="{esc(cat["title"])}"/>\n'
+            f'    <summary type="text">{esc(atom_entry_summary(x, compat_doc))}</summary>\n'
+            f"  </entry>"
+        )
+    feed_updated = items[0][2] if items else at
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        f"  <id>{esc(SITE + filename)}</id>\n"
+        f"  <title>{esc(title)}</title>\n"
+        f"  <subtitle>{esc(subtitle)}</subtitle>\n"
+        f"  <updated>{esc(feed_updated)}</updated>\n"
+        f'  <link rel="self" type="application/atom+xml" href="{esc(SITE + filename)}"/>\n'
+        f'  <link rel="alternate" type="text/html" href="{esc(SITE)}"/>\n'
+        + ("\n".join(rows) + "\n" if rows else "")
+        + "</feed>\n"
+    )
+
+
+def feed_new_xml(cats, entries, compat_doc, at):
+    cats_by_id = {c["id"]: c for c in cats}
+    fresh = sorted((x for x in entries if x["created"] and x["available"]),
+                   key=lambda x: (x["created"], x["id"]), reverse=True)[:50]
+    items = [(x["page"], f'{x["name"]} ({KINDS[x["kind"]][0].lower()})', x["created"], x) for x in fresh]
+    return atom_feed("feed.xml", f"{SITE_NAME}: New projects",
+                     "Newest libraries, bindings, tools and applications in the Goose Package Index.",
+                     items, cats_by_id, compat_doc, at)
+
+
+def feed_releases_xml(cats, entries, compat_doc, at):
+    cats_by_id = {c["id"]: c for c in cats}
+    tagged = sorted((x for x in entries if x["latest_tag"] and x["last_commit"] and x["available"]),
+                    key=lambda x: (x["last_commit"], x["id"]), reverse=True)[:50]
+    items = [(f'{x["page"]}#{urllib.parse.quote(x["latest_tag"], safe="")}',
+              f'{x["name"]} {x["latest_tag"]}', x["last_commit"], x) for x in tagged]
+    return atom_feed("releases.xml", f"{SITE_NAME}: Tagged releases",
+                     "Recently updated tagged releases in the Goose Package Index.",
+                     items, cats_by_id, compat_doc, at)
+
+
+def write_site(out, cats, entries, compat_doc, history_doc, index_text, ref_time, at):
     out = pathlib.Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -1179,8 +1459,11 @@ def write_site(out, cats, entries, compat_doc, index_text, ref_time, at):
     w("index.json", index_text)
     w("llms.txt", llms_txt(cats, entries, compat_doc, at))
     w("llms-full.txt", llms_full_txt(cats, entries, compat_doc, at))
+    w("feed.xml", feed_new_xml(cats, entries, compat_doc, at))
+    w("releases.xml", feed_releases_xml(cats, entries, compat_doc, at))
     w(".nojekyll", "")
     w("compat/index.html", compat_page(cats, entries, compat_doc))
+    w("stats/index.html", stats_page(cats, entries, compat_doc, history_doc, authors, used_by))
     w("about/index.html", about_page(entries))
     w("u/index.html", authors_page(authors, total_repo_entries))
     for g in authors:
@@ -1224,6 +1507,8 @@ def llms_txt(cats, entries, compat_doc, at):
         f"- [Full catalog for LLMs]({SITE}llms-full.txt): every entry with exact import lines, transitive requirements, native dependencies, licenses and OS build status in plain Markdown.",
         f"- [Machine-readable index]({SITE}index.json): complete versioned JSON catalog ({SITE}schema/index.schema.json).",
         f"- [Compatibility matrix]({SITE}compat/): Linux, macOS and Windows build results against the latest Goose release.",
+        f"- [Stats & release history]({SITE}stats/): build pass rates and regressions across Goose releases.",
+        f"- [Atom feeds]({SITE}feed.xml): new projects (`feed.xml`) and tagged releases (`releases.xml`).",
         f"- [Web search]({SITE}): interactive filterable directory.",
         f"- [About the index]({SITE}about/): methodology, update schedule and licensing (code MIT, data CC0).",
         "",
@@ -1343,7 +1628,7 @@ def llms_full_txt(cats, entries, compat_doc, at):
 def sitemap(cats, entries, authors):
     """Every page worth indexing. No lastmod: stars and dates on every page change daily, so it would
     say everything changed every day, and search engines learn to ignore such a sitemap."""
-    paths = (["", "compat/", "about/", "u/"]
+    paths = (["", "compat/", "stats/", "about/", "u/"]
              + [f"u/{g['slug']}/" for g in authors]
              + [f"c/{c['id']}/" for c in cats if c["count"]]
              + [f"p/{x['id']}/" for x in entries])
@@ -1356,7 +1641,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", help="also write the static site to this directory")
     a = ap.parse_args()
-    cats, entries, meta_doc, compat_doc = load()
+    cats, entries, meta_doc, compat_doc, history_doc = load()
     ref_time = now_utc()
     # from the data, not the clock, so a rebuild with no new data changes nothing
     stamps = [s for s in (meta_doc.get("fetched_at"), (compat_doc or {}).get("ran_at")) if s]
@@ -1365,7 +1650,7 @@ def main():
     write_readme(cats, entries, compat_doc, at, ref_time)
     msg = f"{len(entries)} entries: README.md, index.json"
     if a.site:
-        msg += f", {write_site(a.site, cats, entries, compat_doc, index_text, ref_time, at)} pages in {a.site}"
+        msg += f", {write_site(a.site, cats, entries, compat_doc, history_doc, index_text, ref_time, at)} pages in {a.site}"
     print(msg)
 
 

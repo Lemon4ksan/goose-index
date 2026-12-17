@@ -11,7 +11,7 @@
   <a href="#licence"><img alt="Licence: MIT and CC0" src="https://img.shields.io/badge/licence-MIT%20%2B%20CC0-blue"></a>
 </p>
 
-<p align="center"><b><a href="https://safdafang.github.io/goose-index/">Search the index</a></b> · <a href="https://safdafang.github.io/goose-index/compat/">Compatibility matrix</a> · <a href="https://safdafang.github.io/goose-index/index.json"><code>index.json</code></a> · <a href="https://safdafang.github.io/goose-index/llms.txt"><code>llms.txt</code></a> · <a href="CONTRIBUTING.md">Add a project</a></p>
+<p align="center"><b><a href="https://safdafang.github.io/goose-index/">Search the index</a></b> · <a href="https://safdafang.github.io/goose-index/compat/">Compatibility matrix</a> · <a href="https://safdafang.github.io/goose-index/stats/">Stats</a> · <a href="https://safdafang.github.io/goose-index/index.json"><code>index.json</code></a> · <a href="https://safdafang.github.io/goose-index/llms.txt"><code>llms.txt</code></a> · <a href="https://safdafang.github.io/goose-index/feed.xml">RSS</a> · <a href="CONTRIBUTING.md">Add a project</a></p>
 
 Libraries, tools, editor plugins, programs and guides for the [Goose programming language](https://github.com/aardappel/goose), found by searching all of GitHub, read by hand, described in our own words and build-tested against the latest Goose release on Linux, macOS and Windows.
 
@@ -799,7 +799,7 @@ _Tutorials, guides, articles, notes, starter templates and example collections._
 
 - **How entries were found.** Repository, code and topic search across GitHub, every fork of `aardappel/goose`, the upstream issues, pull requests and discussions, and the links in the READMEs of verified Goose projects. Each candidate was kept or dropped by reading its files: projects that merely share the name (the `pressly/goose` migration tool, the `block/goose` agent and others) are excluded. The full record, with a reason for every decision, is in [`discovery/candidates.csv`](discovery/candidates.csv). A weekly scout repeats the search for what is new, adds confident finds that pass validation, and opens an issue for doubtful ones.
 - **What updates by itself.** Tags, stars, last commit, archived state and license are fetched daily; build status is tested weekly. Edits to existing descriptions, categories and native requirements happen by pull request.
-- **Data for tools.** [`index.json`](index.json) (also at https://safdafang.github.io/goose-index/index.json) holds every entry with its import line, native requirements and build results. Its format is documented in [docs/index-json.md](docs/index-json.md) and versioned. For AI agents, [`llms.txt`](https://safdafang.github.io/goose-index/llms.txt) and [`llms-full.txt`](https://safdafang.github.io/goose-index/llms-full.txt) provide plain-text summaries of the catalog.
+- **Data for tools.** [`index.json`](index.json) (also at https://safdafang.github.io/goose-index/index.json) holds every entry with its import line, native requirements and build results. Its format is documented in [docs/index-json.md](docs/index-json.md) and versioned. For AI agents, [`llms.txt`](https://safdafang.github.io/goose-index/llms.txt) and [`llms-full.txt`](https://safdafang.github.io/goose-index/llms-full.txt) provide plain-text summaries of the catalog; Atom feeds list new projects ([`feed.xml`](https://safdafang.github.io/goose-index/feed.xml)) and tagged releases ([`releases.xml`](https://safdafang.github.io/goose-index/releases.xml)).
 
 ## Contributing
 
