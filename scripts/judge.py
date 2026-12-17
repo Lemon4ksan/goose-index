@@ -544,7 +544,7 @@ def issue_body(results, records, run_url, since):
     excl = [r for r in results if r["decision"] == "exclude"]
     inc = [r for r in results if r["decision"] == "include"]
     head = [f"The scout found {len(results)} candidates since {since}. A model judged them: "
-            f"{len(inc)} added through a pull request, {len(review)} left for a person below, "
+            f"{len(inc)} added to the index, {len(review)} left for a person below, "
             f"{len(excl)} excluded (listed at the end, in case it got one wrong).", ""]
     tail = [f"[Run]({run_url}) · cost ${sum(r['usd'] for r in results):.3f}"] if run_url else []
     budget = BODY_LIMIT - len("\n".join(head + tail)) - 600
@@ -647,8 +647,8 @@ def main():
         pathlib.Path(a.out).write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     if a.pr_body and included:
         pathlib.Path(a.pr_body).write_text(pr_body(results, a.run_url), encoding="utf-8")
-    review = [r for r in results if r["decision"] != "include"]
-    if a.issue_body and review:
+    to_review = [r for r in results if r["decision"] == "review"]
+    if a.issue_body and to_review:
         pathlib.Path(a.issue_body).write_text(issue_body(results, records, a.run_url, since), encoding="utf-8")
     counts = {d: sum(1 for r in results if r["decision"] == d) for d in ("include", "review", "exclude")}
     print(f"include {counts['include']}, review {counts['review']}, exclude {counts['exclude']}")
@@ -656,7 +656,7 @@ def main():
     if gh_out:
         with open(gh_out, "a", encoding="utf-8") as f:
             f.write(f"included={','.join(included)}\nn_included={len(included)}\nn_review={counts['review']}\n"
-                    f"n_excluded={counts['exclude']}\nissue={'1' if a.issue_body and review else ''}\n"
+                    f"n_excluded={counts['exclude']}\nissue={'1' if a.issue_body and to_review else ''}\n"
                     f"cost={SPEND.usd:.3f}\n")
 
 
