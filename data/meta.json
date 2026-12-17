@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-17T13:45:03Z",
+ "fetched_at": "2026-12-17T13:52:04Z",
  "entries": {
   "20chan-aoc": {
    "exists": true,
@@ -2424,7 +2424,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "An experimental HTTP/1.1 server in Goose",
-   "last_commit": "2026-12-17T12:48:32Z",
+   "last_commit": "2026-12-17T13:39:07Z",
    "latest_tag_commit": "4cae4aaf18141ea5a44618c472e4c9f56bc47bbf"
   },
   "kaitk-goose-ngfx": {
