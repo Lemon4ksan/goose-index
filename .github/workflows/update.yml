@@ -37,13 +37,19 @@ jobs:
         run: python scripts/fetch_meta.py
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Sync Software Heritage archive status
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python scripts/archive_swh.py --limit 30 || echo "::warning::Software Heritage sync skipped"
+        env:
+          SWH_TOKEN: ${{ secrets.SWH_TOKEN }}
       # --strict '': a check against GitHub's data (an author copying our description into their
       # "About", a rename onto another entry's address) warns here instead of stopping the index
       - run: python scripts/validate.py --strict ''
       - run: python scripts/build.py --site _site
       - name: Commit the generated files
         run: |
-          git add README.md index.json data/meta.json
+          git add README.md index.json data/meta.json data/tags.json
+          [ -f data/swh.json ] && git add data/swh.json || true
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           # set for the repository, not with -c: the rebase below re-commits when main has moved
           git config user.name "github-actions[bot]"

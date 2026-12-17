@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 import build  # noqa: E402
+import archive_swh  # noqa: E402
 
 
 def make_entry(id_, name, kind="package", category="databases", tags=(), repo=None,
@@ -85,6 +86,24 @@ class TestBuild(unittest.TestCase):
         sdoc = json.loads(build.search_json(cats, [e], datetime.datetime(2026, 12, 17, tzinfo=datetime.timezone.utc), compat_doc))
         self.assertEqual(sdoc["entries"][0]["id"], "alice-db")
         self.assertEqual(sdoc["entries"][0]["pu"], 1)
+
+    def test_swh_helpers_and_license_gate(self):
+        self.assertTrue(archive_swh.is_open_licensed({"kind": "package"}, {"license": "MIT"}))
+        self.assertFalse(archive_swh.is_open_licensed({"kind": "package"}, {"license": "none"}))
+        self.assertFalse(archive_swh.is_open_licensed({"kind": "package"}, {"license": "other"}))
+        self.assertTrue(archive_swh.is_open_licensed({"license_override": "Apache-2.0"}, {"license": "none"}))
+
+        now = datetime.datetime(2026, 12, 17, tzinfo=datetime.timezone.utc)
+        # Unlicensed live repo is never queued for submission
+        self.assertIsNone(archive_swh.needs_check(
+            "a", {"kind": "package", "repo": "https://github.com/a/b"}, {"exists": True, "license": "none"}, None, now))
+        # Gone repo IS queued (read-only check for pre-existing snapshot)
+        self.assertIsNotNone(archive_swh.needs_check(
+            "a", {"kind": "package", "repo": "https://github.com/a/b"}, {"exists": False, "license": "none"}, None, now))
+
+        url = build.swh_browse_url({"status": "archived", "url": "https://github.com/a/b", "snapshot": "deadbeef"})
+        self.assertIn("/browse/snapshot/deadbeef/directory/", url)
+        self.assertIsNone(build.swh_browse_url({"status": "pending", "url": "https://github.com/a/b"}))
 
 
 if __name__ == "__main__":

@@ -56,6 +56,29 @@ class TestFetchMeta(unittest.TestCase):
         self.assertFalse(hijacked["exists"])
         self.assertEqual(hijacked["replaced_by"], "R_123")
 
+    def test_merge_tags_detects_moved_and_deleted_tags(self):
+        old = {
+            "v0.1.0": {"commit": "1111111", "date": "2026-11-01", "first_seen": "2026-11-02"},
+            "v0.0.9": {"commit": "0000000", "date": "2026-10-20", "first_seen": "2026-11-02"},
+        }
+        conn = {
+            "totalCount": 2,
+            "nodes": [
+                {"name": "v0.2.0", "target": {"oid": "2222222", "committedDate": "2026-12-10T00:00:00Z"}},
+                {"name": "v0.1.0", "target": {"oid": "9999999", "committedDate": "2026-12-15T00:00:00Z"}},
+            ],
+        }
+        merged = fetch_meta.merge_tags(old, conn, "2026-12-17")
+        self.assertEqual(merged["v0.2.0"]["commit"], "2222222")
+        self.assertEqual(merged["v0.1.0"]["commit"], "9999999")
+        self.assertEqual(merged["v0.1.0"]["moved"][-1],
+                         {"from": "1111111", "to": "9999999", "detected": "2026-12-17"})
+        self.assertEqual(merged["v0.0.9"]["deleted"], "2026-12-17")
+
+        # When totalCount > 100, older tags outside the window must NOT be flagged deleted.
+        big = fetch_meta.merge_tags(old, {"totalCount": 150, "nodes": conn["nodes"]}, "2026-12-17")
+        self.assertNotIn("deleted", big["v0.0.9"])
+
 
 class TestValidate(unittest.TestCase):
     def test_shingles_detects_six_word_overlap(self):

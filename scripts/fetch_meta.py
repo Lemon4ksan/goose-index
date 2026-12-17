@@ -1,4 +1,4 @@
-"""Fetch tags, stars, dates and licenses into data/meta.json.
+"""Fetch tags, stars, dates, licenses into data/meta.json and tag history into data/tags.json.
 
     python scripts/fetch_meta.py [--only id,id]
 """
@@ -21,7 +21,15 @@ FIELDS = """
   licenseInfo { spdxId }
   defaultBranchRef { name target { ... on Commit { committedDate } } }
   tags: refs(refPrefix: "refs/tags/", first: 100, orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
-    totalCount nodes { name target { oid ... on Tag { target { oid } } } } }
+    totalCount nodes {
+      name
+      target {
+        oid
+        ... on Commit { committedDate }
+        ... on Tag { tagger { date } target { oid ... on Commit { committedDate } } }
+      }
+    }
+  }
 """
 RELEASE = re.compile(r"^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:\.(\d+))?$")
 
@@ -45,6 +53,56 @@ def commit_of(tag):
     """The commit a tag names; an annotated tag is an object of its own that points at it."""
     target = (tag or {}).get("target") or {}
     return (target.get("target") or {}).get("oid") or target.get("oid")
+
+
+def tag_date(tag):
+    """ISO date (YYYY-MM-DD) of a tag's commit or tagger, or empty string."""
+    target = (tag or {}).get("target") or {}
+    iso = ((target.get("target") or {}).get("committedDate")
+           or (target.get("tagger") or {}).get("date")
+           or target.get("committedDate") or "")
+    return iso[:10] if iso else ""
+
+
+def merge_tags(old_tags, tag_conn, today_iso):
+    """Merge fetched GitHub tags into stored history, recording moved or deleted tags."""
+    prev = dict(old_tags or {})
+    nodes = (tag_conn or {}).get("nodes") or []
+    total = (tag_conn or {}).get("totalCount") or len(nodes)
+    seen_now = set()
+    out = {}
+    for n in nodes:
+        name = n.get("name")
+        sha = commit_of(n)
+        if not name or not sha:
+            continue
+        seen_now.add(name)
+        dt = tag_date(n)
+        old = prev.get(name)
+        if old:
+            rec = dict(old)
+            rec.pop("deleted", None)
+            if dt:
+                rec["date"] = dt
+            if old.get("commit") and old["commit"] != sha:
+                moved = list(old.get("moved") or [])
+                moved.append({"from": old["commit"], "to": sha, "detected": today_iso})
+                rec["moved"] = moved[-10:]
+            rec["commit"] = sha
+        else:
+            rec = {"commit": sha, "first_seen": today_iso}
+            if dt:
+                rec["date"] = dt
+        out[name] = rec
+    for name, old in prev.items():
+        if name in seen_now:
+            continue
+        rec = dict(old)
+        # Only mark deleted when all tags fit inside the 100-tag query window.
+        if total <= 100 and not rec.get("deleted"):
+            rec["deleted"] = today_iso
+        out[name] = rec
+    return out
 
 
 FAILED = "FAILED"
@@ -107,8 +165,12 @@ def main():
         if mt and (not only or id_ in only):
             todo.append((id_, mt.group(1), mt.group(2)))
     path = ROOT / "data" / "meta.json"
+    tags_path = ROOT / "data" / "tags.json"
     old = json.loads(path.read_text(encoding="utf-8"))["entries"] if path.exists() else {}
+    old_tags = json.loads(tags_path.read_text(encoding="utf-8"))["entries"] if tags_path.exists() else {}
     out = {id_: old[id_] for id_ in entries if only and id_ not in only and id_ in old}
+    tags_out = {id_: old_tags[id_] for id_ in entries if only and id_ not in only and id_ in old_tags}
+    today_iso = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     stale = []
     for i in range(0, len(todo), 30):
         batch = todo[i:i + 30]
@@ -117,18 +179,32 @@ def main():
                 stale.append(id_)
                 if id_ in old:
                     out[id_] = old[id_]
+                if id_ in old_tags:
+                    tags_out[id_] = old_tags[id_]
                 continue
-            out[id_] = to_meta(entries[id_][1]["repo"], node, old.get(id_))
+            m = to_meta(entries[id_][1]["repo"], node, old.get(id_))
+            out[id_] = m
+            if m.get("exists") and node:
+                merged = merge_tags(old_tags.get(id_), node.get("tags"), today_iso)
+                if merged:
+                    tags_out[id_] = merged
+            elif id_ in old_tags:
+                tags_out[id_] = old_tags[id_]
         print(f"  {min(i + 30, len(todo))}/{len(todo)}", flush=True)
     if stale:
         print(f"could not fetch {len(stale)}, kept previous facts where there were any: {stale}")
+    now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     doc = {"version": 1,
-           "fetched_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "fetched_at": now_iso,
            "entries": dict(sorted(out.items()))}
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    tags_doc = {"version": 1, "fetched_at": now_iso, "entries": dict(sorted(tags_out.items()))}
+    tags_path.write_text(json.dumps(tags_doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     gone = [k for k, v in out.items() if not v["exists"]]
-    print(f"wrote {path.relative_to(ROOT)}: {len(out)} entries, {len(gone)} not found {gone}")
+    moved_tags = sum(1 for tmap in tags_out.values() for t in tmap.values() if t.get("moved"))
+    print(f"wrote {path.relative_to(ROOT)}: {len(out)} entries, {len(gone)} not found {gone}; "
+          f"{tags_path.relative_to(ROOT)}: {len(tags_out)} tagged entries, {moved_tags} moved tags")
 
 
 if __name__ == "__main__":

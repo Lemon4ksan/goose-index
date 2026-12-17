@@ -341,6 +341,15 @@ a.planter-label:hover { color: var(--leaf-dk); }
 .code .copy:hover { background: #fff; }
 .code .copy.done { background: var(--pass-bg); color: var(--pass); }
 .unpinned { font-size: .9rem; color: var(--check); background: var(--check-bg); padding: 6px 12px; border-radius: 8px; margin: 10px 0 0; display: inline-block; }
+.flag-box { font-size: .92rem; color: var(--fail); background: var(--fail-bg); padding: 10px 14px; border-radius: 10px; margin: 12px 0 0; border-left: 4px solid var(--fail); }
+.archive-box { margin: 12px 0 0; padding: 14px 16px; border-radius: 10px; background: var(--paper-2); border: 1.5px solid var(--paper-edge); }
+.archive-box p { margin: 0 0 10px; font-size: .95rem; }
+.vers-t td { white-space: nowrap; padding: 8px 12px 7px 0; }
+.vers-t td.vact { text-align: right; padding-right: 0; }
+.vcopy { display: inline-flex; align-items: center; gap: 5px; font: 750 .82rem var(--sans); color: var(--ink); background: var(--paper-2); border: 1px solid var(--paper-edge); border-radius: 7px; padding: 3px 9px; cursor: pointer; }
+.vcopy:hover { background: #fff; }
+.vcopy.done { background: var(--pass-bg); color: var(--pass); border-color: var(--leaf); }
+.vcopy .i { width: 1em; height: 1em; }
 .import.note { font-size: .95rem; color: var(--ink-2); }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; }

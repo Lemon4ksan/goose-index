@@ -55,6 +55,8 @@ def load():
     meta_doc = read_json(ROOT / "data" / "meta.json") or {"entries": {}}
     compat_doc = read_json(ROOT / "data" / "compat.json")
     history_doc = read_json(ROOT / "data" / "history.json")
+    tags_doc = read_json(ROOT / "data" / "tags.json") or {"entries": {}}
+    swh_doc = read_json(ROOT / "data" / "swh.json") or {"entries": {}}
     entries = []
     for id_, (_, e) in load_entries().items():
         entries.append(model(e, meta_doc["entries"].get(id_), (compat_doc or {}).get("results", {}).get(id_)))
@@ -63,7 +65,7 @@ def load():
     entries.sort(key=lambda x: (order[x["category"]], kord.index(x["kind"]), x["name"].lower()))
     for c in cats:
         c["count"] = sum(1 for x in entries if x["category"] == c["id"])
-    return cats, entries, meta_doc, compat_doc, history_doc
+    return cats, entries, meta_doc, compat_doc, history_doc, tags_doc, swh_doc
 
 
 def read_json(p):
@@ -730,7 +732,30 @@ def entry_ld(x, path):
     return {k: v for k, v in doc.items() if v}
 
 
-def entry_page(x, cats, entries, ref_time, compat_doc, resolve_req, used_by):
+TAG_VER = re.compile(r"^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:\.(\d+))?$")
+
+
+def swh_browse_url(rec):
+    """Link to a verified Software Heritage snapshot, or None when not archived."""
+    if not rec or rec.get("status") != "archived" or not rec.get("url"):
+        return None
+    q = urllib.parse.quote(rec["url"], safe="")
+    if rec.get("snapshot"):
+        return f"https://archive.softwareheritage.org/browse/snapshot/{rec['snapshot']}/directory/?origin_url={q}"
+    return f"https://archive.softwareheritage.org/browse/origin/directory/?origin_url={q}"
+
+
+def sorted_tags(tag_history):
+    """Return [(tag_name, info)] newest/highest first."""
+    def key(item):
+        name, info = item
+        m = TAG_VER.match(name)
+        ver = tuple(int(g or 0) for g in m.groups()) if m else (-1, -1, -1, -1)
+        return (not bool(info.get("deleted")), info.get("date") or info.get("first_seen") or "", ver, name)
+    return sorted((tag_history or {}).items(), key=key, reverse=True)
+
+
+def entry_page(x, cats, entries, ref_time, compat_doc, resolve_req, used_by, tag_history=None, swh_rec=None):
     root = "../../"
     cat = next(c for c in cats if c["id"] == x["category"])
     rows = []
@@ -763,6 +788,11 @@ def entry_page(x, cats, entries, ref_time, compat_doc, resolve_req, used_by):
     row("Platforms claimed", ", ".join(OSES[p] for p in x["platforms"]) or ('<span class="muted">not stated</span>' if x["kind"] not in ("learning-resource", "editor") else ""))
     if x["upstream_fork"]:
         row("Adds", esc(x["upstream_fork"]))
+    swh_url = swh_browse_url(swh_rec)
+    if swh_url:
+        swh_dt = ((swh_rec or {}).get("last_visit") or "")[:10]
+        row("Archive", f'<a href="{esc(swh_url)}">Software Heritage</a>'
+            + (f' <span class="muted">(snapshot {esc(swh_dt)})</span>' if swh_dt else ""))
 
     native = []
     nat = x["native"]
@@ -825,11 +855,73 @@ def entry_page(x, cats, entries, ref_time, compat_doc, resolve_req, used_by):
     elif x["repo"] and compat_doc:
         compat_html = '<h2>Builds</h2><p class="muted">Not tested yet.</p>'
 
+    moved_alerts = []
+    for tname, info in sorted_tags(tag_history):
+        if info.get("moved"):
+            last_mv = info["moved"][-1]
+            moved_alerts.append(
+                f'<p class="flag-box"><b>Tag moved:</b> <code>{esc(tname)}</code> changed from '
+                f'<code>{esc(last_mv["from"][:7])}</code> to <code>{esc(last_mv["to"][:7])}</code> '
+                f'on {esc(last_mv["detected"])}. Verify the commit before upgrading.</p>'
+            )
+    moved_html = "".join(moved_alerts[:3])
+
+    archive_html = ""
+    if swh_url and not x["available"]:
+        swh_dt = ((swh_rec or {}).get("last_visit") or "")[:10]
+        archive_html = (f'<div class="archive-box"><p>This repository is unavailable at its original address, '
+                        f'but Software Heritage archived a snapshot{f" on {esc(swh_dt)}" if swh_dt else ""}.</p>'
+                        f'<a class="btn ghost" href="{esc(swh_url)}">Browse archive on Software Heritage</a></div>')
+
     use_html = ""
     if x["import"]:
         mods = (f'<p class="muted small">Other modules: {", ".join(f"<code>import {esc(m)};</code>" for m in x["import"]["modules"])}</p>'
                 if x["import"]["modules"] else "")
-        use_html = f'<h2>Use it</h2>{import_block(root, x, big=True)}{mods}'
+        use_html = f'<h2>Use it</h2>{import_block(root, x, big=True)}{moved_html}{archive_html}{mods}'
+    elif moved_html or archive_html:
+        use_html = moved_html + archive_html
+
+    versions_html = ""
+    ordered_tags = sorted_tags(tag_history)
+    if ordered_tags:
+        imp = x["import"]
+        can_copy = bool(imp and x["available"] and not imp.get("subdir"))
+
+        def ver_row(tname, info):
+            badges = []
+            if tname == x["latest_tag"] and not info.get("deleted"):
+                badges.append('<span class="os s-pass">latest</span>')
+            if info.get("moved"):
+                last_mv = info["moved"][-1]
+                tip = f"Moved from {last_mv['from'][:7]} to {last_mv['to'][:7]} on {last_mv['detected']}"
+                badges.append(f'<span class="flag warn" title="{esc(tip)}">moved</span>')
+            if info.get("deleted"):
+                badges.append(f'<span class="flag soft" title="No longer present on {esc(info["deleted"])}">deleted</span>')
+            sha = info.get("commit") or ""
+            short = sha[:7]
+            if sha and x["repo"] and x["available"] and x["repo"].startswith("https://github.com/"):
+                commit_cell = f'<a href="{esc(x["repo"])}/commit/{esc(sha)}"><code>{esc(short)}</code></a>'
+            elif short:
+                commit_cell = f'<code>{esc(short)}</code>'
+            else:
+                commit_cell = ""
+            copy_cell = ""
+            if can_copy and not info.get("deleted"):
+                line = f'import {imp["name"]} from "{imp["source"]}@{tname}";'
+                copy_cell = (f'<button type="button" class="copy vcopy" data-copy="{esc(line)}" '
+                             f'title="Copy: {esc(line)}">{art(root, "i-clip")}<span>Copy</span></button>')
+            dt = info.get("date") or info.get("first_seen") or ""
+            return (f'<tr><td><code>{esc(tname)}</code> {" ".join(badges)}</td>'
+                    f'<td class="muted">{esc(dt)}</td><td>{commit_cell}</td><td class="vact">{copy_cell}</td></tr>')
+
+        head_rows = "".join(ver_row(t, i) for t, i in ordered_tags[:5])
+        more_vers = ""
+        if len(ordered_tags) > 5:
+            rest_rows = "".join(ver_row(t, i) for t, i in ordered_tags[5:])
+            more_vers = (f'<details class="build-log"><summary>Show all {len(ordered_tags)} tags</summary>'
+                         f'<div class="scroll"><table class="facts-t vers-t"><tbody>{rest_rows}</tbody></table></div></details>')
+        versions_html = (f'<h2>Version history <span class="muted small">({len(ordered_tags)})</span></h2>'
+                         f'<div class="scroll"><table class="facts-t vers-t"><tbody>{head_rows}</tbody></table></div>{more_vers}')
 
     signs = []
     if x["repo"]:
@@ -902,6 +994,7 @@ def entry_page(x, cats, entries, ref_time, compat_doc, resolve_req, used_by):
 {use_html}
 {compat_html}
 {native_html}
+{versions_html}
 <h2>Facts</h2><div class="scroll"><table class="facts-t">{''.join(rows)}</table></div>
 <p class="small muted edit">Something wrong here? <a href="{edit}">Edit this entry</a> or <a href="{SOURCE}/issues/new?title={esc(x['id'])}">open an issue</a>. {art(root, "foot", "i foot-mark")}</p>
 </section></div>
@@ -1011,7 +1104,8 @@ called goose (a Go database migration tool, an AI agent, other small languages) 
 any that repeats six words in a row of the repository's GitHub description, and review catches wording taken
 from a README.</p>
 <h2>What updates by itself</h2>
-<ul><li>Daily: latest tag, default branch, last commit, stars, archived state and detected license, from GitHub.</li>
+<ul><li>Daily: latest tag, full tag history with commit tracking (flagging moved or deleted tags), default branch, last commit, stars, archived state and detected license, from GitHub.</li>
+<li>Daily: public repositories with an open SPDX license are submitted to <a href="https://archive.softwareheritage.org/">Software Heritage</a> so archived snapshots stay browsable if a repository disappears.</li>
 <li>Weekly: the <a href="{root}compat/">build test</a> on Linux, macOS and Windows against the latest Goose release.</li>
 <li>Weekly: a scout repeats the search for new projects, adds confident finds that pass validation, and lists doubtful ones in an issue for a person to check.</li>
 <li>By pull request: edits to existing descriptions, categories and native requirements.</li></ul>
@@ -1525,7 +1619,7 @@ def search_json(cats, entries, ref_time, compat_doc):
     return json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
 
 
-def write_site(out, cats, entries, compat_doc, history_doc, index_text, ref_time, at):
+def write_site(out, cats, entries, compat_doc, history_doc, tags_doc, swh_doc, index_text, ref_time, at):
     out = pathlib.Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -1539,6 +1633,8 @@ def write_site(out, cats, entries, compat_doc, history_doc, index_text, ref_time
     resolve_req, used_by = build_dep_graph(entries)
     authors = collect_authors(entries)
     total_repo_entries = sum(len(g["entries"]) for g in authors)
+    tags_by_id = (tags_doc or {}).get("entries", {})
+    swh_by_id = (swh_doc or {}).get("entries", {})
     w("index.html", home(cats, entries, ref_time, compat_doc))
     w("index.json", index_text)
     w("search.json", search_json(cats, entries, ref_time, compat_doc))
@@ -1557,7 +1653,8 @@ def write_site(out, cats, entries, compat_doc, history_doc, index_text, ref_time
         if c["count"]:
             w(f"c/{c['id']}/index.html", category_page(c, cats, entries, ref_time, compat_doc))
     for x in entries:
-        w(f"p/{x['id']}/index.html", entry_page(x, cats, entries, ref_time, compat_doc, resolve_req, used_by))
+        w(f"p/{x['id']}/index.html", entry_page(x, cats, entries, ref_time, compat_doc, resolve_req, used_by,
+                                                tags_by_id.get(x["id"]), swh_by_id.get(x["id"])))
         w(f"badges/{x['id']}.svg", badge_svg(x, compat_doc))
     w("404.html", not_found())
     w("sitemap.xml", sitemap(cats, entries, authors))
@@ -1726,7 +1823,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", help="also write the static site to this directory")
     a = ap.parse_args()
-    cats, entries, meta_doc, compat_doc, history_doc = load()
+    cats, entries, meta_doc, compat_doc, history_doc, tags_doc, swh_doc = load()
     ref_time = now_utc()
     # from the data, not the clock, so a rebuild with no new data changes nothing
     stamps = [s for s in (meta_doc.get("fetched_at"), (compat_doc or {}).get("ran_at")) if s]
@@ -1735,7 +1832,7 @@ def main():
     write_readme(cats, entries, compat_doc, at, ref_time)
     msg = f"{len(entries)} entries: README.md, index.json"
     if a.site:
-        msg += f", {write_site(a.site, cats, entries, compat_doc, history_doc, index_text, ref_time, at)} pages in {a.site}"
+        msg += f", {write_site(a.site, cats, entries, compat_doc, history_doc, tags_doc, swh_doc, index_text, ref_time, at)} pages in {a.site}"
     print(msg)
 
 
