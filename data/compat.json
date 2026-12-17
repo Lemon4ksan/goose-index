@@ -90,12 +90,12 @@
   "aardappel-goose-gfx": {
    "macos": {
     "status": "pass",
-    "ref": "v4",
+    "ref": "v5",
     "stage": "build",
     "requires": [],
-    "seconds": 2.1,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:23:39Z"
+    "seconds": 2.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:39:34Z"
    },
    "linux": {
     "status": "pass",
@@ -122,9 +122,9 @@
     "ref": "v1",
     "stage": "build",
     "requires": [],
-    "seconds": 0.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:23:43Z"
+    "seconds": 0.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:39:37Z"
    },
    "linux": {
     "status": "pass",
@@ -149,12 +149,12 @@
    "macos": {
     "status": "fail",
     "ref": "codex/campfire-experiment",
-    "detail": "campfire.goose:11: error: the package sqlite's source ./build/sqlite is not a directory (/aardappel-once-campfire-goose/repo/build/sqlite/)",
+    "detail": "campfire.goose:11: error: the package sqlite's source ./build/sqlite is not a directory (/private/aardappel-once-campfire-goose/repo/build/sqlite/)",
     "entry": "campfire.goose",
     "stage": "check",
-    "log": "fetching the package http from github.com/kaitk/goose-http@ab762b121024d348d9a5f0ea480ad8145ba702a8\nfetching the package hash from github.com/kaitk/goose-hash@v0.0.4\nfetching the package compress from github.com/kaitk/goose-compress@v0.1.4\ncampfire.goose:11: error: the package sqlite's source ./build/sqlite is not a directory (/aardappel-once-campfire-goose/repo/build/sqlite/)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:23:50Z"
+    "log": "fetching the package http from github.com/kaitk/goose-http@ab762b121024d348d9a5f0ea480ad8145ba702a8\nfetching the package hash from github.com/kaitk/goose-hash@v0.0.4\nfetching the package compress from github.com/kaitk/goose-compress@v0.1.4\ncampfire.goose:11: error: the package sqlite's source ./build/sqlite is not a directory (/private/aardappel-once-campfire-goose/repo/build/sqlite/)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:39:41Z"
    },
    "linux": {
     "status": "fail",
@@ -183,9 +183,9 @@
     "ref": "v0.1.0",
     "entry": "barn.goose",
     "stage": "build",
-    "seconds": 14.6,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:24:06Z"
+    "seconds": 13.5,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:39:56Z"
    },
    "linux": {
     "status": "pass",
@@ -239,8 +239,8 @@
     "entry": "main.goose",
     "stage": "build",
     "seconds": 0.4,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:24:10Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:39:57Z"
    },
    "linux": {
     "status": "pass",
@@ -443,9 +443,9 @@
     "ref": "main",
     "entry": "livingworld.goose",
     "stage": "build",
-    "seconds": 115.7,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:26:35Z"
+    "seconds": 129.6,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:42:42Z"
    }
   },
   "appdoze-gust": {
@@ -552,9 +552,9 @@
     "ref": "main",
     "entry": "main.goose",
     "stage": "build",
-    "seconds": 6.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:26:43Z"
+    "seconds": 6.7,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:42:51Z"
    }
   },
   "arrragorn-aoc-2026-goose": {
@@ -585,8 +585,8 @@
     "entry": "goose/symidx.goose",
     "stage": "check",
     "log": "symidx.goose:314: error: cannot assign groups: an `in groups` link may name a removed element of NameGroup[>..], whose elements vary in size, so another would overlay it (§5.1)\n    groups, gok = from_bytes<NameGroup[>..]>(fg);\n          ^\n  in fn load(u8[:]) instantiated from symidx.goose:372\n  in fn main() instantiated from symidx.goose:362\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:26:44Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:42:52Z"
    },
    "linux": {
     "status": "fail",
@@ -752,8 +752,8 @@
     "entry": "glog.goose",
     "stage": "build",
     "seconds": 0.5,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:26:46Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:42:53Z"
    },
    "linux": {
     "status": "pass",
@@ -801,8 +801,8 @@
     "entry": "src/parse_cli.goose",
     "stage": "build",
     "seconds": 0.6,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:26:47Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:42:55Z"
    },
    "linux": {
     "status": "pass",
@@ -1073,8 +1073,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:26:48Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:42:56Z"
    },
    "linux": {
     "status": "pass",
@@ -1135,8 +1135,8 @@
      }
     ],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:26:49Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:42:57Z"
    }
   },
   "binji-goose": {
@@ -1310,12 +1310,12 @@
    "macos": {
     "status": "check",
     "ref": "master",
-    "detail": "/home/build/prog/main-4c56a735/main.c:5342:6: error: conflicting types for 'gs_memmove'",
+    "detail": "/home/build/prog/main-ed191373/main.c:5456:6: error: conflicting types for 'gs_memmove'",
     "entry": "mayoi/main.goose",
     "stage": "build",
-    "log": "app/view.goose:84: warning: redundant `as i64`: cwd.len is already i64\n    let n = win::gs_run_cmd(line[0], line.len as i64, buf[0], 65536, cwd[0], cwd.len as i64);\n                                                                             ^~~~~~~~~~~~~~\napp/view.goose:122: warning: redundant `as i64`: an i32 converts to i64 implicitly here\n                state::add_hit(state::HIT_PANEL_TAB, x, y0, tw, state::panel_head, i as i64);\n                                                                                   ^~~~~~~~\napp/preview/preview.goose:356: warning: redundant `as i64`: path.len is already i64\n        pv_img = win::gs_img_load(path[0], path.len as i64);\n                                           ^~~~~~~~~~~~~~~\napp/layout.goose:51: warning: redundant `as i32`: a u8 converts to i32 implicitly here\n        n = n * 10 + (v[k] - '0') as i32;\n                      ^~~~~~~~~~~~~~~~~~\napp/layout.goose:175: warning: redundant `as i32`: a u8 converts to i32 implicitly here\n    if v.len == 1 && v[0] >= '0' && v[0] <= '2' { return (v[0] - '0') as i32; }\n                                                          ^~~~~~~~~~~~~~~~~~\napp/layout.goose:285: warning: redundant `as i64`: an i32 converts to i64 implicitly here\n    return state::pbuf[a..a + proj_len(i) as i64];\n                              ^~~~~~~~~~~~~~~~~~\nui/win.goose:182: warning: redundant `as u32`: a u8 converts to u32 implicitly here\n            out.push((((b & 0x0F) as u32) << 12 | ((s[i+1] & 0x3F) as u32) << 6 | ((s[i+2] & 0x3F) as u32)) as u16); i += 3;\n                                                                                    ^~~~~~~~~~~~~~~~~~~~~\nui/win.goose:185: warning: redundant `as u32`: a u8 converts to u32 implicitly here\n                     ((s[i+2] & 0x3F) as u32) << 6 | ((s[i+3] & 0x3F) as u32);\n                                                       ^~~~~~~~~~~~~~~~~~~~~\nui/win.goose:399: warning: redundant `as i32`: a u16 converts to i32 implicitly here\n        let u: i32 = b[i] as i32;\n                     ^~~~~~~~~~~\nbuilding /bluewater0121-mayoi-goose/out failed (exit 1):\n    /usr/bin/cc -O2 -Wl,-stack_size,0x4000000 /home/build/prog/main-4c56a735/main.c /home/build/runtime/e5a0f153665a/clang-21.0.0-a920ca84-release/goose_runtime.o -o /bluewater0121-mayoi-goose/out -lm -pthread\n/home/build/prog/main-4c56a735/main.c:5342:6: error: conflicting types for 'gs_memmove'\n 5342 | void gs_memmove(r_u8, r_u8, gs_i64);\n      |      ^\n/home/build/prog/main-4c56a735/main.c:489:13: note: previous definition is here\n  489 | static void gs_memmove(void *dst, const void *src, size_t n) {\n      |             ^\n/home/build/prog/main-4c56a735/main.c:48125:30: warning: passing 1-byte aligned argument to 4-byte aligned parameter 2 of 'frexp' may result in an unaligned pointer access [-Walign-mismatch]\n 48125 |             t16 = frexp(t14, t15);\n       |                              ^\n1 warning and 1 error generated.\n(the output is in /home/build/prog/main-4c56a735/cc.log)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:26:52Z"
+    "log": "app/view.goose:84: warning: redundant `as i64`: cwd.len is already i64\n    let n = win::gs_run_cmd(line[0], line.len as i64, buf[0], 65536, cwd[0], cwd.len as i64);\n                                                                             ^~~~~~~~~~~~~~\napp/view.goose:122: warning: redundant `as i64`: an i32 converts to i64 implicitly here\n                state::add_hit(state::HIT_PANEL_TAB, x, y0, tw, state::panel_head, i as i64);\n                                                                                   ^~~~~~~~\napp/preview/preview.goose:356: warning: redundant `as i64`: path.len is already i64\n        pv_img = win::gs_img_load(path[0], path.len as i64);\n                                           ^~~~~~~~~~~~~~~\napp/layout.goose:51: warning: redundant `as i32`: a u8 converts to i32 implicitly here\n        n = n * 10 + (v[k] - '0') as i32;\n                      ^~~~~~~~~~~~~~~~~~\napp/layout.goose:175: warning: redundant `as i32`: a u8 converts to i32 implicitly here\n    if v.len == 1 && v[0] >= '0' && v[0] <= '2' { return (v[0] - '0') as i32; }\n                                                          ^~~~~~~~~~~~~~~~~~\napp/layout.goose:285: warning: redundant `as i64`: an i32 converts to i64 implicitly here\n    return state::pbuf[a..a + proj_len(i) as i64];\n                              ^~~~~~~~~~~~~~~~~~\nui/win.goose:182: warning: redundant `as u32`: a u8 converts to u32 implicitly here\n            out.push((((b & 0x0F) as u32) << 12 | ((s[i+1] & 0x3F) as u32) << 6 | ((s[i+2] & 0x3F) as u32)) as u16); i += 3;\n                                                                                    ^~~~~~~~~~~~~~~~~~~~~\nui/win.goose:185: warning: redundant `as u32`: a u8 converts to u32 implicitly here\n                     ((s[i+2] & 0x3F) as u32) << 6 | ((s[i+3] & 0x3F) as u32);\n                                                       ^~~~~~~~~~~~~~~~~~~~~\nui/win.goose:399: warning: redundant `as i32`: a u16 converts to i32 implicitly here\n        let u: i32 = b[i] as i32;\n                     ^~~~~~~~~~~\nbuilding /bluewater0121-mayoi-goose/out failed (exit 1):\n    /usr/bin/cc -O2 -Wl,-stack_size,0x4000000 /home/build/prog/main-ed191373/main.c /home/build/runtime/7dae532b125a/clang-21.0.0-a920ca84-release/goose_runtime.o -o /bluewater0121-mayoi-goose/out -lm -pthread\n/home/build/prog/main-ed191373/main.c:5456:6: error: conflicting types for 'gs_memmove'\n 5456 | void gs_memmove(r_u8, r_u8, gs_i64);\n      |      ^\n/home/build/prog/main-ed191373/main.c:507:13: note: previous definition is here\n  507 | static void gs_memmove(void *dst, const void *src, size_t n) {\n      |             ^\n/home/build/prog/main-ed191373/main.c:48239:30: warning: passing 1-byte aligned argument to 4-byte aligned parameter 2 of 'frexp' may result in an unaligned pointer access [-Walign-mismatch]\n 48239 |             t16 = frexp(t14, t15);\n       |                              ^\n1 warning and 1 error generated.\n(the output is in /home/build/prog/main-ed191373/cc.log)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:01Z"
    }
   },
   "bsandham-goost": {
@@ -1342,9 +1342,9 @@
     "ref": "main",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:26:53Z"
+    "seconds": 0.5,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:02Z"
    }
   },
   "bubio-gooswan": {
@@ -1368,12 +1368,12 @@
    },
    "macos": {
     "status": "pass",
-    "ref": "v1.3.0",
+    "ref": "v1.4.0",
     "entry": "app/gooswan.goose",
     "stage": "build",
-    "seconds": 8.1,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:03Z"
+    "seconds": 8.9,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:13Z"
    }
   },
   "buddy502-goose-game": {
@@ -1471,9 +1471,9 @@
     "ref": "main",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:04Z"
+    "seconds": 0.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:15Z"
    },
    "linux": {
     "status": "pass",
@@ -1520,10 +1520,10 @@
     "ref": "v0.1.0-alpha.1",
     "detail": "github.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/artifact.goose:3: error: cannot find the module crypto, looked for",
     "stage": "check",
-    "log": "fetching the package artifact from github.com/carabistouflette/goose-artifact@v0.1.0-alpha.1\ngithub.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/artifact.goose:3: error: cannot find the module crypto, looked for\n    github.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/crypto.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/crypto.goose\ngithub.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/artifact.goose:4: error: cannot find the module http, looked for\n    github.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/http.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/http.goose\ngithub.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/artifact.goose:5: error: cannot find the module fs, looked for\n    github.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/fs.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/fs.goose\ngithub.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/artifact.goose:6: error: cannot find the module json_codec, looked for\n    github.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/json_codec.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/json_codec.goose\n",
+    "log": "fetching the package artifact from github.com/carabistouflette/goose-artifact@v0.1.0-alpha.1\ngithub.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/artifact.goose:3: error: cannot find the module crypto, looked for\n    github.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/crypto.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/crypto.goose\ngithub.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/artifact.goose:4: error: cannot find the module http, looked for\n    github.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/http.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/http.goose\ngithub.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/artifact.goose:5: error: cannot find the module fs, looked for\n    github.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/fs.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/fs.goose\ngithub.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/artifact.goose:6: error: cannot find the module json_codec, looked for\n    github.com/carabistouflette/goose-artifact/v0.1.0-alpha.1/json_codec.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/json_codec.goose\n",
     "requires": [],
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:05Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:16Z"
    }
   },
   "carabistouflette-goose-base64": {
@@ -1755,9 +1755,9 @@
     "ref": "main",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:08Z"
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:18Z"
    }
   },
   "carabistouflette-goose-glob": {
@@ -1813,9 +1813,9 @@
     "ref": "v0.1.0",
     "stage": "build",
     "requires": [],
-    "seconds": 0.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:08Z"
+    "seconds": 0.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:19Z"
    }
   },
   "carabistouflette-goose-json": {
@@ -1871,9 +1871,9 @@
     "ref": "v0.1.3",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:10Z"
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:20Z"
    }
   },
   "carabistouflette-goose-msgpack": {
@@ -1900,9 +1900,9 @@
     "ref": "main",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:10Z"
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:21Z"
    }
   },
   "carabistouflette-goose-nest": {
@@ -1990,8 +1990,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:11Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:22Z"
    }
   },
   "carabistouflette-goose-search": {
@@ -2017,12 +2017,12 @@
    "macos": {
     "status": "check",
     "ref": "v0.1.0-alpha.2",
-    "detail": "/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs_internal.h:8:2: error: \"goose-fs currently requires 64-bit Linux\"",
+    "detail": "/private/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs_internal.h:8:2: error: \"goose-fs currently requires 64-bit Linux\"",
     "entry": "search.goose",
     "stage": "build",
-    "log": "building the package search's C\nbuilding the package regex's C with CMake\nbuilding the package fs's C\ncompiling /carabistouflette-goose-search/repo/vendor/goose-fs/native/fs.c for the package fs failed (exit 1):\n    /usr/bin/cc -O2 -I/home/build/pkg/local/34bc06ab/clang-21.0.0-a920ca84/include -std=c11 -Wall -Wextra -Werror -pthread -fPIC -c /carabistouflette-goose-search/repo/vendor/goose-fs/native/fs.c -o /home/build/pkg/local/34bc06ab/clang-21.0.0-a920ca84/fs-4e5841ed.o\nIn file included from /carabistouflette-goose-search/repo/vendor/goose-fs/native/fs.c:3:\n/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs_internal.h:8:2: error: \"goose-fs currently requires 64-bit Linux\"\n    8 | #error \"goose-fs currently requires 64-bit Linux\"\n      |  ^\n/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs.c:5:2: error: \"goose-fs currently requires 64-bit Linux\"\n    5 | #error \"goose-fs currently requires 64-bit Linux\"\n      |  ^\n/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs.c:10:10: fatal error: 'linux/openat2.h' file not found\n   10 | #include <linux/openat2.h>\n      |          ^~~~~~~~~~~~~~~~~\n3 errors generated.\n(the output is in /home/build/pkg/local/34bc06ab/clang-21.0.0-a920ca84/fs-4e5841ed.cc.log)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:28Z"
+    "log": "building the package search's C\nbuilding the package regex's C with CMake\nbuilding the package fs's C\ncompiling /private/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs.c for the package fs failed (exit 1):\n    /usr/bin/cc -O2 -I/home/build/pkg/local/73d05d7d/clang-21.0.0-a920ca84/include -std=c11 -Wall -Wextra -Werror -pthread -fPIC -c /private/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs.c -o /home/build/pkg/local/73d05d7d/clang-21.0.0-a920ca84/fs-5adeffb8.o\nIn file included from /private/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs.c:3:\n/private/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs_internal.h:8:2: error: \"goose-fs currently requires 64-bit Linux\"\n    8 | #error \"goose-fs currently requires 64-bit Linux\"\n      |  ^\n/private/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs.c:5:2: error: \"goose-fs currently requires 64-bit Linux\"\n    5 | #error \"goose-fs currently requires 64-bit Linux\"\n      |  ^\n/private/carabistouflette-goose-search/repo/vendor/goose-fs/native/fs.c:10:10: fatal error: 'linux/openat2.h' file not found\n   10 | #include <linux/openat2.h>\n      |          ^~~~~~~~~~~~~~~~~\n3 errors generated.\n(the output is in /home/build/pkg/local/73d05d7d/clang-21.0.0-a920ca84/fs-5adeffb8.cc.log)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:40Z"
    }
   },
   "carabistouflette-goose-semver": {
@@ -2078,9 +2078,9 @@
     "ref": "main",
     "stage": "build",
     "requires": [],
-    "seconds": 0.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:31Z"
+    "seconds": 0.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:43Z"
    }
   },
   "carabistouflette-goose-task": {
@@ -2108,8 +2108,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:32Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:44Z"
    }
   },
   "carabistouflette-goose-terminal": {
@@ -2194,9 +2194,9 @@
     "ref": "v0.1.1",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:32Z"
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:45Z"
    }
   },
   "carabistouflette-goose-toml": {
@@ -2254,10 +2254,10 @@
     "ref": "v0.1.1",
     "detail": "github.com/carabistouflette/goose-toml-edit/v0.1.1/toml_edit.goose:3: error: cannot find the module toml.source.editor, looked for",
     "stage": "check",
-    "log": "fetching the package toml_edit from github.com/carabistouflette/goose-toml-edit@v0.1.1\ngithub.com/carabistouflette/goose-toml-edit/v0.1.1/toml_edit.goose:3: error: cannot find the module toml.source.editor, looked for\n    github.com/carabistouflette/goose-toml-edit/v0.1.1/toml/source/editor.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/toml/source/editor.goose\n",
+    "log": "fetching the package toml_edit from github.com/carabistouflette/goose-toml-edit@v0.1.1\ngithub.com/carabistouflette/goose-toml-edit/v0.1.1/toml_edit.goose:3: error: cannot find the module toml.source.editor, looked for\n    github.com/carabistouflette/goose-toml-edit/v0.1.1/toml/source/editor.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/toml/source/editor.goose\n",
     "requires": [],
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:34Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:46Z"
    }
   },
   "carabistouflette-goose-url": {
@@ -2541,8 +2541,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:35Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:47Z"
    },
    "linux": {
     "status": "pass",
@@ -2677,9 +2677,9 @@
     "detail": "clang: error: linker command failed with exit code 1 (use -v to see invocation)",
     "entry": "goose_ai.goose",
     "stage": "build",
-    "log": "building /clover1980-goose-ai/out failed (exit 1):\n    /usr/bin/cc -O2 -Wl,-stack_size,0x4000000 /home/build/prog/goose_ai-0c66d304/goose_ai.c /home/build/runtime/e5a0f153665a/clang-21.0.0-a920ca84-release/goose_runtime.o -o /clover1980-goose-ai/out -lm -pthread\nUndefined symbols for architecture arm64:\n  \"_build_health_prompt\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_clear_history\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_handle_delete_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_handle_export_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_handle_help_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_handle_load_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_handle_save_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_handle_sessions_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_handle_system_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_input_equals\", referenced from:\n      _main in goose_ai-a000ed.o\n      _main in goose_ai-a000ed.o\n      _main in goose_ai-a000ed.o\n      _main in goose_ai-a000ed.o\n      _main in goose_ai-a000ed.o\n      _main in goose_ai-a000ed.o\n  \"_is_clear_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_delete_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_evolve_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_export_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_health_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_help_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_load_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_quit_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_revert_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_save_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_sessions_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_is_system_cmd\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_load_system_prompt\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_prepare_diag_prompt\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_query_local_llm\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_read_user_prompt\", referenced from:\n      _main in goose_ai-a000ed.o\n      _main in goose_ai-a000ed.o\n  \"_revert_evolve\", referenced from:\n      _main in goose_ai-a000ed.o\n  \"_self_evolve\", referenced from:\n      _main in goose_ai-a000ed.o\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n(the output is in /home/build/prog/goose_ai-0c66d304/cc.log)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:36Z"
+    "log": "building /clover1980-goose-ai/out failed (exit 1):\n    /usr/bin/cc -O2 -Wl,-stack_size,0x4000000 /home/build/prog/goose_ai-0ab4b527/goose_ai.c /home/build/runtime/7dae532b125a/clang-21.0.0-a920ca84-release/goose_runtime.o -o /clover1980-goose-ai/out -lm -pthread\nUndefined symbols for architecture arm64:\n  \"_build_health_prompt\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_clear_history\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_handle_delete_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_handle_export_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_handle_help_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_handle_load_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_handle_save_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_handle_sessions_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_handle_system_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_input_equals\", referenced from:\n      _main in goose_ai-6a2655.o\n      _main in goose_ai-6a2655.o\n      _main in goose_ai-6a2655.o\n      _main in goose_ai-6a2655.o\n      _main in goose_ai-6a2655.o\n      _main in goose_ai-6a2655.o\n  \"_is_clear_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_delete_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_evolve_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_export_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_health_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_help_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_load_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_quit_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_revert_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_save_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_sessions_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_is_system_cmd\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_load_system_prompt\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_prepare_diag_prompt\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_query_local_llm\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_read_user_prompt\", referenced from:\n      _main in goose_ai-6a2655.o\n      _main in goose_ai-6a2655.o\n  \"_revert_evolve\", referenced from:\n      _main in goose_ai-6a2655.o\n  \"_self_evolve\", referenced from:\n      _main in goose_ai-6a2655.o\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n(the output is in /home/build/prog/goose_ai-0ab4b527/cc.log)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:48Z"
    }
   },
   "clover1980-goose-llm": {
@@ -3013,12 +3013,12 @@
    "macos": {
     "status": "check",
     "ref": "v0.1.3",
-    "detail": "/ddawnlll-bar/repo/c/wl_bridge.c:17:10: fatal error: 'wayland-client.h' file not found",
+    "detail": "/private/ddawnlll-bar/repo/c/wl_bridge.c:17:10: fatal error: 'wayland-client.h' file not found",
     "entry": "bar.goose",
     "stage": "build",
-    "log": "building the package bar's C\ncompiling /ddawnlll-bar/repo/c/wl_bridge.c for the package bar failed (exit 1):\n    /usr/bin/cc -O2 -I/ddawnlll-bar/repo/c -I/ddawnlll-bar/repo/c/proto -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/dbus-1.0 -I/usr/lib/dbus-1.0/include -I/home/build/prog/bar-8acd7a44/native/clang-21.0.0-a920ca84/include -fPIC -c /ddawnlll-bar/repo/c/wl_bridge.c -o /home/build/prog/bar-8acd7a44/native/clang-21.0.0-a920ca84/wl_bridge-505cd521.o\n/ddawnlll-bar/repo/c/wl_bridge.c:17:10: fatal error: 'wayland-client.h' file not found\n   17 | #include <wayland-client.h>\n      |          ^~~~~~~~~~~~~~~~~~\n1 error generated.\n(the output is in /home/build/prog/bar-8acd7a44/native/clang-21.0.0-a920ca84/wl_bridge-505cd521.cc.log)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:39Z"
+    "log": "building the package bar's C\ncompiling /private/ddawnlll-bar/repo/c/wl_bridge.c for the package bar failed (exit 1):\n    /usr/bin/cc -O2 -I/private/ddawnlll-bar/repo/c -I/private/ddawnlll-bar/repo/c/proto -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/dbus-1.0 -I/usr/lib/dbus-1.0/include -I/home/build/prog/bar-48f4569e/native/clang-21.0.0-a920ca84/include -fPIC -c /private/ddawnlll-bar/repo/c/wl_bridge.c -o /home/build/prog/bar-48f4569e/native/clang-21.0.0-a920ca84/wl_bridge-f92bcf9a.o\n/private/ddawnlll-bar/repo/c/wl_bridge.c:17:10: fatal error: 'wayland-client.h' file not found\n   17 | #include <wayland-client.h>\n      |          ^~~~~~~~~~~~~~~~~~\n1 error generated.\n(the output is in /home/build/prog/bar-48f4569e/native/clang-21.0.0-a920ca84/wl_bridge-f92bcf9a.cc.log)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:50Z"
    }
   },
   "ddawnlll-ddesktop": {
@@ -3045,12 +3045,12 @@
    "macos": {
     "status": "check",
     "ref": "v0.4.0",
-    "detail": "/ddawnlll-ddesktop/repo/c/dd_text.c:9:10: fatal error: 'GLES2/gl2.h' file not found",
+    "detail": "/private/ddawnlll-ddesktop/repo/c/dd_text.c:9:10: fatal error: 'GLES2/gl2.h' file not found",
     "entry": "ddesktop.goose",
     "stage": "build",
-    "log": "building the package ddesktop's C\ncompiling /ddawnlll-ddesktop/repo/c/dd_text.c for the package ddesktop failed (exit 1):\n    /usr/bin/cc -O2 -I/ddawnlll-ddesktop/repo/c -I/usr/include/wlroots-0.20 -I/usr/include/pixman-1 -I/usr/include/libdrm -I/usr/include/freetype2 -I/usr/include/libpng16 -I/home/build/prog/ddesktop-d70dd051/native/clang-21.0.0-a920ca84/include -fPIC -c /ddawnlll-ddesktop/repo/c/dd_text.c -o /home/build/prog/ddesktop-d70dd051/native/clang-21.0.0-a920ca84/dd_text-c9347135.o\n/ddawnlll-ddesktop/repo/c/dd_text.c:9:10: fatal error: 'GLES2/gl2.h' file not found\n    9 | #include <GLES2/gl2.h>\n      |          ^~~~~~~~~~~~~\n1 error generated.\n(the output is in /home/build/prog/ddesktop-d70dd051/native/clang-21.0.0-a920ca84/dd_text-c9347135.cc.log)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:27:41Z"
+    "log": "building the package ddesktop's C\ncompiling /private/ddawnlll-ddesktop/repo/c/dd_text.c for the package ddesktop failed (exit 1):\n    /usr/bin/cc -O2 -I/private/ddawnlll-ddesktop/repo/c -I/usr/include/wlroots-0.20 -I/usr/include/pixman-1 -I/usr/include/libdrm -I/usr/include/freetype2 -I/usr/include/libpng16 -I/home/build/prog/ddesktop-d933999c/native/clang-21.0.0-a920ca84/include -fPIC -c /private/ddawnlll-ddesktop/repo/c/dd_text.c -o /home/build/prog/ddesktop-d933999c/native/clang-21.0.0-a920ca84/dd_text-b6e27707.o\n/private/ddawnlll-ddesktop/repo/c/dd_text.c:9:10: fatal error: 'GLES2/gl2.h' file not found\n    9 | #include <GLES2/gl2.h>\n      |          ^~~~~~~~~~~~~\n1 error generated.\n(the output is in /home/build/prog/ddesktop-d933999c/native/clang-21.0.0-a920ca84/dd_text-b6e27707.cc.log)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:43:52Z"
    }
   },
   "ddawnlll-hokka-browser": {
@@ -3096,12 +3096,12 @@
    "macos": {
     "status": "check",
     "ref": "master",
-    "detail": "/ddawnlll-sketchdl/repo/vendor/proc.c:21:10: fatal error: 'sys/sendfile.h' file not found",
+    "detail": "/private/ddawnlll-sketchdl/repo/vendor/proc.c:21:10: fatal error: 'sys/sendfile.h' file not found",
     "entry": "sketchdl.goose",
     "stage": "build",
-    "log": "crypto.goose:95: warning: redundant `as u32`: a u8 converts to u32 implicitly here\n            w[t] = (((msg[p] as u32) << 24) | ((msg[p + 1] as u32) << 16) | ((msg[p + 2] as u32) << 8) | (msg[p + 3] as u32));\n                                                                                                          ^~~~~~~~~~~~~~~~~\nytdlp.goose:43: warning: redundant `as i64`: a u8 converts to i64 implicitly here\n    for i in n { if a[i] != b[i] { return a[i] as i64 - b[i] as i64; } }\n                                                        ^~~~~~~~~~~\nbuilding the package sketchdl's C\ncompiling /ddawnlll-sketchdl/repo/vendor/proc.c for the package sketchdl failed (exit 1):\n    /usr/bin/cc -O2 -I/home/build/prog/sketchdl-188547f1/native/clang-21.0.0-a920ca84/include -DSQLITE_THREADSAFE=1 -DSQLITE_DEFAULT_MEMSTATUS=0 -DSQLITE_DEFAULT_FOREIGN_KEYS=1 -DSQLITE_DQS=0 -DSQLITE_OMIT_LOAD_EXTENSION -DSQLITE_OMIT_DEPRECATED -DSQLITE_USE_URI=0 -DSQLITE_ENABLE_FTS5 -O2 -fPIC -c /ddawnlll-sketchdl/repo/vendor/proc.c -o /home/build/prog/sketchdl-188547f1/native/clang-21.0.0-a920ca84/proc-3f6ffb3a.o\n/ddawnlll-sketchdl/repo/vendor/proc.c:21:10: fatal error: 'sys/sendfile.h' file not found\n   21 | #include <sys/sendfile.h>\n      |          ^~~~~~~~~~~~~~~~\n1 error generated.\n(the output is in /home/build/prog/sketchdl-188547f1/native/clang-21.0.0-a920ca84/proc-3f6ffb3a.cc.log)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:02Z"
+    "log": "crypto.goose:95: warning: redundant `as u32`: a u8 converts to u32 implicitly here\n            w[t] = (((msg[p] as u32) << 24) | ((msg[p + 1] as u32) << 16) | ((msg[p + 2] as u32) << 8) | (msg[p + 3] as u32));\n                                                                                                          ^~~~~~~~~~~~~~~~~\nytdlp.goose:43: warning: redundant `as i64`: a u8 converts to i64 implicitly here\n    for i in n { if a[i] != b[i] { return a[i] as i64 - b[i] as i64; } }\n                                                        ^~~~~~~~~~~\nbuilding the package sketchdl's C\ncompiling /private/ddawnlll-sketchdl/repo/vendor/proc.c for the package sketchdl failed (exit 1):\n    /usr/bin/cc -O2 -I/home/build/prog/sketchdl-24094032/native/clang-21.0.0-a920ca84/include -DSQLITE_THREADSAFE=1 -DSQLITE_DEFAULT_MEMSTATUS=0 -DSQLITE_DEFAULT_FOREIGN_KEYS=1 -DSQLITE_DQS=0 -DSQLITE_OMIT_LOAD_EXTENSION -DSQLITE_OMIT_DEPRECATED -DSQLITE_USE_URI=0 -DSQLITE_ENABLE_FTS5 -O2 -fPIC -c /private/ddawnlll-sketchdl/repo/vendor/proc.c -o /home/build/prog/sketchdl-24094032/native/clang-21.0.0-a920ca84/proc-5fe641bb.o\n/private/ddawnlll-sketchdl/repo/vendor/proc.c:21:10: fatal error: 'sys/sendfile.h' file not found\n   21 | #include <sys/sendfile.h>\n      |          ^~~~~~~~~~~~~~~~\n1 error generated.\n(the output is in /home/build/prog/sketchdl-24094032/native/clang-21.0.0-a920ca84/proc-5fe641bb.cc.log)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:15Z"
    }
   },
   "deactivated0-goosy": {
@@ -3412,9 +3412,9 @@
     "ref": "main",
     "entry": "gffs.goose",
     "stage": "build",
-    "seconds": 2.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:05Z"
+    "seconds": 2.0,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:18Z"
    },
    "linux": {
     "status": "pass",
@@ -3552,9 +3552,9 @@
     "detail": "clang: error: linker command failed with exit code 1 (use -v to see invocation)",
     "entry": "pong.goose",
     "stage": "build",
-    "log": "l_r >= (SCREEN_HEIGHT as f32) {\n                               ^~~~~~~~~~~~~~~~~~~~\npong.goose:103: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n            ball_y = (SCREEN_HEIGHT as f32) - ball_r;\n                      ^~~~~~~~~~~~~~~~~~~~\npong.goose:132: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n            ball_x = (SCREEN_WIDTH as f32) / 2.0;\n                      ^~~~~~~~~~~~~~~~~~~\npong.goose:133: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n            ball_y = (SCREEN_HEIGHT as f32) / 2.0;\n                      ^~~~~~~~~~~~~~~~~~~~\npong.goose:137: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n        if ball_x > (SCREEN_WIDTH as f32) {\n                     ^~~~~~~~~~~~~~~~~~~\npong.goose:139: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n            ball_x = (SCREEN_WIDTH as f32) / 2.0;\n                      ^~~~~~~~~~~~~~~~~~~\npong.goose:140: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n            ball_y = (SCREEN_HEIGHT as f32) / 2.0;\n                      ^~~~~~~~~~~~~~~~~~~~\nbuilding /flakesonnix-goose-pong/out failed (exit 1):\n    /usr/bin/cc -O2 -Wl,-stack_size,0x4000000 /home/build/prog/pong-13b8ffca/pong.c /home/build/runtime/e5a0f153665a/clang-21.0.0-a920ca84-release/goose_runtime.o -o /flakesonnix-goose-pong/out -lm -pthread\nUndefined symbols for architecture arm64:\n  \"_BeginDrawing\", referenced from:\n      _main in pong-cd440c.o\n  \"_ClearBackground\", referenced from:\n      _main in pong-cd440c.o\n  \"_CloseWindow\", referenced from:\n      _main in pong-cd440c.o\n  \"_DrawCircle\", referenced from:\n      _main in pong-cd440c.o\n  \"_DrawLine\", referenced from:\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n      ...\n  \"_DrawRectangleRec\", referenced from:\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n  \"_DrawText\", referenced from:\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n  \"_EndDrawing\", referenced from:\n      _main in pong-cd440c.o\n  \"_InitWindow\", referenced from:\n      _main in pong-cd440c.o\n  \"_IsKeyDown\", referenced from:\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n  \"_IsKeyPressed\", referenced from:\n      _main in pong-cd440c.o\n      _main in pong-cd440c.o\n  \"_SetTargetFPS\", referenced from:\n      _main in pong-cd440c.o\n  \"_WindowShouldClose\", referenced from:\n      _main in pong-cd440c.o\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n(the output is in /home/build/prog/pong-13b8ffca/cc.log)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:06Z"
+    "log": "l_r >= (SCREEN_HEIGHT as f32) {\n                               ^~~~~~~~~~~~~~~~~~~~\npong.goose:103: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n            ball_y = (SCREEN_HEIGHT as f32) - ball_r;\n                      ^~~~~~~~~~~~~~~~~~~~\npong.goose:132: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n            ball_x = (SCREEN_WIDTH as f32) / 2.0;\n                      ^~~~~~~~~~~~~~~~~~~\npong.goose:133: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n            ball_y = (SCREEN_HEIGHT as f32) / 2.0;\n                      ^~~~~~~~~~~~~~~~~~~~\npong.goose:137: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n        if ball_x > (SCREEN_WIDTH as f32) {\n                     ^~~~~~~~~~~~~~~~~~~\npong.goose:139: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n            ball_x = (SCREEN_WIDTH as f32) / 2.0;\n                      ^~~~~~~~~~~~~~~~~~~\npong.goose:140: warning: redundant `as f32`: an i32 converts to f32 implicitly here\n            ball_y = (SCREEN_HEIGHT as f32) / 2.0;\n                      ^~~~~~~~~~~~~~~~~~~~\nbuilding /flakesonnix-goose-pong/out failed (exit 1):\n    /usr/bin/cc -O2 -Wl,-stack_size,0x4000000 /home/build/prog/pong-548b9c5c/pong.c /home/build/runtime/7dae532b125a/clang-21.0.0-a920ca84-release/goose_runtime.o -o /flakesonnix-goose-pong/out -lm -pthread\nUndefined symbols for architecture arm64:\n  \"_BeginDrawing\", referenced from:\n      _main in pong-1fe3b6.o\n  \"_ClearBackground\", referenced from:\n      _main in pong-1fe3b6.o\n  \"_CloseWindow\", referenced from:\n      _main in pong-1fe3b6.o\n  \"_DrawCircle\", referenced from:\n      _main in pong-1fe3b6.o\n  \"_DrawLine\", referenced from:\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n      ...\n  \"_DrawRectangleRec\", referenced from:\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n  \"_DrawText\", referenced from:\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n  \"_EndDrawing\", referenced from:\n      _main in pong-1fe3b6.o\n  \"_InitWindow\", referenced from:\n      _main in pong-1fe3b6.o\n  \"_IsKeyDown\", referenced from:\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n  \"_IsKeyPressed\", referenced from:\n      _main in pong-1fe3b6.o\n      _main in pong-1fe3b6.o\n  \"_SetTargetFPS\", referenced from:\n      _main in pong-1fe3b6.o\n  \"_WindowShouldClose\", referenced from:\n      _main in pong-1fe3b6.o\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n(the output is in /home/build/prog/pong-548b9c5c/cc.log)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:19Z"
    },
    "linux": {
     "status": "check",
@@ -3719,8 +3719,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.4,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:08Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:20Z"
    },
    "linux": {
     "status": "pass",
@@ -4064,9 +4064,9 @@
     "detail": "clang: error: linker command failed with exit code 1 (use -v to see invocation)",
     "entry": "src/main.goose",
     "stage": "build",
-    "log": "e_tool_call_g3 in main-22ebd8.o\n  \"_gs_db_exec\", referenced from:\n      _main_g in main-22ebd8.o\n      _feed_append_changeset_g4_57 in main-22ebd8.o\n      _feed_append_changeset_g4_107 in main-22ebd8.o\n  \"_gs_db_get\", referenced from:\n      _main_g in main-22ebd8.o\n      _cli_execute_command_g3_98 in main-22ebd8.o\n      _replicator_poll_and_sync_g10 in main-22ebd8.o\n      _mcp_handle_tool_call_g3 in main-22ebd8.o\n      _mcp_handle_resources_read_g3 in main-22ebd8.o\n  \"_gs_db_list\", referenced from:\n      _main_g in main-22ebd8.o\n      _replicator_sync_local_to_peer_g10 in main-22ebd8.o\n      _cli_execute_command_g3_98 in main-22ebd8.o\n      _mcp_handle_tool_call_g3 in main-22ebd8.o\n      _mcp_handle_resources_read_g3 in main-22ebd8.o\n      _feed_fetch_all_changesets_g4 in main-22ebd8.o\n  \"_gs_db_open\", referenced from:\n      _main_g in main-22ebd8.o\n  \"_gs_db_put\", referenced from:\n      _main_g in main-22ebd8.o\n      _cli_execute_command_g3_98 in main-22ebd8.o\n      _replicator_poll_and_sync_g10 in main-22ebd8.o\n      _mcp_handle_tool_call_g3 in main-22ebd8.o\n  \"_gs_db_query_raw\", referenced from:\n      _main_g in main-22ebd8.o\n      _cli_execute_command_g3_98 in main-22ebd8.o\n      _mcp_handle_tool_call_g3 in main-22ebd8.o\n  \"_gs_sleep_ms\", referenced from:\n      _main_g in main-22ebd8.o\n      _main_g in main-22ebd8.o\n  \"_gs_sock_accept_tcp\", referenced from:\n      _replicator_poll_and_sync_g10 in main-22ebd8.o\n  \"_gs_sock_close\", referenced from:\n      _main_g in main-22ebd8.o\n      _main_g in main-22ebd8.o\n      _main_g in main-22ebd8.o\n      _main_g in main-22ebd8.o\n      _replicator_poll_and_sync_g10 in main-22ebd8.o\n      _replicator_broadcast_changeset_g10 in main-22ebd8.o\n  \"_gs_sock_connect_tcp\", referenced from:\n      _main_g in main-22ebd8.o\n      _main_g in main-22ebd8.o\n  \"_gs_sock_listen_tcp\", referenced from:\n      _main_g in main-22ebd8.o\n  \"_gs_sock_recv_framed\", referenced from:\n      _replicator_poll_and_sync_g10 in main-22ebd8.o\n  \"_gs_sock_send_framed\", referenced from:\n      _replicator_sync_local_to_peer_g10 in main-22ebd8.o\n      _replicator_broadcast_changeset_g10 in main-22ebd8.o\n  \"_gs_stdio_readline\", referenced from:\n      _mcp_run_stdio_server_g3 in main-22ebd8.o\n  \"_gs_stdio_write_stderr\", referenced from:\n      _mcp_run_stdio_server_g3 in main-22ebd8.o\n      _mcp_run_stdio_server_g3 in main-22ebd8.o\n  \"_gs_stdio_write_stdout\", referenced from:\n      _mcp_run_stdio_server_g3 in main-22ebd8.o\n  \"_gs_time_now_ns\", referenced from:\n      _main_g in main-22ebd8.o\n      _main_g in main-22ebd8.o\n      _main_g in main-22ebd8.o\n      _replicator_sync_local_to_peer_g10 in main-22ebd8.o\n      _cli_execute_command_g3_98 in main-22ebd8.o\n      _cli_execute_command_g3_98 in main-22ebd8.o\n      _cli_execute_command_g3_98 in main-22ebd8.o\n      ...\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n(the output is in /home/build/prog/main-126bd578/cc.log)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:10Z"
+    "log": "e_tool_call_g3 in main-772c44.o\n  \"_gs_db_exec\", referenced from:\n      _main_g in main-772c44.o\n      _feed_append_changeset_g4_57 in main-772c44.o\n      _feed_append_changeset_g4_107 in main-772c44.o\n  \"_gs_db_get\", referenced from:\n      _main_g in main-772c44.o\n      _cli_execute_command_g3_98 in main-772c44.o\n      _replicator_poll_and_sync_g10 in main-772c44.o\n      _mcp_handle_tool_call_g3 in main-772c44.o\n      _mcp_handle_resources_read_g3 in main-772c44.o\n  \"_gs_db_list\", referenced from:\n      _main_g in main-772c44.o\n      _replicator_sync_local_to_peer_g10 in main-772c44.o\n      _cli_execute_command_g3_98 in main-772c44.o\n      _mcp_handle_tool_call_g3 in main-772c44.o\n      _mcp_handle_resources_read_g3 in main-772c44.o\n      _feed_fetch_all_changesets_g4 in main-772c44.o\n  \"_gs_db_open\", referenced from:\n      _main_g in main-772c44.o\n  \"_gs_db_put\", referenced from:\n      _main_g in main-772c44.o\n      _cli_execute_command_g3_98 in main-772c44.o\n      _replicator_poll_and_sync_g10 in main-772c44.o\n      _mcp_handle_tool_call_g3 in main-772c44.o\n  \"_gs_db_query_raw\", referenced from:\n      _main_g in main-772c44.o\n      _cli_execute_command_g3_98 in main-772c44.o\n      _mcp_handle_tool_call_g3 in main-772c44.o\n  \"_gs_sleep_ms\", referenced from:\n      _main_g in main-772c44.o\n      _main_g in main-772c44.o\n  \"_gs_sock_accept_tcp\", referenced from:\n      _replicator_poll_and_sync_g10 in main-772c44.o\n  \"_gs_sock_close\", referenced from:\n      _main_g in main-772c44.o\n      _main_g in main-772c44.o\n      _main_g in main-772c44.o\n      _main_g in main-772c44.o\n      _replicator_poll_and_sync_g10 in main-772c44.o\n      _replicator_broadcast_changeset_g10 in main-772c44.o\n  \"_gs_sock_connect_tcp\", referenced from:\n      _main_g in main-772c44.o\n      _main_g in main-772c44.o\n  \"_gs_sock_listen_tcp\", referenced from:\n      _main_g in main-772c44.o\n  \"_gs_sock_recv_framed\", referenced from:\n      _replicator_poll_and_sync_g10 in main-772c44.o\n  \"_gs_sock_send_framed\", referenced from:\n      _replicator_sync_local_to_peer_g10 in main-772c44.o\n      _replicator_broadcast_changeset_g10 in main-772c44.o\n  \"_gs_stdio_readline\", referenced from:\n      _mcp_run_stdio_server_g3 in main-772c44.o\n  \"_gs_stdio_write_stderr\", referenced from:\n      _mcp_run_stdio_server_g3 in main-772c44.o\n      _mcp_run_stdio_server_g3 in main-772c44.o\n  \"_gs_stdio_write_stdout\", referenced from:\n      _mcp_run_stdio_server_g3 in main-772c44.o\n  \"_gs_time_now_ns\", referenced from:\n      _main_g in main-772c44.o\n      _main_g in main-772c44.o\n      _main_g in main-772c44.o\n      _replicator_sync_local_to_peer_g10 in main-772c44.o\n      _cli_execute_command_g3_98 in main-772c44.o\n      _cli_execute_command_g3_98 in main-772c44.o\n      _cli_execute_command_g3_98 in main-772c44.o\n      ...\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n(the output is in /home/build/prog/main-0ba0fd9b/cc.log)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:22Z"
    },
    "linux": {
     "status": "check",
@@ -4162,8 +4162,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:11Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:23Z"
    },
    "linux": {
     "status": "pass",
@@ -4219,9 +4219,9 @@
     "ref": "main",
     "entry": "mandelbrot.goose",
     "stage": "build",
-    "seconds": 0.5,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:12Z"
+    "seconds": 0.8,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:25Z"
    },
    "linux": {
     "status": "pass",
@@ -4486,10 +4486,10 @@
     "ref": "v0.1.0",
     "detail": "github.com/josephheinz/goose-blob/v0.1.0/sigv4.goose:7: error: cannot find the module gweb.auth.crypto, looked for",
     "stage": "check",
-    "log": "fetching the package blob from github.com/josephheinz/goose-blob@v0.1.0\ngithub.com/josephheinz/goose-blob/v0.1.0/sigv4.goose:7: error: cannot find the module gweb.auth.crypto, looked for\n    github.com/josephheinz/goose-blob/v0.1.0/gweb/auth/crypto.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/gweb/auth/crypto.goose\ngithub.com/josephheinz/goose-blob/v0.1.0/disk.goose:6: error: cannot find the module gweb.http.files, looked for\n    github.com/josephheinz/goose-blob/v0.1.0/gweb/http/files.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/gweb/http/files.goose\n",
+    "log": "fetching the package blob from github.com/josephheinz/goose-blob@v0.1.0\ngithub.com/josephheinz/goose-blob/v0.1.0/sigv4.goose:7: error: cannot find the module gweb.auth.crypto, looked for\n    github.com/josephheinz/goose-blob/v0.1.0/gweb/auth/crypto.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/gweb/auth/crypto.goose\ngithub.com/josephheinz/goose-blob/v0.1.0/disk.goose:6: error: cannot find the module gweb.http.files, looked for\n    github.com/josephheinz/goose-blob/v0.1.0/gweb/http/files.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/gweb/http/files.goose\n",
     "requires": [],
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:14Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:26Z"
    }
   },
   "josephheinz-goose-image": {
@@ -4574,9 +4574,9 @@
     "ref": "v0.1.0",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:15Z"
+    "seconds": 0.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:27Z"
    }
   },
   "josephheinz-goose-sqlite": {
@@ -4764,9 +4764,9 @@
       "source": "github.com/kaitk/goose-tls@v0.0.6"
      }
     ],
-    "seconds": 0.5,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:17Z"
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:29Z"
    },
    "linux": {
     "status": "pass",
@@ -4866,12 +4866,12 @@
   "kaitk-goose-http": {
    "macos": {
     "status": "pass",
-    "ref": "v0.5.20",
+    "ref": "v0.8.4",
     "stage": "build",
     "requires": [],
-    "seconds": 0.6,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:19Z"
+    "seconds": 0.7,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:32Z"
    },
    "linux": {
     "status": "pass",
@@ -4924,17 +4924,17 @@
   "kaitk-goose-postgres": {
    "macos": {
     "status": "pass",
-    "ref": "v0.0.10",
+    "ref": "v0.0.24",
     "stage": "build",
     "requires": [
      {
       "name": "hash",
-      "source": "github.com/kaitk/goose-hash@v0.0.4"
+      "source": "github.com/kaitk/goose-hash@v0.0.6"
      }
     ],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:20Z"
+    "seconds": 0.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:34Z"
    },
    "linux": {
     "status": "pass",
@@ -4971,9 +4971,9 @@
     "ref": "v0.0.4",
     "stage": "build",
     "requires": [],
-    "seconds": 0.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:21Z"
+    "seconds": 0.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:35Z"
    },
    "linux": {
     "status": "pass",
@@ -5026,12 +5026,12 @@
   "kaitk-goose-tls": {
    "macos": {
     "status": "pass",
-    "ref": "v0.0.6",
+    "ref": "v0.0.10",
     "stage": "build",
     "requires": [],
     "seconds": 0.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:22Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:36Z"
    },
    "linux": {
     "status": "pass",
@@ -5055,17 +5055,17 @@
   "kaitk-plod": {
    "macos": {
     "status": "pass",
-    "ref": "v0.5.13",
+    "ref": "v0.5.28",
     "stage": "build",
     "requires": [
      {
       "name": "http",
-      "source": "github.com/kaitk/goose-http@v0.5.20"
+      "source": "github.com/kaitk/goose-http@v0.8.4"
      }
     ],
-    "seconds": 0.9,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:26Z"
+    "seconds": 1.0,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:39Z"
    },
    "linux": {
     "status": "pass",
@@ -5120,9 +5120,9 @@
     "ref": "main",
     "entry": "main.goose",
     "stage": "build",
-    "seconds": 1.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:28Z"
+    "seconds": 0.6,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:40Z"
    }
   },
   "kimleno1-project-boom": {
@@ -5432,9 +5432,9 @@
     "ref": "v0.1.1",
     "stage": "build",
     "requires": [],
-    "seconds": 0.8,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:38Z"
+    "seconds": 0.5,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:48Z"
    },
    "linux": {
     "status": "pass",
@@ -5614,8 +5614,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:39Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:49Z"
    }
   },
   "lemon4ksan-goose-raven": {
@@ -5700,9 +5700,9 @@
     "ref": "v0.1.0",
     "stage": "build",
     "requires": [],
-    "seconds": 1.8,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T23:50:19Z"
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:44:51Z"
    }
   },
   "lemon4ksan-goose-wing": {
@@ -5755,9 +5755,9 @@
     "ref": "main",
     "entry": "frontier.goose",
     "stage": "build",
-    "seconds": 9.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:50Z"
+    "seconds": 6.9,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:00Z"
    },
    "linux": {
     "status": "pass",
@@ -5976,8 +5976,8 @@
     "entry": "src/app_native.goose",
     "stage": "check",
     "log": "g3/gltf_native.goose:1400: error: variable vertex_influences may be used before it is assigned\n                vertex_influences[influence] = NativeGlbSkinInfluence { joint_index: joint_index, weight: weight_value, .. };\n                ^~~~~~~~~~~~~~~~~\n  in fn g3::native_glb_load_selected(const u8[:], i64, i64, i64) instantiated from g3/gltf_native.goose:1549\n  in fn g3::native_glb_load_primitive(const u8[:], i64, i64) instantiated from app_native.goose:70\n  in fn main() instantiated from app_native.goose:32\ng3/gltf_native.goose:1400: error: variable vertex_influences may be used before it is assigned\n                vertex_influences[influence] = NativeGlbSkinInfluence { joint_index: joint_index, weight: weight_value, .. };\n                ^~~~~~~~~~~~~~~~~\n  in fn g3::native_glb_load_selected(const u8[:], i64, i64, i64) instantiated from g3/gltf_native.goose:1555\n  in fn g3::native_glb_load_node_primitive(const u8[:], i64, i64) instantiated from g3/gltf_native.goose:1554\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:52Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:02Z"
    }
   },
   "lsoutter110-aoc2026": {
@@ -6006,9 +6006,9 @@
     "ref": "v0.2.1",
     "stage": "build",
     "requires": [],
-    "seconds": 0.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:53Z"
+    "seconds": 0.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:04Z"
    },
    "linux": {
     "status": "pass",
@@ -6094,8 +6094,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:54Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:05Z"
    },
    "linux": {
     "status": "pass",
@@ -6129,8 +6129,8 @@
       "source": "../../../../../../../..github.com/Macho0x/goose-ethereum/crypto"
      }
     ],
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:55Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:06Z"
    },
    "linux": {
     "status": "fail",
@@ -6170,8 +6170,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:56Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:07Z"
    },
    "linux": {
     "status": "pass",
@@ -6275,8 +6275,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:28:57Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:08Z"
    }
   },
   "macho0x-goose-signature": {
@@ -6581,9 +6581,9 @@
     "detail": "clang: error: linker command failed with exit code 1 (use -v to see invocation)",
     "entry": "main.goose",
     "stage": "build",
-    "log": "main-a0a8bd.o\n      _app_cmd_edit_g3 in main-a0a8bd.o\n  \"_gd_entry_list_json\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n  \"_gd_entry_list_trash_json\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n  \"_gd_entry_restore\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n  \"_gd_entry_search_json\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n  \"_gd_entry_update\", referenced from:\n      _app_cmd_edit_g3 in main-a0a8bd.o\n  \"_gd_format_time\", referenced from:\n      _app_print_entry_list_g3 in main-a0a8bd.o\n      _app_print_entry_detail_g3 in main-a0a8bd.o\n      _app_print_entry_detail_g3 in main-a0a8bd.o\n      _app_print_entry_markdown_g3 in main-a0a8bd.o\n      _app_cmd_sync_g3 in main-a0a8bd.o\n      _app_cmd_sync_g3 in main-a0a8bd.o\n  \"_gd_http_download_file\", referenced from:\n      _diary_sync_now_g5 in main-a0a8bd.o\n  \"_gd_http_get\", referenced from:\n      _diary_sync_now_g5 in main-a0a8bd.o\n  \"_gd_http_head\", referenced from:\n      _diary_sync_now_g5 in main-a0a8bd.o\n  \"_gd_http_post_json\", referenced from:\n      _diary_sync_now_g5 in main-a0a8bd.o\n  \"_gd_http_upload_file\", referenced from:\n      _diary_sync_now_g5 in main-a0a8bd.o\n  \"_gd_last_error\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      _app_run_g3 in main-a0a8bd.o\n      ...\n  \"_gd_media_attach\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n      _app_cmd_attach_g3 in main-a0a8bd.o\n  \"_gd_media_delete\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n  \"_gd_media_get_path\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n  \"_gd_media_list_json\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n  \"_gd_open_with_os\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n  \"_gd_stats_json\", referenced from:\n      _app_run_g3 in main-a0a8bd.o\n  \"_gd_sync_export_json\", referenced from:\n      _diary_sync_now_g5 in main-a0a8bd.o\n  \"_gd_sync_get_config_json\", referenced from:\n      _app_cmd_sync_g3 in main-a0a8bd.o\n      _diary_sync_now_g5 in main-a0a8bd.o\n  \"_gd_sync_set_config\", referenced from:\n      _app_cmd_sync_g3 in main-a0a8bd.o\n  \"_gd_sync_set_enc_key\", referenced from:\n      _app_cmd_sync_g3 in main-a0a8bd.o\n  \"_gd_sync_set_last_sync\", referenced from:\n      _diary_sync_now_g5 in main-a0a8bd.o\n  \"_gd_sync_upsert_attachment\", referenced from:\n      _diary_sync_now_g5 in main-a0a8bd.o\n  \"_gd_sync_upsert_entry\", referenced from:\n      _diary_sync_now_g5 in main-a0a8bd.o\n      _diary_sync_now_g5 in main-a0a8bd.o\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n(the output is in /home/build/prog/main-9344a4fd/cc.log)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T23:52:49Z"
+    "log": "main-fcd93e.o\n      _app_cmd_edit_g3 in main-fcd93e.o\n  \"_gd_entry_list_json\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n  \"_gd_entry_list_trash_json\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n  \"_gd_entry_restore\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n  \"_gd_entry_search_json\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n  \"_gd_entry_update\", referenced from:\n      _app_cmd_edit_g3 in main-fcd93e.o\n  \"_gd_format_time\", referenced from:\n      _app_print_entry_list_g3 in main-fcd93e.o\n      _app_print_entry_detail_g3 in main-fcd93e.o\n      _app_print_entry_detail_g3 in main-fcd93e.o\n      _app_print_entry_markdown_g3 in main-fcd93e.o\n      _app_cmd_sync_g3 in main-fcd93e.o\n      _app_cmd_sync_g3 in main-fcd93e.o\n  \"_gd_http_download_file\", referenced from:\n      _diary_sync_now_g5 in main-fcd93e.o\n  \"_gd_http_get\", referenced from:\n      _diary_sync_now_g5 in main-fcd93e.o\n  \"_gd_http_head\", referenced from:\n      _diary_sync_now_g5 in main-fcd93e.o\n  \"_gd_http_post_json\", referenced from:\n      _diary_sync_now_g5 in main-fcd93e.o\n  \"_gd_http_upload_file\", referenced from:\n      _diary_sync_now_g5 in main-fcd93e.o\n  \"_gd_last_error\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      _app_run_g3 in main-fcd93e.o\n      ...\n  \"_gd_media_attach\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n      _app_cmd_attach_g3 in main-fcd93e.o\n  \"_gd_media_delete\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n  \"_gd_media_get_path\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n  \"_gd_media_list_json\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n  \"_gd_open_with_os\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n  \"_gd_stats_json\", referenced from:\n      _app_run_g3 in main-fcd93e.o\n  \"_gd_sync_export_json\", referenced from:\n      _diary_sync_now_g5 in main-fcd93e.o\n  \"_gd_sync_get_config_json\", referenced from:\n      _app_cmd_sync_g3 in main-fcd93e.o\n      _diary_sync_now_g5 in main-fcd93e.o\n  \"_gd_sync_set_config\", referenced from:\n      _app_cmd_sync_g3 in main-fcd93e.o\n  \"_gd_sync_set_enc_key\", referenced from:\n      _app_cmd_sync_g3 in main-fcd93e.o\n  \"_gd_sync_set_last_sync\", referenced from:\n      _diary_sync_now_g5 in main-fcd93e.o\n  \"_gd_sync_upsert_attachment\", referenced from:\n      _diary_sync_now_g5 in main-fcd93e.o\n  \"_gd_sync_upsert_entry\", referenced from:\n      _diary_sync_now_g5 in main-fcd93e.o\n      _diary_sync_now_g5 in main-fcd93e.o\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n(the output is in /home/build/prog/main-5880f5c1/cc.log)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:11Z"
    }
   },
   "mas-bandwidth-schema": {
@@ -7519,9 +7519,9 @@
     "detail": "clang: error: linker command failed with exit code 1 (use -v to see invocation)",
     "entry": "goosecode.goose",
     "stage": "build",
-    "log": "building /pleseisanidiot-goosecode/out failed (exit 1):\n    /usr/bin/cc -O2 -Wl,-stack_size,0x4000000 /home/build/prog/goosecode-5bbd4289/goosecode.c /home/build/runtime/e5a0f153665a/clang-21.0.0-a920ca84-release/goose_runtime.o -o /pleseisanidiot-goosecode/out -lm -pthread\n/home/build/prog/goosecode-5bbd4289/goosecode.c:8264:30: warning: passing 1-byte aligned argument to 4-byte aligned parameter 2 of 'frexp' may result in an unaligned pointer access [-Walign-mismatch]\n 8264 |             t16 = frexp(t14, t15);\n      |                              ^\n1 warning generated.\nUndefined symbols for architecture arm64:\n  \"_gc_ask\", referenced from:\n      _pick_model_g_153 in goosecode-f45779.o\n      _approve_g in goosecode-f45779.o\n  \"_gc_cancelled\", referenced from:\n      _turn_g in goosecode-f45779.o\n      _turn_g in goosecode-f45779.o\n  \"_gc_clear_cancel\", referenced from:\n      _turn_g in goosecode-f45779.o\n  \"_gc_history_init\", referenced from:\n      _main_g in goosecode-f45779.o\n  \"_gc_http_get\", referenced from:\n      _turn_g in goosecode-f45779.o\n      _pick_model_g_153 in goosecode-f45779.o\n  \"_gc_http_post\", referenced from:\n      _login_g in goosecode-f45779.o\n  \"_gc_http_stream\", referenced from:\n      _turn_g in goosecode-f45779.o\n  \"_gc_init_signals\", referenced from:\n      _main_g in goosecode-f45779.o\n  \"_gc_oauth_wait\", referenced from:\n      _login_g in goosecode-f45779.o\n  \"_gc_open_url\", referenced from:\n      _login_g in goosecode-f45779.o\n  \"_gc_random_b64url\", referenced from:\n      _login_g in goosecode-f45779.o\n  \"_gc_readline\", referenced from:\n      _main_g in goosecode-f45779.o\n  \"_gc_run\", referenced from:\n      _main_g in goosecode-f45779.o\n      _turn_g in goosecode-f45779.o\n      _turn_g in goosecode-f45779.o\n  \"_gc_sha256_b64url\", referenced from:\n      _login_g in goosecode-f45779.o\n  \"_gc_spinner_start\", referenced from:\n      _turn_g in goosecode-f45779.o\n      _turn_g in goosecode-f45779.o\n  \"_gc_spinner_stop\", referenced from:\n      _turn_g in goosecode-f45779.o\n      _turn_g in goosecode-f45779.o\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n(the output is in /home/build/prog/goosecode-5bbd4289/cc.log)\n",
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:29:00Z"
+    "log": "building /pleseisanidiot-goosecode/out failed (exit 1):\n    /usr/bin/cc -O2 -Wl,-stack_size,0x4000000 /home/build/prog/goosecode-7010ff34/goosecode.c /home/build/runtime/7dae532b125a/clang-21.0.0-a920ca84-release/goose_runtime.o -o /pleseisanidiot-goosecode/out -lm -pthread\n/home/build/prog/goosecode-7010ff34/goosecode.c:8379:30: warning: passing 1-byte aligned argument to 4-byte aligned parameter 2 of 'frexp' may result in an unaligned pointer access [-Walign-mismatch]\n 8379 |             t16 = frexp(t14, t15);\n      |                              ^\n1 warning generated.\nUndefined symbols for architecture arm64:\n  \"_gc_ask\", referenced from:\n      _pick_model_g_153 in goosecode-b54ce6.o\n      _approve_g in goosecode-b54ce6.o\n  \"_gc_cancelled\", referenced from:\n      _turn_g in goosecode-b54ce6.o\n      _turn_g in goosecode-b54ce6.o\n  \"_gc_clear_cancel\", referenced from:\n      _turn_g in goosecode-b54ce6.o\n  \"_gc_history_init\", referenced from:\n      _main_g in goosecode-b54ce6.o\n  \"_gc_http_get\", referenced from:\n      _turn_g in goosecode-b54ce6.o\n      _pick_model_g_153 in goosecode-b54ce6.o\n  \"_gc_http_post\", referenced from:\n      _login_g in goosecode-b54ce6.o\n  \"_gc_http_stream\", referenced from:\n      _turn_g in goosecode-b54ce6.o\n  \"_gc_init_signals\", referenced from:\n      _main_g in goosecode-b54ce6.o\n  \"_gc_oauth_wait\", referenced from:\n      _login_g in goosecode-b54ce6.o\n  \"_gc_open_url\", referenced from:\n      _login_g in goosecode-b54ce6.o\n  \"_gc_random_b64url\", referenced from:\n      _login_g in goosecode-b54ce6.o\n  \"_gc_readline\", referenced from:\n      _main_g in goosecode-b54ce6.o\n  \"_gc_run\", referenced from:\n      _main_g in goosecode-b54ce6.o\n      _turn_g in goosecode-b54ce6.o\n      _turn_g in goosecode-b54ce6.o\n  \"_gc_sha256_b64url\", referenced from:\n      _login_g in goosecode-b54ce6.o\n  \"_gc_spinner_start\", referenced from:\n      _turn_g in goosecode-b54ce6.o\n      _turn_g in goosecode-b54ce6.o\n  \"_gc_spinner_stop\", referenced from:\n      _turn_g in goosecode-b54ce6.o\n      _turn_g in goosecode-b54ce6.o\nld: symbol(s) not found for architecture arm64\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n(the output is in /home/build/prog/goosecode-7010ff34/cc.log)\n",
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:14Z"
    },
    "linux": {
     "status": "check",
@@ -7693,12 +7693,12 @@
    },
    "macos": {
     "status": "pass",
-    "ref": "v0.5.0",
+    "ref": "v0.6.0",
     "entry": "src/main.goose",
     "stage": "build",
-    "seconds": 5.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:29:06Z"
+    "seconds": 6.0,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:21Z"
    }
   },
   "rekanalar-goose-ansi": {
@@ -7822,9 +7822,9 @@
     "ref": "v1.0.0",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:29:07Z"
+    "seconds": 0.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:45:23Z"
    }
   },
   "rekanalar-goose-diff": {
@@ -7924,9 +7924,9 @@
     "ref": "v0.1.0",
     "stage": "build",
     "requires": [],
-    "seconds": 88.9,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:30:37Z"
+    "seconds": 84.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:46:48Z"
    }
   },
   "rekanalar-goose-fix": {
@@ -7997,9 +7997,9 @@
       "source": "rekanalar/goose-process@v1.0.0"
      }
     ],
-    "seconds": 1.3,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:30:40Z"
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:46:49Z"
    }
   },
   "rekanalar-goose-glob": {
@@ -8056,8 +8056,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:30:42Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:46:50Z"
    }
   },
   "rekanalar-goose-markdown": {
@@ -8084,9 +8084,9 @@
     "ref": "v1.1.1",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:30:43Z"
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:46:51Z"
    }
   },
   "rekanalar-goose-otp": {
@@ -8296,8 +8296,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.1,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:30:43Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:46:51Z"
    }
   },
   "rekanalar-goose-sast": {
@@ -8440,9 +8440,9 @@
     "ref": "v0.6.0",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:30:44Z"
+    "seconds": 0.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:46:52Z"
    }
   },
   "rekanalar-goose-unicode": {
@@ -8961,9 +8961,9 @@
     "ref": "main",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T23:52:50Z"
+    "seconds": 0.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:46:53Z"
    }
   },
   "rx-bob-saul-goose": {
@@ -9023,8 +9023,8 @@
     "stage": "check",
     "log": "fetching the package silly from github.com/rx-bob/silly@main\nprobe.goose:1: error: cannot fetch the package silly from github.com/rx-bob/silly@main:\n/opt/homebrew/bin/git -c core.longpaths=true -c advice.detachedHead=false clone -q --no-progress --depth 1 --branch main --recurse-submodules --shallow-submodules -- https://github.com/rx-bob/silly github.com/rx-bob/silly/main.tmp\nfatal: remote error: upload-pack: not our ref c1a21e0a09e57f05fdea3de58e0cc51e8477fe96\nfatal: Fetched in submodule path 'vendors/quill', but it did not contain c1a21e0a09e57f05fdea3de58e0cc51e8477fe96. Direct fetching of that commit failed.\n\n",
     "requires": [],
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T23:50:22Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:46:56Z"
    }
   },
   "s2lq-awl": {
@@ -9182,9 +9182,9 @@
     "ref": "main",
     "entry": "main.goose",
     "stage": "build",
-    "seconds": 0.5,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:30:46Z"
+    "seconds": 0.6,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:46:57Z"
    }
   },
   "scott-hamp-goose-tercontrol": {
@@ -9334,9 +9334,9 @@
     "ref": "v0.1.2",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:30:48Z"
+    "seconds": 0.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:46:58Z"
    },
    "linux": {
     "status": "pass",
@@ -9363,9 +9363,9 @@
     "ref": "v0.1.4",
     "stage": "build",
     "requires": [],
-    "seconds": 16.6,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:31:45Z"
+    "seconds": 17.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:47:58Z"
    },
    "linux": {
     "status": "pass",
@@ -9444,8 +9444,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:31:46Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:47:59Z"
    }
   },
   "sjdsjadjajdjsa-gosling": {
@@ -9669,9 +9669,9 @@
     "ref": "v0.4.0",
     "entry": "dap/src/main.goose",
     "stage": "build",
-    "seconds": 8.4,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:31:58Z"
+    "seconds": 9.0,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:11Z"
    }
   },
   "sorins-goose-entropy": {
@@ -9866,17 +9866,17 @@
    },
    "macos": {
     "status": "pass",
-    "ref": "v0.9.8",
+    "ref": "v0.9.9",
     "stage": "build",
     "requires": [
      {
       "name": "sys",
-      "source": "SorinS/osgoose@v0.9.8"
+      "source": "SorinS/goose-os@v0.9.9"
      }
     ],
-    "seconds": 0.7,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T23:52:52Z"
+    "seconds": 0.9,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:14Z"
    }
   },
   "sorins-goose-net": {
@@ -10185,12 +10185,12 @@
    },
    "macos": {
     "status": "pass",
-    "ref": "v0.9.8",
+    "ref": "v0.9.9",
     "stage": "build",
     "requires": [],
-    "seconds": 0.1,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T23:52:53Z"
+    "seconds": 0.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:15Z"
    }
   },
   "sorins-goose-service": {
@@ -10594,53 +10594,53 @@
    },
    "macos": {
     "status": "pass",
-    "ref": "v0.9.8",
+    "ref": "v0.9.9",
     "stage": "build",
     "requires": [
      {
       "name": "crypto",
-      "source": "SorinS/goose-crypto@v0.9.8"
+      "source": "SorinS/goose-crypto@v0.9.9"
      },
      {
       "name": "net",
-      "source": "SorinS/netgoose@v0.9.8"
+      "source": "SorinS/goose-net@v0.9.9"
      },
      {
       "name": "xml",
-      "source": "SorinS/xmlgoose@v0.9.8"
+      "source": "SorinS/goose-xml@v0.9.9"
      },
      {
       "name": "http",
-      "source": "SorinS/httpgoose@v0.9.8"
+      "source": "SorinS/goose-http@v0.9.9"
      },
      {
       "name": "ntlm",
-      "source": "SorinS/ntlmgoose@v0.9.8"
+      "source": "SorinS/goose-ntlm@v0.9.9"
      }
     ],
-    "seconds": 5.4,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:08Z"
+    "seconds": 5.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:25Z"
    }
   },
   "sorins-ldapgoose": {
    "macos": {
     "status": "pass",
-    "ref": "v0.9.8",
+    "ref": "v0.9.9",
     "stage": "build",
     "requires": [
      {
       "name": "crypto",
-      "source": "SorinS/goose-crypto@v0.9.8"
+      "source": "SorinS/goose-crypto@v0.9.9"
      },
      {
       "name": "net",
-      "source": "SorinS/netgoose@v0.9.8"
+      "source": "SorinS/goose-net@v0.9.9"
      }
     ],
-    "seconds": 0.4,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:09Z"
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:26Z"
    },
    "linux": {
     "status": "pass",
@@ -10756,7 +10756,7 @@
     "ref": "v0.9.5",
     "detail": "github.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for",
     "stage": "check",
-    "log": "fetching the package bignum from SorinS/bigmongoose@v0.9.5\nfetching the package asn1 from SorinS/asn1goose@v0.9.5\nfetching the package x509 from SorinS/x509goose@v0.9.5\ngithub.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/slhdsa.goose:27: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/mldsa.goose:20: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/ed448.goose:21: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/x448.goose:16: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/ed25519.goose:27: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/x25519.goose:25: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/ec.goose:40: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/rsa.goose:33: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.5-macos-arm64/stdlib/entropy.goose\n",
+    "log": "fetching the package bignum from SorinS/bigmongoose@v0.9.5\nfetching the package asn1 from SorinS/asn1goose@v0.9.5\nfetching the package x509 from SorinS/x509goose@v0.9.5\ngithub.com/SorinS/bigmongoose/v0.9.5/dsa.goose:23: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/slhdsa.goose:27: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/mldsa.goose:20: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/ed448.goose:21: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/x448.goose:16: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/ed25519.goose:27: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/x25519.goose:25: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/ec.goose:40: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/entropy.goose\ngithub.com/SorinS/bigmongoose/v0.9.5/rsa.goose:33: error: cannot find the module entropy, looked for\n    github.com/SorinS/bigmongoose/v0.9.5/entropy.goose\n    /Users/runner/work/_temp/goose/goose-v2026.6-macos-arm64/stdlib/entropy.goose\n",
     "requires": [
      {
       "name": "bignum",
@@ -10771,8 +10771,8 @@
       "source": "SorinS/x509goose@v0.9.5"
      }
     ],
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:12Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:30Z"
    },
    "linux": {
     "status": "fail",
@@ -11246,9 +11246,9 @@
     "ref": "v0.1.0",
     "stage": "build",
     "requires": [],
-    "seconds": 0.1,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:13Z"
+    "seconds": 0.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:31Z"
    }
   },
   "sstadick-goose-deflate": {
@@ -11275,9 +11275,9 @@
     "ref": "v0.1.0",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:14Z"
+    "seconds": 0.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:32Z"
    }
   },
   "sstadick-goose-perbase": {
@@ -11302,12 +11302,12 @@
    },
    "macos": {
     "status": "pass",
-    "ref": "v0.1.4",
+    "ref": "v0.1.5",
     "entry": "main.goose",
     "stage": "build",
-    "seconds": 19.6,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:39Z"
+    "seconds": 16.9,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:55Z"
    }
   },
   "sstadick-goose-raylib": {
@@ -11364,8 +11364,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:40Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:55Z"
    }
   },
   "sstadick-gooseverse": {
@@ -11433,9 +11433,9 @@
       "source": "github.com/sstadick/goose-simd@v0.2.0"
      }
     ],
-    "seconds": 3.5,
+    "seconds": 0.2,
     "goose": "v2026.6",
-    "ran_at": "2026-12-17T13:28:40Z"
+    "ran_at": "2026-12-17T13:48:56Z"
    },
    "linux": {
     "status": "pass",
@@ -11517,7 +11517,7 @@
     ],
     "seconds": 0.2,
     "goose": "v2026.6",
-    "ran_at": "2026-12-17T13:28:41Z"
+    "ran_at": "2026-12-17T13:48:57Z"
    },
    "linux": {
     "status": "pass",
@@ -11711,8 +11711,8 @@
     "entry": "main.goose",
     "stage": "build",
     "seconds": 0.5,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:42Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:58Z"
    },
    "linux": {
     "status": "pass",
@@ -11803,9 +11803,9 @@
     "ref": "master",
     "entry": "nixgoose/main.goose",
     "stage": "build",
-    "seconds": 0.5,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:44Z"
+    "seconds": 0.4,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:48:59Z"
    }
   },
   "tyyuuii-goosebox2": {
@@ -11901,9 +11901,9 @@
     "ref": "main",
     "entry": "src/main.goose",
     "stage": "build",
-    "seconds": 0.4,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:45Z"
+    "seconds": 0.3,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:49:00Z"
    }
   },
   "voidssx1-gosh": {
@@ -12128,9 +12128,9 @@
     "ref": "main",
     "entry": "src/g64m.goose",
     "stage": "build",
-    "seconds": 3.9,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:50Z"
+    "seconds": 3.6,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:49:05Z"
    }
   },
   "yarcat-goose-playground": {
@@ -12405,8 +12405,8 @@
     "stage": "build",
     "requires": [],
     "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T23:52:54Z"
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:49:06Z"
    }
   },
   "zhengsy-goose-tui": {
@@ -12415,9 +12415,9 @@
     "ref": "v0.2.0",
     "stage": "build",
     "requires": [],
-    "seconds": 0.2,
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:51Z"
+    "seconds": 0.1,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:49:07Z"
    },
    "linux": {
     "status": "pass",
@@ -12460,6 +12460,6 @@
   }
  },
  "goose": "v2026.6",
- "ran_at": "2026-12-17T13:44:00Z",
- "run_url": "https://github.com/safdafang/goose-index/actions/runs/50063928267"
+ "ran_at": "2026-12-17T13:49:20Z",
+ "run_url": "https://github.com/safdafang/goose-index/actions/runs/50063921730"
 }
