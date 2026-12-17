@@ -11390,24 +11390,22 @@
   },
   "sstadick-goosimd": {
    "linux": {
-    "status": "fail",
+    "status": "pass",
     "ref": "v0.3.0",
-    "detail": "probe.goose:1: error: the package goosimd at github.com/sstadick/goose-simd/v0.3.0/ has no goosimd.goose",
-    "stage": "check",
-    "log": "fetching the package goosimd from github.com/sstadick/goose-simd@v0.3.0\nprobe.goose:1: error: the package goosimd at github.com/sstadick/goose-simd/v0.3.0/ has no goosimd.goose\n",
+    "stage": "build",
     "requires": [],
+    "seconds": 2.6,
     "goose": "v2026.6",
-    "ran_at": "2026-12-14T20:08:07Z"
+    "ran_at": "2026-12-17T13:28:33Z"
    },
    "windows": {
-    "status": "fail",
+    "status": "pass",
     "ref": "v0.3.0",
-    "detail": "probe.goose:1: error: the package goosimd at github.com/sstadick/goose-simd/v0.3.0/ has no goosimd.goose",
-    "stage": "check",
-    "log": "fetching the package goosimd from github.com/sstadick/goose-simd@v0.3.0\nprobe.goose:1: error: the package goosimd at github.com/sstadick/goose-simd/v0.3.0/ has no goosimd.goose\n",
+    "stage": "build",
     "requires": [],
+    "seconds": 7.4,
     "goose": "v2026.6",
-    "ran_at": "2026-12-14T20:06:00Z"
+    "ran_at": "2026-12-17T13:28:48Z"
    },
    "macos": {
     "status": "fail",
@@ -11422,56 +11420,78 @@
   },
   "sstadick-goosio": {
    "macos": {
-    "status": "fail",
+    "status": "pass",
     "ref": "v0.3.0",
-    "detail": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose",
-    "stage": "check",
-    "log": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose\n",
-    "requires": [],
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:40Z"
+    "stage": "build",
+    "requires": [
+     {
+      "name": "bstr",
+      "source": "github.com/sstadick/goose-bstr@v0.3.1"
+     },
+     {
+      "name": "simd_bytes",
+      "source": "github.com/sstadick/goose-simd@v0.2.0"
+     }
+    ],
+    "seconds": 3.5,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:28:40Z"
    },
    "linux": {
-    "status": "fail",
+    "status": "pass",
     "ref": "v0.3.0",
-    "detail": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose",
-    "stage": "check",
-    "log": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose\n",
-    "requires": [],
+    "stage": "build",
+    "requires": [
+     {
+      "name": "bstr",
+      "source": "github.com/sstadick/goose-bstr@v0.3.1"
+     },
+     {
+      "name": "simd_bytes",
+      "source": "github.com/sstadick/goose-simd@v0.2.0"
+     }
+    ],
+    "seconds": 3.0,
     "goose": "v2026.6",
-    "ran_at": "2026-12-14T20:09:27Z"
+    "ran_at": "2026-12-17T13:28:40Z"
    },
    "windows": {
-    "status": "fail",
+    "status": "pass",
     "ref": "v0.3.0",
-    "detail": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose",
-    "stage": "check",
-    "log": "probe.goose:1: error: the package goosio at github.com/sstadick/goose-io/v0.3.0/ has no goosio.goose\n",
-    "requires": [],
+    "stage": "build",
+    "requires": [
+     {
+      "name": "bstr",
+      "source": "github.com/sstadick/goose-bstr@v0.3.1"
+     },
+     {
+      "name": "simd_bytes",
+      "source": "github.com/sstadick/goose-simd@v0.2.0"
+     }
+    ],
+    "seconds": 12.7,
     "goose": "v2026.6",
-    "ran_at": "2026-12-14T20:09:12Z"
+    "ran_at": "2026-12-17T13:28:57Z"
    }
   },
   "sstadick-goosopt": {
    "linux": {
-    "status": "fail",
+    "status": "pass",
     "ref": "v0.1.0",
-    "detail": "probe.goose:1: error: the package goosopt at github.com/sstadick/goose-opts/v0.1.0/ has no goosopt.goose",
-    "stage": "check",
-    "log": "fetching the package goosopt from github.com/sstadick/goose-opts@v0.1.0\nprobe.goose:1: error: the package goosopt at github.com/sstadick/goose-opts/v0.1.0/ has no goosopt.goose\n",
+    "stage": "build",
     "requires": [],
+    "seconds": 2.9,
     "goose": "v2026.6",
-    "ran_at": "2026-12-14T20:09:26Z"
+    "ran_at": "2026-12-17T13:28:34Z"
    },
    "windows": {
-    "status": "fail",
+    "status": "pass",
     "ref": "v0.1.0",
-    "detail": "probe.goose:1: error: the package goosopt at github.com/sstadick/goose-opts/v0.1.0/ has no goosopt.goose",
-    "stage": "check",
-    "log": "fetching the package goosopt from github.com/sstadick/goose-opts@v0.1.0\nprobe.goose:1: error: the package goosopt at github.com/sstadick/goose-opts/v0.1.0/ has no goosopt.goose\n",
+    "stage": "build",
     "requires": [],
+    "seconds": 11.5,
     "goose": "v2026.6",
-    "ran_at": "2026-12-14T20:10:46Z"
+    "ran_at": "2026-12-17T13:28:54Z"
    },
    "macos": {
     "status": "fail",
@@ -11486,34 +11506,46 @@
   },
   "sstadick-goostr": {
    "macos": {
-    "status": "fail",
+    "status": "pass",
     "ref": "v0.4.0",
-    "detail": "probe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose",
-    "stage": "check",
-    "log": "fetching the package goostr from github.com/sstadick/goose-bstr@v0.4.0\nprobe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose\n",
-    "requires": [],
-    "goose": "v2026.5",
-    "ran_at": "2026-12-07T14:32:41Z"
+    "stage": "build",
+    "requires": [
+     {
+      "name": "simd_bytes",
+      "source": "github.com/sstadick/goose-simd@v0.2.0"
+     }
+    ],
+    "seconds": 0.2,
+    "goose": "v2026.6",
+    "ran_at": "2026-12-17T13:28:41Z"
    },
    "linux": {
-    "status": "fail",
+    "status": "pass",
     "ref": "v0.4.0",
-    "detail": "probe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose",
-    "stage": "check",
-    "log": "fetching the package goostr from github.com/sstadick/goose-bstr@v0.4.0\nprobe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose\n",
-    "requires": [],
+    "stage": "build",
+    "requires": [
+     {
+      "name": "simd_bytes",
+      "source": "github.com/sstadick/goose-simd@v0.2.0"
+     }
+    ],
+    "seconds": 0.5,
     "goose": "v2026.6",
-    "ran_at": "2026-12-14T20:09:28Z"
+    "ran_at": "2026-12-17T13:28:41Z"
    },
    "windows": {
-    "status": "fail",
+    "status": "pass",
     "ref": "v0.4.0",
-    "detail": "probe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose",
-    "stage": "check",
-    "log": "fetching the package goostr from github.com/sstadick/goose-bstr@v0.4.0\nprobe.goose:1: error: the package goostr at github.com/sstadick/goose-bstr/v0.4.0/ has no goostr.goose\n",
-    "requires": [],
+    "stage": "build",
+    "requires": [
+     {
+      "name": "simd_bytes",
+      "source": "github.com/sstadick/goose-simd@v0.2.0"
+     }
+    ],
+    "seconds": 0.3,
     "goose": "v2026.6",
-    "ran_at": "2026-12-14T20:09:13Z"
+    "ran_at": "2026-12-17T13:28:58Z"
    }
   },
   "subhdotsol-goose-guide": {
@@ -12428,6 +12460,6 @@
   }
  },
  "goose": "v2026.6",
- "ran_at": "2026-12-15T05:37:16Z",
- "run_url": "https://github.com/safdafang/goose-index/actions/runs/49471981100"
+ "ran_at": "2026-12-17T13:44:00Z",
+ "run_url": "https://github.com/safdafang/goose-index/actions/runs/50063928267"
 }
