@@ -353,9 +353,77 @@ def packet(root, kind, cls="packet"):
 def owner(x):
     u = x["repo"] or x["url"] or ""
     parts = u.removeprefix("https://").removeprefix("http://").split("/")
-    if parts[0] in ("github.com", "gitlab.com", "codeberg.org") and len(parts) > 1:
+    if parts[0] in ("github.com", "gitlab.com", "codeberg.org", "git.sr.ht") and len(parts) > 1:
         return parts[1]
     return parts[0]
+
+
+def author_of(x):
+    """(slug, display_name, profile_url) for a repository entry, or None for standalone links."""
+    u = x.get("repo") or ""
+    parts = u.removeprefix("https://").split("/")
+    if len(parts) < 2 or parts[0] not in ("github.com", "gitlab.com", "codeberg.org", "git.sr.ht"):
+        return None
+    name = parts[1]
+    slug = re.sub(r"[^a-z0-9._-]+", "-", name.lower()).strip("-")
+    return slug, name, f"https://{parts[0]}/{name}"
+
+
+def build_dep_graph(entries):
+    """Return (resolve_fn, used_by_map) linking compat requires to indexed entries."""
+    by_src = {}
+    for e in entries:
+        by_src[e["id"]] = e
+        if e.get("repo"):
+            r = e["repo"].removeprefix("https://").lower()
+            by_src[r] = e
+            if r.startswith("github.com/"):
+                by_src[r.removeprefix("github.com/")] = e
+        if e.get("import") and e["import"].get("source"):
+            s = e["import"]["source"].lower()
+            by_src[s] = e
+            if s.startswith("github.com/"):
+                by_src[s.removeprefix("github.com/")] = e
+
+    def resolve(source):
+        src = (source or "").rsplit("@", 1)[0].strip().lower()
+        if not src:
+            return None
+        short = src.removeprefix("github.com/")
+        slug = re.sub(r"[^a-z0-9]+", "-", short).strip("-")
+        return by_src.get(src) or by_src.get(short) or by_src.get(slug)
+
+    used_by = {}
+    for e in entries:
+        seen = set()
+        for q in e.get("requires", []):
+            hit = resolve(q.get("source"))
+            if hit and hit["id"] != e["id"] and hit["id"] not in seen:
+                seen.add(hit["id"])
+                used_by.setdefault(hit["id"], []).append(e)
+    for deps in used_by.values():
+        deps.sort(key=lambda d: (-(d["stars"] or 0), d["name"].lower()))
+    return resolve, used_by
+
+
+def collect_authors(entries):
+    """Group repository entries by author slug, sorted by entry count then stars."""
+    groups = {}
+    kord = list(KINDS)
+    for x in entries:
+        info = author_of(x)
+        if not info:
+            continue
+        slug, name, url = info
+        g = groups.setdefault(slug, {"slug": slug, "name": name, "url": url, "entries": []})
+        g["entries"].append(x)
+    out = []
+    for g in groups.values():
+        g["entries"].sort(key=lambda x: (kord.index(x["kind"]), -(x["stars"] or 0), x["name"].lower()))
+        g["stars"] = sum(x["stars"] or 0 for x in g["entries"])
+        out.append(g)
+    out.sort(key=lambda g: (-len(g["entries"]), -g["stars"], g["slug"]))
+    return out
 
 
 SITE_NAME = "Goose Package Index"
@@ -525,11 +593,13 @@ def card(x, root, cats_by_id, ref_time, goose=None, off=False):
         copy = (f'<button type="button" class="copy pinbtn" data-copy="{esc(x["import"]["line"])}" '
                 f'title="Copy: {esc(x["import"]["line"])}">{art(root, "i-clip")}<span class="sr">Copy the import line</span></button>')
     cat = cats_by_id[x["category"]]
+    au = author_of(x)
+    by_html = (f'<a href="{root}u/{au[0]}/">{esc(au[1])}</a>' if au else esc(owner(x)))
     return f"""<li class="card{' off' if off else ''}" {attrs}>
 <a class="card-pic" href="{root}p/{x['id']}/" tabindex="-1">{packet(root, x['kind'])}</a>
 <div class="card-body">
 <a class="card-title" href="{root}p/{x['id']}/">{esc(x['name'])}</a>
-<span class="by">by {esc(owner(x))} · <a href="{root}c/{cat['id']}/" title="{esc(cat['title'])}">{KINDS[x['kind']][0].lower()}</a></span>
+<span class="by">by {by_html} · <a href="{root}c/{cat['id']}/" title="{esc(cat['title'])}">{KINDS[x['kind']][0].lower()}</a></span>
 <p class="desc">{esc(x['description'])}</p>
 {f'<div class="sprouts">{tags}</div>' if tags else ''}
 <div class="facts">{''.join(facts)}{compat_badges(x, compact=True, goose=goose)}</div>
@@ -585,7 +655,7 @@ def home(cats, entries, ref_time, compat_doc):
 </section>
 <div class="planters">
 <div class="planter"><div class="planter-box"><p class="planter-label plank">{art(root, "i-box")}{len(entries)} entries</p></div></div>
-<div class="planter"><div class="planter-box"><p class="planter-label plank">{art(root, "i-people")}{authors} authors</p></div></div>
+<div class="planter"><div class="planter-box"><a class="planter-label plank" href="{root}u/">{art(root, "i-people")}{authors} authors</a></div></div>
 <div class="planter"><div class="planter-box"><p class="planter-label plank">{art(root, "i-clock")}Updated daily</p></div></div>
 </div>
 <section class="paper panel fresh" id="fresh"><h2 class="rule">Freshly planted</h2>
@@ -650,7 +720,7 @@ def entry_ld(x, path):
     return {k: v for k, v in doc.items() if v}
 
 
-def entry_page(x, cats, entries, ref_time, compat_doc):
+def entry_page(x, cats, entries, ref_time, compat_doc, resolve_req, used_by):
     root = "../../"
     cat = next(c for c in cats if c["id"] == x["category"])
     rows = []
@@ -697,11 +767,9 @@ def entry_page(x, cats, entries, ref_time, compat_doc):
     if nat["tools"]:
         native.append(f'<p>Also runs: {", ".join(f"<code>{esc(t)}</code>" for t in nat["tools"])}.</p>')
     if x["requires"]:
-        known = {(e["import"] or {}).get("source", "").lower(): e for e in entries if e["import"]}
         lis = []
         for q in x["requires"]:
-            src = q["source"].rsplit("@", 1)[0].lower()
-            hit = known.get(src)
+            hit = resolve_req(q["source"])
             name = f'<a href="{root}p/{hit["id"]}/">{esc(q["name"])}</a>' if hit else esc(q["name"])
             lis.append(f"<li>{name} <code>{esc(q['source'])}</code></li>")
         native.append("<p>Requires these packages (found by the build test; declare them in your root file too):</p><ul class=\"reqs\">"
@@ -727,8 +795,22 @@ def entry_page(x, cats, entries, ref_time, compat_doc):
                        f'{" · last tested with Goose " + esc(old) if old else ""}</td>'
                        f'<td class="note">{esc(note)}</td></tr>')
         when = f' Last run {esc(compat_doc["ran_at"][:10])}' + (f', <a href="{esc(compat_doc["run_url"])}">logs</a>' if compat_doc.get("run_url") else "") + "." if compat_doc else ""
+        raw_os = (compat_doc or {}).get("results", {}).get(x["id"], {})
+        grouped_logs = {}
+        for o, label in OSES.items():
+            raw = raw_os.get(o) or {}
+            log_text = (raw.get("log") or "").strip()
+            if log_text and raw.get("status") in ("fail", "check"):
+                stage = raw.get("stage") or ""
+                grouped_logs.setdefault((stage, log_text), []).append(label)
+        logs_html = ""
+        for (stage, log_text), os_labels in grouped_logs.items():
+            st_bit = f" ({stage})" if stage else ""
+            logs_html += (f'<details class="build-log"><summary>Build log: {esc(", ".join(os_labels))}{esc(st_bit)}</summary>'
+                          f'<pre><code>{esc(log_text)}</code></pre></details>')
         compat_html = (f'<h2>Builds with Goose {esc(compat_doc["goose"]) if compat_doc else ""}</h2>'
-                       f'<div class="scroll"><table class="compat-one">{"".join(trs)}</table></div><p class="muted small">'
+                       f'<div class="scroll"><table class="compat-one">{"".join(trs)}</table></div>'
+                       f'{logs_html}<p class="muted small">'
                        f'Checked by importing it into an empty program, or by building the program, on GitHub\'s runners.{when}</p>')
     elif x["repo"] and compat_doc:
         compat_html = '<h2>Builds</h2><p class="muted">Not tested yet.</p>'
@@ -765,6 +847,24 @@ def entry_page(x, cats, entries, ref_time, compat_doc):
     # quoted: a tag may hold "+", which a query string would read as a space ("c++" -> "c  ")
     tags = "".join(f'<a class="sprout" href="{root}?q={urllib.parse.quote(t, safe="")}#index">'
                    f'{art(root, "i-sprout", "i")}{esc(t)}</a>' for t in x["tags"])
+    deps = used_by.get(x["id"], [])
+    used_html = ""
+    if deps:
+        def dep_li(e):
+            return (f'<li><a href="{root}p/{e["id"]}/">{packet(root, e["kind"], "packet sm")}<span><b>{esc(e["name"])}</b>'
+                    f'<span class="muted">by {esc(owner(e))} · {KINDS[e["kind"]][0].lower()}</span></span></a></li>')
+        head_lis = "".join(dep_li(e) for e in deps[:6])
+        tail = ""
+        if len(deps) > 6:
+            tail = (f'<details class="more-deps"><summary>Show {len(deps) - 6} more</summary>'
+                    f'<ul class="similar">{"".join(dep_li(e) for e in deps[6:])}</ul></details>')
+        used_html = f'<div class="paper side-note"><h2>Used by ({len(deps)})</h2><ul class="similar">{head_lis}</ul>{tail}</div>'
+    badge_md = f'[![Goose Package Index]({SITE}badges/{x["id"]}.svg)]({SITE}p/{x["id"]}/)'
+    badge_html = (f'<div class="paper side-note badge-note"><h2>Badge</h2>'
+                  f'<p class="badge-preview"><img src="{root}badges/{x["id"]}.svg" alt="{esc(x["name"])} on Goose Package Index" height="20"></p>'
+                  f'<div class="code sm"><code>{esc(badge_md)}</code>'
+                  f'<button type="button" class="copy" data-copy="{esc(badge_md)}">{art(root, "i-clip")}<span>Copy</span></button></div>'
+                  f'<p class="muted small badge-hint">Paste into your README to link here.</p></div>')
     similar = [e for e in entries if e["category"] == x["category"] and e["id"] != x["id"]][:4]
     sim = ""
     if similar:
@@ -772,13 +872,15 @@ def entry_page(x, cats, entries, ref_time, compat_doc):
             f'<li><a href="{root}p/{e["id"]}/">{packet(root, e["kind"], "packet sm")}<span><b>{esc(e["name"])}</b>'
             f'<span class="muted">{esc(e["description"][:70])}{"…" if len(e["description"]) > 70 else ""}</span></span></a></li>'
             for e in similar) + "</ul></div>")
+    au = author_of(x)
+    by_html = f'<a href="{root}u/{au[0]}/">{esc(au[1])}</a>' if au else esc(owner(x))
     edit = f"{SOURCE}/edit/main/packages/{x['id']}.toml"
     body = f"""<p class="crumbs"><span class="strip"><a href="{root}">All entries</a> / <a href="{root}c/{cat['id']}/">{esc(cat['title'])}</a></span></p>
 <article class="entry">
 <div class="entry-main">
 <header class="paper entry-head">
 {packet(root, x['kind'], "packet lg")}
-<div class="entry-title"><h1>{esc(x['name'])}</h1><p class="by">by {esc(owner(x))} · {KINDS[x['kind']][0].lower()}</p>
+<div class="entry-title"><h1>{esc(x['name'])}</h1><p class="by">by {by_html} · {KINDS[x['kind']][0].lower()}</p>
 <p class="lede">{esc(x['description'])}</p></div>
 <div class="entry-btns">{buttons}</div>
 </header>
@@ -794,6 +896,8 @@ def entry_page(x, cats, entries, ref_time, compat_doc):
 </div>
 <aside class="entry-side">
 {f'<div class="paper side-note"><h2>Tags</h2><div class="sprouts big">{tags}</div></div>' if tags else ''}
+{used_html}
+{badge_html}
 {sim}
 </aside>
 </article>"""
@@ -914,6 +1018,149 @@ def not_found():
     return page(root, "Not found", body, cls="lost-page")
 
 
+BADGE_COLORS = {
+    "pass": ("#D5E8C4", "#A8C98F", "#2D5728"),
+    "check": ("#F5E2B0", "#DEC077", "#85600A"),
+    "fail": ("#F2D0C4", "#DDA492", "#993822"),
+    "skip": ("#E6E0D2", "#CFC6B2", "#625D54"),
+}
+
+
+def badge_glyph(status, ox):
+    fg = BADGE_COLORS[status][2]
+    if status == "pass":
+        return f'<path d="M{ox+1.2} 10.1l2.1 2.2 4.1-4.5" fill="none" stroke="{fg}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    if status == "check":
+        return (f'<path d="M{ox+4.2} 6.4a3.6 3.6 0 0 0 0 7.2Z" fill="{fg}"/>'
+                f'<circle cx="{ox+4.2}" cy="10" r="3.6" fill="none" stroke="{fg}" stroke-width="1.3"/>')
+    if status == "fail":
+        return f'<path d="M{ox+1.8} 7.4l4.8 4.8M{ox+6.6} 7.4l-4.8 4.8" fill="none" stroke="{fg}" stroke-width="1.7" stroke-linecap="round"/>'
+    return f'<path d="M{ox+1.6} 10h5.2" fill="none" stroke="{fg}" stroke-width="1.8" stroke-linecap="round"/>'
+
+
+def badge_svg(x, compat_doc):
+    """Self-contained 20px SVG badge for an entry's README."""
+    left_w = 101
+    font = "Verdana,Geneva,DejaVu Sans,sans-serif"
+    parts = []
+    has_compat = bool(x["compat"] and any(r["status"] != "skip" for r in x["compat"].values()))
+    if has_compat:
+        ver = ((compat_doc or {}).get("goose") or "goose")[:12]
+        ver_w = max(48, len(ver) * 7 + 14)
+        chip_w = 30
+        total_w = left_w + ver_w + chip_w * 3
+        x0 = left_w
+        parts.append(f'<rect x="{x0}" y="0" width="{ver_w}" height="20" fill="#DFD4BA"/>')
+        parts.append(f'<rect x="{x0}" y="0" width="{ver_w}" height="18.5" fill="#F3EDE0"/>')
+        parts.append(f'<text x="{x0 + ver_w / 2:.1f}" y="13.4" text-anchor="middle" fill="#2B2B2B" font-family="{font}" font-size="10.5" font-weight="600">{esc(ver)}</text>')
+        x0 += ver_w
+        os_desc = []
+        for o, letter in (("linux", "L"), ("macos", "M"), ("windows", "W")):
+            st = compat_status(x, o) or "skip"
+            st = st if st in BADGE_COLORS else "skip"
+            bg, lip, fg = BADGE_COLORS[st]
+            parts.append(f'<rect x="{x0}" y="0" width="{chip_w}" height="20" fill="{lip}"/>')
+            parts.append(f'<rect x="{x0}" y="0" width="{chip_w}" height="18.5" fill="{bg}"/>')
+            parts.append(f'<line x1="{x0}" y1="0" x2="{x0}" y2="20" stroke="#000" stroke-opacity=".12" stroke-width="1"/>')
+            parts.append(badge_glyph(st, x0 + 4.5))
+            parts.append(f'<text x="{x0 + 20.5}" y="13.4" text-anchor="middle" fill="{fg}" font-family="{font}" font-size="10.5" font-weight="700">{letter}</text>')
+            os_desc.append(f"{OSES[o]} {STATUS[st][0]}")
+            x0 += chip_w
+        title = f"Goose Package Index: {x['name']} ({ver}: {', '.join(os_desc)})"
+    else:
+        label = (x["latest_tag"] or "listed")[:18]
+        rw = max(50, len(label) * 7 + 16)
+        total_w = left_w + rw
+        parts.append(f'<rect x="{left_w}" y="0" width="{rw}" height="20" fill="#DFD4BA"/>')
+        parts.append(f'<rect x="{left_w}" y="0" width="{rw}" height="18.5" fill="#F3EDE0"/>')
+        parts.append(f'<text x="{left_w + rw / 2:.1f}" y="13.4" text-anchor="middle" fill="#2B2B2B" font-family="{font}" font-size="10.5" font-weight="600">{esc(label)}</text>')
+        title = f"Goose Package Index: {x['name']} ({label})"
+    foot = ('<g transform="translate(6 3.4) scale(0.42)">'
+            '<path d="M16 30L9.6 20.5L3.4 10.4Q2.6 6.6 6.4 7.6L12.2 13.2L13.4 4.2Q16 .8 18.6 4.2L19.8 13.2L25.6 7.6Q29.4 6.6 28.6 10.4L22.4 20.5Z" '
+            'fill="#F28C28" stroke="#B9651A" stroke-width="2" stroke-linejoin="round"/></g>')
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="20" viewBox="0 0 {total_w} 20" role="img" aria-label="{esc(title)}">'
+        f'<title>{esc(title)}</title>'
+        f'<clipPath id="r"><rect width="{total_w}" height="20" rx="4"/></clipPath>'
+        f'<g clip-path="url(#r)">'
+        f'<rect width="{left_w}" height="20" fill="#46704A"/>'
+        f'<rect width="{left_w}" height="18.5" fill="#5E8C61"/>'
+        f'{"".join(parts)}'
+        f'</g>'
+        f'<rect x=".5" y=".5" width="{total_w - 1}" height="19" rx="3.5" fill="none" stroke="#3F6642" stroke-opacity=".55"/>'
+        f'{foot}'
+        f'<text x="22.5" y="13.4" fill="#FFFFFF" font-family="{font}" font-size="10.5" font-weight="700">goose-index</text>'
+        f'</svg>\n'
+    )
+
+
+def authors_page(authors, total_repo_entries):
+    root = "../"
+    rows = []
+    for g in authors:
+        counts = []
+        for k, (sing, plur) in KINDS.items():
+            n = sum(1 for x in g["entries"] if x["kind"] == k)
+            if n:
+                counts.append(f"{n} {sing.lower() if n == 1 else plur.lower()}")
+        n_ent = len(g["entries"])
+        rows.append(
+            f'<tr data-text="{esc((g["name"] + " " + g["slug"]).lower())}">'
+            f'<td class="nm"><a href="{root}u/{g["slug"]}/">{esc(g["name"])}</a></td>'
+            f'<td class="num">{n_ent}</td>'
+            f'<td class="muted">{esc(", ".join(counts))}</td>'
+            f'<td class="num">{art(root, "i-star", "i star")} {g["stars"]}</td></tr>'
+        )
+    body = f"""<p class="crumbs"><span class="strip"><a href="{root}">All entries</a> / Authors</span></p>
+<h1><span class="strip">Authors</span></h1>
+<p class="sub"><span class="strip">{len(authors)} authors across {total_repo_entries} repositories.</span></p>
+<section class="paper sheet matrix-sheet">{art(root, "pin", "pin")}
+<div class="sign small-sign"><label class="sr" for="aq">Filter authors</label><input id="aq" type="search" placeholder="Filter authors…" autocomplete="off">{art(root, "i-search")}</div>
+<div class="scroll"><table class="matrix authors-t" id="authors-t"><thead><tr><th>Author</th><th class="num">Entries</th><th>Breakdown</th><th class="num">Stars</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table></div>
+</section>"""
+    ld = [{"@type": "CollectionPage", "name": "Authors", "description": "Authors of Goose projects in the index.",
+           "url": SITE + "u/", "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE}},
+          crumbs_ld([("All entries", ""), ("Authors", "u/")])]
+    return page(root, "Authors", body, desc="Browse Goose packages, tools and apps by author.", cls="compat authors-page", path="u/", ld=ld)
+
+
+def author_page(g, cats, ref_time, compat_doc):
+    root = "../../"
+    cats_by_id = {c["id"]: c for c in cats}
+    items = g["entries"]
+    counts = []
+    for k, (sing, plur) in KINDS.items():
+        n = sum(1 for x in items if x["kind"] == k)
+        if n:
+            counts.append(f"{n} {sing.lower() if n == 1 else plur.lower()}")
+    passing = sum(1 for x in items if x["compat"] and all(compat_status(x, o) == "pass" for o in OSES))
+    tested = sum(1 for x in items if x["compat"] and any(r["status"] != "skip" for r in x["compat"].values()))
+    on_gh = g["url"].startswith("https://github.com/")
+    signs = [
+        f'<li title="Entries">{art(root, "i-box", "i")}{len(items)} {"entry" if len(items) == 1 else "entries"}</li>',
+        f'<li title="Total stars">{art(root, "i-star", "i")}{g["stars"]} stars</li>',
+    ]
+    if tested:
+        signs.append(f'<li title="Build cleanly on Linux, macOS and Windows">{art(root, "i-check", "i")}{passing}/{tested} build on all 3 OSes</li>')
+    profile_btn = f'<a class="btn" href="{esc(g["url"])}">{art(root, "i-github" if on_gh else "i-house", "i")}{"View on GitHub" if on_gh else "Open profile"}</a>'
+    body = f"""<p class="crumbs"><span class="strip"><a href="{root}">All entries</a> / <a href="{root}u/">Authors</a> / {esc(g["name"])}</span></p>
+<div class="author-head">
+<div><h1><span class="strip">{esc(g["name"])}</span></h1>
+<p class="sub"><span class="strip">{esc(", ".join(counts))}.</span></p></div>
+<div class="author-act">{profile_btn}</div>
+</div>
+<ul class="signs">{"".join(signs)}</ul>
+<div class="board-wrap solo">
+<div class="board"><ol class="cards">{"".join(card(x, root, cats_by_id, ref_time, (compat_doc or {}).get("goose")) for x in items)}</ol></div></div>"""
+    path = f"u/{g['slug']}/"
+    desc = f"{len(items)} Goose {'project' if len(items) == 1 else 'projects'} by {g['name']}: {', '.join(counts)}."
+    ld = [{"@type": "ProfilePage", "name": g["name"], "url": SITE + path,
+           "mainEntity": {"@type": "Person", "name": g["name"], "sameAs": g["url"]}},
+          crumbs_ld([("All entries", ""), ("Authors", "u/"), (g["name"], path)])]
+    return page(root, g["name"], body, desc=desc, cls="category author-page", path=path, ld=ld)
+
+
 def write_site(out, cats, entries, compat_doc, index_text, ref_time, at):
     out = pathlib.Path(out)
     if out.exists():
@@ -925,6 +1172,9 @@ def write_site(out, cats, entries, compat_doc, index_text, ref_time, at):
     for f in (ROOT / "schema").glob("*.json"):
         shutil.copy(f, out / "schema" / f.name)
     w = lambda rel, text: (out / rel).parent.mkdir(parents=True, exist_ok=True) or (out / rel).write_text(text, encoding="utf-8", newline="\n")
+    resolve_req, used_by = build_dep_graph(entries)
+    authors = collect_authors(entries)
+    total_repo_entries = sum(len(g["entries"]) for g in authors)
     w("index.html", home(cats, entries, ref_time, compat_doc))
     w("index.json", index_text)
     w("llms.txt", llms_txt(cats, entries, compat_doc, at))
@@ -932,13 +1182,17 @@ def write_site(out, cats, entries, compat_doc, index_text, ref_time, at):
     w(".nojekyll", "")
     w("compat/index.html", compat_page(cats, entries, compat_doc))
     w("about/index.html", about_page(entries))
+    w("u/index.html", authors_page(authors, total_repo_entries))
+    for g in authors:
+        w(f"u/{g['slug']}/index.html", author_page(g, cats, ref_time, compat_doc))
     for c in cats:
         if c["count"]:
             w(f"c/{c['id']}/index.html", category_page(c, cats, entries, ref_time, compat_doc))
     for x in entries:
-        w(f"p/{x['id']}/index.html", entry_page(x, cats, entries, ref_time, compat_doc))
+        w(f"p/{x['id']}/index.html", entry_page(x, cats, entries, ref_time, compat_doc, resolve_req, used_by))
+        w(f"badges/{x['id']}.svg", badge_svg(x, compat_doc))
     w("404.html", not_found())
-    w("sitemap.xml", sitemap(cats, entries))
+    w("sitemap.xml", sitemap(cats, entries, authors))
     return sum(1 for _ in out.rglob("*.html"))
 
 
@@ -984,6 +1238,7 @@ def llms_txt(cats, entries, compat_doc, at):
         "",
         "## Optional",
         "",
+        f"- [Authors directory]({SITE}u/): browse projects grouped by repository author.",
         f"- [Contributing guide]({CONTRIBUTE}): how to add, fix or remove an entry via `packages/<id>.toml`.",
         f"- [Index JSON format]({SOURCE}/blob/main/docs/index-json.md): field reference and versioning guarantees.",
         f"- [Source repository]({SOURCE}): scripts, schemas and `packages/*.toml` source files.",
@@ -1085,10 +1340,13 @@ def llms_full_txt(cats, entries, compat_doc, at):
     return "\n".join(out)
 
 
-def sitemap(cats, entries):
+def sitemap(cats, entries, authors):
     """Every page worth indexing. No lastmod: stars and dates on every page change daily, so it would
     say everything changed every day, and search engines learn to ignore such a sitemap."""
-    paths = ["", "compat/", "about/"] + [f"c/{c['id']}/" for c in cats if c["count"]] + [f"p/{x['id']}/" for x in entries]
+    paths = (["", "compat/", "about/", "u/"]
+             + [f"u/{g['slug']}/" for g in authors]
+             + [f"c/{c['id']}/" for c in cats if c["count"]]
+             + [f"p/{x['id']}/" for x in entries])
     urls = "".join(f"<url><loc>{esc(SITE + p)}</loc></url>\n" for p in paths)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')

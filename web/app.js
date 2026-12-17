@@ -14,14 +14,16 @@
     }, () => {});
   });
 
-  // compatibility page filter
-  const cq = document.getElementById("cq");
-  if (cq) cq.addEventListener("input", () => {
-    const words = cq.value.toLowerCase().split(/\s+/).filter(Boolean);
-    document.querySelectorAll("#matrix tbody tr").forEach((tr) => {
-      tr.hidden = !words.every((w) => tr.dataset.text.includes(w));
+  // compatibility and authors table filters
+  for (const [inputId, tableId] of [["cq", "matrix"], ["aq", "authors-t"]]) {
+    const inp = document.getElementById(inputId);
+    if (inp) inp.addEventListener("input", () => {
+      const words = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
+      document.querySelectorAll(`#${tableId} tbody tr`).forEach((tr) => {
+        tr.hidden = !words.every((w) => tr.dataset.text.includes(w));
+      });
     });
-  });
+  }
 
   // the index
   const list = document.getElementById("cards");
