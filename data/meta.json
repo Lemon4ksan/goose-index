@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-17T14:01:11Z",
+ "fetched_at": "2026-12-17T14:09:17Z",
  "entries": {
   "20chan-aoc": {
    "exists": true,
@@ -3287,7 +3287,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-17T13:53:54Z",
+   "last_commit": "2026-12-17T14:06:23Z",
    "latest_tag_commit": "a99489964d6f1c788e22733e720abbc41d4107b9"
   },
   "mewhhaha-goose-to-wasm": {
