@@ -1,11 +1,10 @@
 name: scout
 
 # Once a week: look for Goose projects that appeared since the last look, have a model judge them
-# (scripts/judge.py), open a pull request with the entries it is sure of and an issue with the rest.
-# Once validate.py passes, the scout merges that pull request itself; set the repository variable
-# SCOUT_REVIEW to true to leave it open for a person instead. The build test does not gate the merge:
-# an entry that fails to build is still listed, marked as failing. Without the OPENROUTER_API_KEY
-# secret, the issue lists every candidate with a draft, as before.
+# (scripts/judge.py), add the entries it is sure of to main (after validate.py passes) and open an
+# issue with the rest. Set the repository variable SCOUT_REVIEW to true to open a pull request for
+# a person instead. The build test does not gate inclusion: an entry that fails to build is still
+# listed, marked as failing. Without OPENROUTER_API_KEY, the issue lists every candidate with a draft.
 
 on:
   schedule:
@@ -40,10 +39,10 @@ jobs:
       HAS_JUDGE_KEY: ${{ secrets.OPENROUTER_API_KEY != '' }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
@@ -73,7 +72,7 @@ jobs:
         run: |
           python scripts/judge.py "$RUNNER_TEMP/scout.json" --write --record --out "$RUNNER_TEMP/judged.json" \
             --pr-body "$RUNNER_TEMP/pr.md" --issue-body "$RUNNER_TEMP/issue.md" --run-url "$RUN_URL"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: scout
@@ -92,7 +91,7 @@ jobs:
           python scripts/build.py --site "$RUNNER_TEMP/site"
           git checkout -- README.md index.json     # build.py regenerates them; the update workflow owns them
 
-      - name: Open a pull request
+      - name: Add entries or open a pull request
         id: pr
         if: steps.judge.outputs.included != ''
         env:
@@ -101,45 +100,42 @@ jobs:
           N: ${{ steps.judge.outputs.n_included }}
           AUTO: ${{ vars.SCOUT_REVIEW != 'true' }}
         run: |
-          gh label create scout --color 5E8C61 --description "New projects found by the weekly scout" 2>/dev/null || true
-          branch="scout/$(date -u +%F)-$GITHUB_RUN_ID"
           noun=entries; [ "$N" = 1 ] && noun=entry
-          git switch -c "$branch"
-          git add packages/
-          git commit -m "Add $N $noun found by the scout"
-          git push origin "$branch"
-          git switch main
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
           merged=
-          if url=$(gh pr create --base main --head "$branch" --label scout --body-file "$RUNNER_TEMP/pr.md" \
-                     --title "Scout: $N new $noun"); then
-            echo "url=$url" >> "$GITHUB_OUTPUT"
-            if [ "$AUTO" = true ]; then
-              if gh pr merge "$url" --squash --delete-branch; then merged=1
-              else echo "::warning::could not merge $url; merge it by hand"; fi
-            fi
-          else
-            # Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" is off
-            url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
-            if [ "$AUTO" = true ]; then
-              # no pull request to merge: put the commit on main directly
-              git fetch -q origin main
-              if git rebase -q origin/main "$branch" && git push origin "$branch:main"; then
+          if [ "$AUTO" = true ]; then
+            # push straight to main so a transient PR branch does not leave failed pull_request runs
+            git add packages/
+            git commit -m "Add $N $noun found by the scout"
+            for i in 1 2 3 4; do
+              if git pull --rebase origin main && git push origin HEAD:main; then
                 merged=1
-                git push -q origin --delete "$branch" || true
-              else
-                git rebase --abort 2>/dev/null || true
-                echo "::warning::could not add the entries to main; open the pull request from $url"
-                echo "compare=$url" >> "$GITHUB_OUTPUT"
+                echo "url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+                break
               fi
-              git switch -q main
+              sleep $((i * 5))
+            done
+            [ -n "$merged" ] || exit 1
+            cat "$RUNNER_TEMP/pr.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh label create scout --color 5E8C61 --description "New projects found by the weekly scout" 2>/dev/null || true
+            branch="scout/$(date -u +%F)-$GITHUB_RUN_ID"
+            git switch -c "$branch"
+            git add packages/
+            git commit -m "Add $N $noun found by the scout"
+            git push origin "$branch"
+            git switch main
+            echo "branch=$branch" >> "$GITHUB_OUTPUT"
+            if url=$(gh pr create --base main --head "$branch" --label scout --body-file "$RUNNER_TEMP/pr.md" \
+                       --title "Scout: $N new $noun"); then
+              echo "url=$url" >> "$GITHUB_OUTPUT"
             else
+              url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
               echo "::warning::could not open the pull request; open it from $url"
               echo "compare=$url" >> "$GITHUB_OUTPUT"
             fi
           fi
           echo "merged=$merged" >> "$GITHUB_OUTPUT"
-          # a merge or pull request made with this token starts no workflow, so start them here
+          # a push or pull request made with this token starts no workflow, so start them here
           if [ -n "$merged" ]; then
             gh workflow run compat.yml --ref main -f only="$IDS" || echo "::warning::could not start the build test"
             gh workflow run update.yml --ref main || echo "::warning::could not start the site build"
@@ -190,8 +186,11 @@ jobs:
           git add discovery/scouted.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Record the scout's findings"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1
 
       # Read the rest of the queue without searching again. The next run waits in the concurrency
       # group until this one ends, then waits out the hourly API limit itself if it has to.
