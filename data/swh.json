@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "updated_at": "2026-12-17T14:38:36Z",
+ "entries": {
+  "aardappel-goose": {
+   "url": "https://github.com/aardappel/goose",
+   "status": "archived",
+   "snapshot": "f112bb5f2a8b65ff3e31ce2ed5ec40f91f1336f8",
+   "last_visit": "2026-11-14T10:56:09Z",
+   "checked_at": "2026-12-17T14:38:35Z"
+  },
+  "aardappel-goose-gfx": {
+   "url": "https://github.com/aardappel/goose_gfx",
+   "status": "pending",
+   "requested_at": "2026-12-17T14:38:20Z",
+   "checked_at": "2026-12-17T14:38:20Z"
+  },
+  "aardappel-goose-physics": {
+   "url": "https://github.com/aardappel/goose_physics",
+   "status": "pending",
+   "requested_at": "2026-12-17T14:38:21Z",
+   "checked_at": "2026-12-17T14:38:21Z"
+  },
+  "anugunjnaman-gander": {
+   "url": "https://github.com/AnugunjNaman/gander",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:15Z"
+  },
+  "demoniskk-iptvx-demonisk": {
+   "url": "https://github.com/Demoniskk/IPTVX-Demonisk",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:15Z"
+  },
+  "devjysh-rivet": {
+   "url": "https://github.com/DevJysh/Rivet",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:15Z"
+  },
+  "kaitk-goose-http": {
+   "url": "https://github.com/kaitk/goose-http",
+   "status": "pending",
+   "requested_at": "2026-12-17T14:38:19Z",
+   "checked_at": "2026-12-17T14:38:19Z"
+  },
+  "kaitk-goose-ngfx": {
+   "url": "https://github.com/kaitk/goose-ngfx",
+   "status": "pending",
+   "requested_at": "2026-12-17T14:38:22Z",
+   "checked_at": "2026-12-17T14:38:22Z"
+  },
+  "kaitk-plod": {
+   "url": "https://github.com/kaitk/plod",
+   "status": "pending",
+   "requested_at": "2026-12-17T14:38:18Z",
+   "checked_at": "2026-12-17T14:38:18Z"
+  },
+  "kokizzu-gotro": {
+   "url": "https://github.com/kokizzu/gotro",
+   "status": "archived",
+   "snapshot": "9b00cd616f73e57449c246c01c8189115c655ccd",
+   "last_visit": "2026-12-15T17:42:00Z",
+   "checked_at": "2026-12-17T14:38:17Z",
+   "refresh_requested_at": "2026-12-17T14:38:17Z"
+  },
+  "ks250206-goose-poc": {
+   "url": "https://github.com/ks250206/goose-poc",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:15Z"
+  },
+  "kyambuthia-ur-goose-is-cooked": {
+   "url": "https://github.com/kyambuthia/ur-goose-is-cooked",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:15Z"
+  },
+  "lemon4ksan-goose-wing": {
+   "url": "https://github.com/Lemon4ksan/goose-wing",
+   "status": "pending",
+   "requested_at": "2026-12-17T14:38:21Z",
+   "checked_at": "2026-12-17T14:38:21Z"
+  },
+  "mg3994-ideatoapp": {
+   "url": "https://github.com/mg3994/ideatoapp",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:16Z"
+  },
+  "romanpro100-goose-zed-extension": {
+   "url": "https://github.com/RomanPro100/goose-zed-extension",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:16Z"
+  },
+  "yujieteo-goosestrike": {
+   "url": "https://github.com/yujieteo/goosestrike",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:16Z"
+  },
+  "yujieteo-marklove-web": {
+   "url": "https://github.com/yujieteo/marklove-web",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:16Z"
+  },
+  "yujieteo-neurons": {
+   "url": "https://github.com/yujieteo/neurons",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:17Z"
+  },
+  "yujieteo-pond": {
+   "url": "https://github.com/yujieteo/pond",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:17Z"
+  },
+  "yujieteo-skein": {
+   "url": "https://github.com/yujieteo/skein",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:17Z"
+  },
+  "yujieteo-toybox": {
+   "url": "https://github.com/yujieteo/toybox",
+   "status": "none",
+   "checked_at": "2026-12-17T14:38:17Z"
+  }
+ }
+}
