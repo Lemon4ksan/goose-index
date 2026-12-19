@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-18T06:43:39Z",
+ "fetched_at": "2026-12-19T10:51:42Z",
  "entries": {
   "aardappel-goose": {
    "v2026.6": {
@@ -819,6 +819,11 @@
    }
   },
   "ddawnlll-hokka-browser": {
+   "v0.7.3": {
+    "commit": "a61f50ac296874960db607f8d76200af355a3c8d",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
    "v0.7.0": {
     "commit": "51758e29bac5c3d6de77f5d4ff04555bd45510f3",
     "first_seen": "2026-12-17",
@@ -873,6 +878,11 @@
    }
   },
   "decryptu-goosedex": {
+   "v0.1.1": {
+    "commit": "ca44f7cd6e9c4853d4cfc772e51146b48e38a34c",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
    "v0.1.0": {
     "commit": "3a7192e5082c5270f61804b3f0436c4725931fc2",
     "first_seen": "2026-12-17",
@@ -1202,6 +1212,13 @@
     "commit": "e8d5f9e56f49c58e90772cfaecd8a419656e83b8",
     "first_seen": "2026-12-17",
     "date": "2026-10-26"
+   }
+  },
+  "jochris-goose-wa": {
+   "v0.1.0": {
+    "commit": "0c5730551ac97ee9cd68578dc7c1e0da770871b7",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
    }
   },
   "johmaru-goose-meiryo": {
@@ -1900,6 +1917,16 @@
    }
   },
   "kaitk-goose-http": {
+   "v0.8.8": {
+    "commit": "731a1ff7f33297471fba6f28e18566fe4cc5548f",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "v0.8.7": {
+    "commit": "f1a970fe6f57d1362973a14f9b064d0ae2e918c6",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
    "v0.8.6": {
     "commit": "f47c86c8e2e5f10ff09e4943680c7c40e34973b7",
     "first_seen": "2026-12-18",
@@ -2437,6 +2464,16 @@
    }
   },
   "kaitk-plod": {
+   "v0.5.32": {
+    "commit": "f943bf7f4e5ffcf48dee30f24e8618e148b270ed",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "v0.5.31": {
+    "commit": "0a11ba39944dc421359383ed35e9694d04246a7e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
    "v0.5.30": {
     "commit": "d6a4c4003167cb9528c3fcaa86e67f29b2a0285c",
     "first_seen": "2026-12-18",
@@ -3289,6 +3326,11 @@
    }
   },
   "lemon4ksan-goose-icu": {
+   "v0.2.0": {
+    "commit": "4b6e30e1095c0111fd9e5a7c56e4a87e8b06f3d8",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
    "v0.1.0": {
     "commit": "f2187de8f457bcbbaf7a2f0777473f1c4510725e",
     "first_seen": "2026-12-17",
@@ -4309,6 +4351,11 @@
    }
   },
   "mewhhaha-goose-to-wasm": {
+   "v2026.6-11": {
+    "commit": "cc40ddcda747a7993e4d91613814728b0c5ded50",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
    "v2026.6-10": {
     "commit": "e489c09ee32cbef33b1b18f340d7e82e0fa13911",
     "first_seen": "2026-12-18",
@@ -4461,6 +4508,11 @@
    }
   },
   "mewhhaha-squid-lang": {
+   "v0.17.0": {
+    "commit": "1a9b11341e2510d86d0469adb74bfdc6e041184b",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
    "v0.16.0": {
     "commit": "d245c345f6563e6c06032a5d3fb9f2c6ddc3bb45",
     "first_seen": "2026-12-17",
