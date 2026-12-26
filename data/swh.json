@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-25T12:21:29Z",
+ "updated_at": "2026-12-26T11:46:43Z",
  "entries": {
   "aardappel-goose": {
    "url": "https://github.com/aardappel/goose",
@@ -282,9 +282,10 @@
   },
   "clintecker-goose-file": {
    "url": "https://github.com/clintecker/goose-file",
-   "status": "pending",
-   "requested_at": "2026-12-25T12:21:18Z",
-   "checked_at": "2026-12-25T12:21:18Z"
+   "status": "archived",
+   "snapshot": "493aa2d7339f6d564f9d6b13397d931f1aed5db7",
+   "last_visit": "2026-12-25T12:21:27Z",
+   "checked_at": "2026-12-26T11:46:28Z"
   },
   "clintecker-goose-inflate": {
    "url": "https://github.com/clintecker/goose-inflate",
@@ -295,15 +296,17 @@
   },
   "clintecker-goose-layout": {
    "url": "https://github.com/clintecker/goose-layout",
-   "status": "pending",
-   "requested_at": "2026-12-25T12:21:19Z",
-   "checked_at": "2026-12-25T12:21:19Z"
+   "status": "archived",
+   "snapshot": "56038606ea0c5f02c4124160eb645cc89729c5d4",
+   "last_visit": "2026-12-25T12:21:27Z",
+   "checked_at": "2026-12-26T11:46:28Z"
   },
   "clintecker-goose-sha256": {
    "url": "https://github.com/clintecker/goose-sha256",
-   "status": "pending",
-   "requested_at": "2026-12-25T12:21:21Z",
-   "checked_at": "2026-12-25T12:21:21Z"
+   "status": "archived",
+   "snapshot": "b3414bd00e4db7a79fb0757bce2c51e3fa26b154",
+   "last_visit": "2026-12-25T12:21:27Z",
+   "checked_at": "2026-12-26T11:46:29Z"
   },
   "clintecker-goose-tar": {
    "url": "https://github.com/clintecker/goose-tar",
@@ -331,9 +334,10 @@
   },
   "dnf-sayable": {
    "url": "https://github.com/dnf/sayable",
-   "status": "pending",
-   "requested_at": "2026-12-25T12:21:23Z",
-   "checked_at": "2026-12-25T12:21:23Z"
+   "status": "archived",
+   "snapshot": "a3cb84b1779b8f9f7d09566851f4ff3b286dd6a1",
+   "last_visit": "2026-12-25T12:21:28Z",
+   "checked_at": "2026-12-26T11:46:29Z"
   },
   "elcharitas-goose-bio": {
    "url": "https://github.com/elcharitas/goose_bio",
@@ -344,9 +348,10 @@
   },
   "epidemicz-goose-watcher": {
    "url": "https://github.com/epidemicz/goose_watcher",
-   "status": "pending",
-   "requested_at": "2026-12-25T12:21:24Z",
-   "checked_at": "2026-12-25T12:21:24Z"
+   "status": "archived",
+   "snapshot": "309f72360365bbb18ebf7d99802228c3e109cf12",
+   "last_visit": "2026-12-25T12:21:27Z",
+   "checked_at": "2026-12-26T11:46:30Z"
   },
   "felmond13-goose-net": {
    "url": "https://github.com/Felmond13/goose-net",
@@ -392,15 +397,31 @@
   },
   "jdrobertso-net": {
    "url": "https://github.com/jdrobertso/net",
-   "status": "pending",
-   "requested_at": "2026-12-25T12:21:26Z",
-   "checked_at": "2026-12-25T12:21:26Z"
+   "status": "archived",
+   "snapshot": "8267a8cd42f13c76abfdadec15a7f025e82ce835",
+   "last_visit": "2026-12-25T12:21:27Z",
+   "checked_at": "2026-12-26T11:46:30Z"
   },
   "johmaru-goose-meiryo": {
    "url": "https://github.com/johmaru/goose-meiryo",
-   "status": "pending",
-   "requested_at": "2026-12-25T12:21:27Z",
-   "checked_at": "2026-12-25T12:21:27Z"
+   "status": "archived",
+   "snapshot": "6ef90c7d0cb0d8acb30c4c6fb461db8908427ae8",
+   "last_visit": "2026-12-25T12:21:38Z",
+   "checked_at": "2026-12-26T11:46:31Z"
+  },
+  "josephheinz-goose-blob": {
+   "url": "https://github.com/josephheinz/goose-blob",
+   "status": "archived",
+   "snapshot": "51cee61ae5d3e20c9935a7e567eff73af572f235",
+   "last_visit": "2026-12-26T11:44:53Z",
+   "checked_at": "2026-12-26T11:46:31Z"
+  },
+  "josephheinz-goose-image": {
+   "url": "https://github.com/josephheinz/goose-image",
+   "status": "archived",
+   "snapshot": "1cae6c9bf90065ab230f17f8bd9559c7dbe49e3a",
+   "last_visit": "2026-12-26T11:44:53Z",
+   "checked_at": "2026-12-26T11:46:32Z"
   },
   "josephheinz-goose-net": {
    "url": "https://github.com/josephheinz/goose-net",
@@ -415,6 +436,20 @@
    "snapshot": "78eaabccb232b22cb9cbc9942a83325e3247bb21",
    "last_visit": "2026-12-24T12:37:58Z",
    "checked_at": "2026-12-25T12:21:13Z"
+  },
+  "josephheinz-goose-sqlite": {
+   "url": "https://github.com/josephheinz/goose-sqlite",
+   "status": "archived",
+   "snapshot": "52d520734aa1c82bb7e79f5b96ff5df48f753d9f",
+   "last_visit": "2026-12-26T11:44:53Z",
+   "checked_at": "2026-12-26T11:46:32Z"
+  },
+  "josephheinz-goose-unicode": {
+   "url": "https://github.com/josephheinz/goose-unicode",
+   "status": "archived",
+   "snapshot": "a09b1ddc6cd0c8b8966108e2c68c96184b174e0d",
+   "last_visit": "2026-12-26T11:44:53Z",
+   "checked_at": "2026-12-26T11:46:33Z"
   },
   "josephheinz-gweb": {
    "url": "https://github.com/josephheinz/gweb",
@@ -472,6 +507,13 @@
    "snapshot": "78c577237c037adf74647e0d699d4305420327dd",
    "last_visit": "2026-12-19T10:50:45Z",
    "checked_at": "2026-12-19T10:51:54Z"
+  },
+  "kaitk-goose-template": {
+   "url": "https://github.com/kaitk/goose-template",
+   "status": "archived",
+   "snapshot": "c580e92da9fb2d31d2b9d5bca0cc490063694801",
+   "last_visit": "2026-12-26T11:44:55Z",
+   "checked_at": "2026-12-26T11:46:33Z"
   },
   "kaitk-goose-tls": {
    "url": "https://github.com/kaitk/goose-tls",
@@ -590,6 +632,20 @@
    "last_visit": "2026-12-21T13:09:31Z",
    "checked_at": "2026-12-22T12:47:21Z"
   },
+  "macho0x-goose-ethereum": {
+   "url": "https://github.com/Macho0x/goose-ethereum",
+   "status": "archived",
+   "snapshot": "bd5656713e55fefffe06f137885463992de99345",
+   "last_visit": "2026-12-26T11:44:56Z",
+   "checked_at": "2026-12-26T11:46:34Z"
+  },
+  "macho0x-goose-hyperliquid": {
+   "url": "https://github.com/Macho0x/goose-hyperliquid",
+   "status": "archived",
+   "snapshot": "014740bae84ee3087c5365bc204240e6f6964080",
+   "last_visit": "2026-12-26T11:45:03Z",
+   "checked_at": "2026-12-26T11:46:34Z"
+  },
   "macho0x-goose-logger": {
    "url": "https://github.com/Macho0x/goose-logger",
    "status": "archived",
@@ -597,12 +653,42 @@
    "last_visit": "2026-12-21T13:09:31Z",
    "checked_at": "2026-12-22T12:47:22Z"
   },
+  "macho0x-goose-msgpack": {
+   "url": "https://github.com/Macho0x/goose-msgpack",
+   "status": "pending",
+   "requested_at": "2026-12-26T11:46:35Z",
+   "checked_at": "2026-12-26T11:46:35Z"
+  },
+  "macho0x-goose-signature": {
+   "url": "https://github.com/Macho0x/goose-signature",
+   "status": "pending",
+   "requested_at": "2026-12-26T11:46:36Z",
+   "checked_at": "2026-12-26T11:46:36Z"
+  },
+  "macho0x-goose-toml": {
+   "url": "https://github.com/Macho0x/goose-toml",
+   "status": "pending",
+   "requested_at": "2026-12-26T11:46:37Z",
+   "checked_at": "2026-12-26T11:46:37Z"
+  },
   "macho0x-goose-uuid": {
    "url": "https://github.com/Macho0x/goose-uuid",
    "status": "archived",
    "snapshot": "fc2cbc72a396b17af11d3a9a03667c9a9deda36a",
    "last_visit": "2026-12-21T13:09:34Z",
    "checked_at": "2026-12-22T12:47:22Z"
+  },
+  "mackenziebowes-goose-unixd": {
+   "url": "https://github.com/mackenziebowes/goose-unixd",
+   "status": "pending",
+   "requested_at": "2026-12-26T11:46:38Z",
+   "checked_at": "2026-12-26T11:46:38Z"
+  },
+  "mas-bandwidth-serialize-goose": {
+   "url": "https://github.com/mas-bandwidth/serialize.goose",
+   "status": "pending",
+   "requested_at": "2026-12-26T11:46:40Z",
+   "checked_at": "2026-12-26T11:46:40Z"
   },
   "mg3994-ideatoapp": {
    "url": "https://github.com/mg3994/ideatoapp",
@@ -623,12 +709,24 @@
    "last_visit": "2026-12-22T12:46:12Z",
    "checked_at": "2026-12-22T12:47:23Z"
   },
+  "nurysso-terence": {
+   "url": "https://github.com/Nurysso/terence",
+   "status": "pending",
+   "requested_at": "2026-12-26T11:46:41Z",
+   "checked_at": "2026-12-26T11:46:41Z"
+  },
   "paulosuzart-gooseneck": {
    "url": "https://github.com/paulosuzart/gooseneck",
    "status": "archived",
    "snapshot": "9e0bf5fc1a1073aa0f5458c3169bed71533a5b05",
    "last_visit": "2026-12-19T10:52:03Z",
    "checked_at": "2026-12-20T10:55:11Z"
+  },
+  "rekanalar-goose-ansi": {
+   "url": "https://github.com/rekanalar/goose-ansi",
+   "status": "pending",
+   "requested_at": "2026-12-26T11:46:42Z",
+   "checked_at": "2026-12-26T11:46:42Z"
   },
   "rekanalar-goose-cbor": {
    "url": "https://github.com/rekanalar/goose-cbor",
