@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-26T11:46:43Z",
+ "updated_at": "2026-12-27T11:55:59Z",
  "entries": {
   "aardappel-goose": {
    "url": "https://github.com/aardappel/goose",
@@ -655,21 +655,24 @@
   },
   "macho0x-goose-msgpack": {
    "url": "https://github.com/Macho0x/goose-msgpack",
-   "status": "pending",
-   "requested_at": "2026-12-26T11:46:35Z",
-   "checked_at": "2026-12-26T11:46:35Z"
+   "status": "archived",
+   "snapshot": "918a434a1520b9ca59c1cbcc8d12563585f48ddc",
+   "last_visit": "2026-12-26T11:46:44Z",
+   "checked_at": "2026-12-27T11:55:41Z"
   },
   "macho0x-goose-signature": {
    "url": "https://github.com/Macho0x/goose-signature",
-   "status": "pending",
-   "requested_at": "2026-12-26T11:46:36Z",
-   "checked_at": "2026-12-26T11:46:36Z"
+   "status": "archived",
+   "snapshot": "2259dad20de803ee5537924f2b0d6da977b5d4f1",
+   "last_visit": "2026-12-26T11:46:44Z",
+   "checked_at": "2026-12-27T11:55:42Z"
   },
   "macho0x-goose-toml": {
    "url": "https://github.com/Macho0x/goose-toml",
-   "status": "pending",
-   "requested_at": "2026-12-26T11:46:37Z",
-   "checked_at": "2026-12-26T11:46:37Z"
+   "status": "archived",
+   "snapshot": "937ff2b54f12b0f439a9cb4b087aaf81bf4dc138",
+   "last_visit": "2026-12-26T11:46:44Z",
+   "checked_at": "2026-12-27T11:55:43Z"
   },
   "macho0x-goose-uuid": {
    "url": "https://github.com/Macho0x/goose-uuid",
@@ -680,15 +683,17 @@
   },
   "mackenziebowes-goose-unixd": {
    "url": "https://github.com/mackenziebowes/goose-unixd",
-   "status": "pending",
-   "requested_at": "2026-12-26T11:46:38Z",
-   "checked_at": "2026-12-26T11:46:38Z"
+   "status": "archived",
+   "snapshot": "9d100fee24fbfc748bc5c0bf8bdebdc76798c270",
+   "last_visit": "2026-12-26T11:46:44Z",
+   "checked_at": "2026-12-27T11:55:43Z"
   },
   "mas-bandwidth-serialize-goose": {
    "url": "https://github.com/mas-bandwidth/serialize.goose",
-   "status": "pending",
-   "requested_at": "2026-12-26T11:46:40Z",
-   "checked_at": "2026-12-26T11:46:40Z"
+   "status": "archived",
+   "snapshot": "2bc74b3777126c47e08cd96c0676394653973e7c",
+   "last_visit": "2026-12-26T11:46:44Z",
+   "checked_at": "2026-12-27T11:55:44Z"
   },
   "mg3994-ideatoapp": {
    "url": "https://github.com/mg3994/ideatoapp",
@@ -711,9 +716,10 @@
   },
   "nurysso-terence": {
    "url": "https://github.com/Nurysso/terence",
-   "status": "pending",
-   "requested_at": "2026-12-26T11:46:41Z",
-   "checked_at": "2026-12-26T11:46:41Z"
+   "status": "archived",
+   "snapshot": "2064e739b2057a98383a19215ce8974169d8be2c",
+   "last_visit": "2026-12-26T11:46:45Z",
+   "checked_at": "2026-12-27T11:55:44Z"
   },
   "paulosuzart-gooseneck": {
    "url": "https://github.com/paulosuzart/gooseneck",
@@ -724,9 +730,17 @@
   },
   "rekanalar-goose-ansi": {
    "url": "https://github.com/rekanalar/goose-ansi",
-   "status": "pending",
-   "requested_at": "2026-12-26T11:46:42Z",
-   "checked_at": "2026-12-26T11:46:42Z"
+   "status": "archived",
+   "snapshot": "85c1e853cc21459a6d1f9257f59e6512cfc850f1",
+   "last_visit": "2026-12-26T11:46:44Z",
+   "checked_at": "2026-12-27T11:55:45Z"
+  },
+  "rekanalar-goose-bank-statement": {
+   "url": "https://github.com/rekanalar/goose-bank-statement",
+   "status": "archived",
+   "snapshot": "56a6cef13b1e69a47ca56a268cb555f6ca60dacc",
+   "last_visit": "2026-12-27T11:51:32Z",
+   "checked_at": "2026-12-27T11:55:45Z"
   },
   "rekanalar-goose-cbor": {
    "url": "https://github.com/rekanalar/goose-cbor",
@@ -735,6 +749,34 @@
    "last_visit": "2026-12-22T12:46:12Z",
    "checked_at": "2026-12-22T12:47:24Z"
   },
+  "rekanalar-goose-diff": {
+   "url": "https://github.com/rekanalar/goose-diff",
+   "status": "archived",
+   "snapshot": "34f522fe3cada841edccc7bb35f6327c12c0f966",
+   "last_visit": "2026-12-27T11:51:32Z",
+   "checked_at": "2026-12-27T11:55:46Z"
+  },
+  "rekanalar-goose-encoding": {
+   "url": "https://github.com/rekanalar/goose-encoding",
+   "status": "archived",
+   "snapshot": "be829b9945dc8c6e0d8c8bf892df37547c637bbb",
+   "last_visit": "2026-12-27T11:51:32Z",
+   "checked_at": "2026-12-27T11:55:46Z"
+  },
+  "rekanalar-goose-finance": {
+   "url": "https://github.com/rekanalar/goose-finance",
+   "status": "archived",
+   "snapshot": "2ccc5ac3284ecabd309c5b65459b47d2b6a669ad",
+   "last_visit": "2026-12-27T11:51:32Z",
+   "checked_at": "2026-12-27T11:55:47Z"
+  },
+  "rekanalar-goose-fix": {
+   "url": "https://github.com/rekanalar/goose-fix",
+   "status": "archived",
+   "snapshot": "31027d73ca3dac6a5ea25f868a5380af401629c0",
+   "last_visit": "2026-12-27T11:51:34Z",
+   "checked_at": "2026-12-27T11:55:47Z"
+  },
   "rekanalar-goose-fuzz": {
    "url": "https://github.com/rekanalar/goose-fuzz",
    "status": "archived",
@@ -742,12 +784,68 @@
    "last_visit": "2026-12-22T12:46:12Z",
    "checked_at": "2026-12-22T12:47:25Z"
   },
+  "rekanalar-goose-glob": {
+   "url": "https://github.com/rekanalar/goose-glob",
+   "status": "archived",
+   "snapshot": "f7267d7baa5fc05aa378128908ceba9cd6220b4f",
+   "last_visit": "2026-12-27T11:51:42Z",
+   "checked_at": "2026-12-27T11:55:48Z"
+  },
+  "rekanalar-goose-iso8583": {
+   "url": "https://github.com/rekanalar/goose-iso8583",
+   "status": "archived",
+   "snapshot": "477880e186b1c804b3f9d6d9b29b634aceb2ac93",
+   "last_visit": "2026-12-27T11:51:42Z",
+   "checked_at": "2026-12-27T11:55:49Z"
+  },
+  "rekanalar-goose-markdown": {
+   "url": "https://github.com/rekanalar/goose-markdown",
+   "status": "pending",
+   "requested_at": "2026-12-27T11:55:49Z",
+   "checked_at": "2026-12-27T11:55:49Z"
+  },
   "rekanalar-goose-otp": {
    "url": "https://github.com/rekanalar/goose-otp",
    "status": "archived",
    "snapshot": "4783892c26e980b190192845d9bb5b75fcb95c82",
    "last_visit": "2026-12-21T13:04:08Z",
    "checked_at": "2026-12-21T13:09:16Z"
+  },
+  "rekanalar-goose-payment-file": {
+   "url": "https://github.com/rekanalar/goose-payment-file",
+   "status": "pending",
+   "requested_at": "2026-12-27T11:55:51Z",
+   "checked_at": "2026-12-27T11:55:51Z"
+  },
+  "rekanalar-goose-payment-identifier": {
+   "url": "https://github.com/rekanalar/goose-payment-identifier",
+   "status": "pending",
+   "requested_at": "2026-12-27T11:55:52Z",
+   "checked_at": "2026-12-27T11:55:52Z"
+  },
+  "rekanalar-goose-pixel": {
+   "url": "https://github.com/rekanalar/goose-pixel",
+   "status": "pending",
+   "requested_at": "2026-12-27T11:55:54Z",
+   "checked_at": "2026-12-27T11:55:54Z"
+  },
+  "rekanalar-goose-process": {
+   "url": "https://github.com/rekanalar/goose-process",
+   "status": "pending",
+   "requested_at": "2026-12-27T11:55:55Z",
+   "checked_at": "2026-12-27T11:55:55Z"
+  },
+  "rekanalar-goose-scientific": {
+   "url": "https://github.com/rekanalar/goose-scientific",
+   "status": "pending",
+   "requested_at": "2026-12-27T11:55:57Z",
+   "checked_at": "2026-12-27T11:55:57Z"
+  },
+  "rekanalar-goose-semver": {
+   "url": "https://github.com/rekanalar/goose-semver",
+   "status": "pending",
+   "requested_at": "2026-12-27T11:55:58Z",
+   "checked_at": "2026-12-27T11:55:58Z"
   },
   "romanpro100-goose-zed-extension": {
    "url": "https://github.com/RomanPro100/goose-zed-extension",
@@ -767,6 +865,11 @@
    "snapshot": "a2ba4427f43299ae8e159769fb46bb8ec8c76efb",
    "last_visit": "2026-12-23T12:23:12Z",
    "checked_at": "2026-12-23T12:26:31Z"
+  },
+  "sahersec-almap": {
+   "url": "https://github.com/SaherSec/Almap",
+   "status": "none",
+   "checked_at": "2026-12-27T11:55:41Z"
   },
   "sorins-gslib": {
    "url": "https://github.com/SorinS/gslib",
